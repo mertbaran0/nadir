@@ -1,0 +1,236 @@
+{
+ "ceyrekler": [
+  {
+   "ceyrek": 0,
+   "modul": 24,
+   "n": 441,
+   "sonum": 0.0,
+   "sonum_se": 0.0,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.36352349042724,
+   "korunum": 0.0
+  },
+  {
+   "ceyrek": 1,
+   "modul": 24,
+   "n": 1365,
+   "sonum": 0.05459986320109439,
+   "sonum_se": 0.04667538411204409,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.4044450126624595,
+   "korunum": 5.820766091346741e-11
+  },
+  {
+   "ceyrek": 2,
+   "modul": 10,
+   "n": 3217,
+   "sonum": 0.004353233830845771,
+   "sonum_se": 0.0040335087711288985,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.425781283577401,
+   "korunum": 5.820766091346741e-11
+  },
+  {
+   "ceyrek": 3,
+   "modul": 2,
+   "n": 3908,
+   "sonum": 0.030357142857142857,
+   "sonum_se": 0.030357142857142857,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.232803285922272,
+   "korunum": 2.9103830456733704e-11
+  },
+  {
+   "ceyrek": 4,
+   "modul": 16,
+   "n": 3210,
+   "sonum": 0.0,
+   "sonum_se": 0.0,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.383255888070152,
+   "korunum": 2.9103830456733704e-11
+  },
+  {
+   "ceyrek": 5,
+   "modul": 24,
+   "n": 3905,
+   "sonum": 0.0,
+   "sonum_se": 0.0,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.4022109626686206,
+   "korunum": 5.820766091346741e-11
+  },
+  {
+   "ceyrek": 6,
+   "modul": 10,
+   "n": 3465,
+   "sonum": 0.0,
+   "sonum_se": 0.0,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.41352610100297,
+   "korunum": 5.820766091346741e-11
+  },
+  {
+   "ceyrek": 7,
+   "modul": 2,
+   "n": 3683,
+   "sonum": 0.0,
+   "sonum_se": 0.0,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.369374483960222,
+   "korunum": 2.9103830456733704e-11
+  },
+  {
+   "ceyrek": 8,
+   "modul": 16,
+   "n": 2660,
+   "sonum": 0.026731927710843373,
+   "sonum_se": 0.026731927710843373,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.392644929862929,
+   "korunum": 2.9103830456733704e-11
+  },
+  {
+   "ceyrek": 9,
+   "modul": 24,
+   "n": 4143,
+   "sonum": 0.0,
+   "sonum_se": 0.0,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.396185339128633,
+   "korunum": 2.9103830456733704e-11
+  },
+  {
+   "ceyrek": 10,
+   "modul": 10,
+   "n": 3823,
+   "sonum": 0.0,
+   "sonum_se": 0.0,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.384625155239659,
+   "korunum": 2.9103830456733704e-11
+  },
+  {
+   "ceyrek": 11,
+   "modul": 2,
+   "n": 3743,
+   "sonum": 0.0,
+   "sonum_se": 0.0,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.365126692816955,
+   "korunum": 2.9103830456733704e-11
+  },
+  {
+   "ceyrek": 12,
+   "modul": 16,
+   "n": 3063,
+   "sonum": 0.0032722513089005235,
+   "sonum_se": 0.0029413880961052657,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.388030699627353,
+   "korunum": 2.9103830456733704e-11
+  },
+  {
+   "ceyrek": 13,
+   "modul": 24,
+   "n": 3777,
+   "sonum": 0.003707627118644068,
+   "sonum_se": 0.003707627118644068,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.386236397762367,
+   "korunum": 2.9103830456733704e-11
+  },
+  {
+   "ceyrek": 14,
+   "modul": 10,
+   "n": 3583,
+   "sonum": 0.0,
+   "sonum_se": 0.0,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.398128153139996,
+   "korunum": 2.9103830456733704e-11
+  },
+  {
+   "ceyrek": 15,
+   "modul": 2,
+   "n": 4028,
+   "sonum": 0.0,
+   "sonum_se": 0.0,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.357134972699801,
+   "korunum": 2.9103830456733704e-11
+  },
+  {
+   "ceyrek": 16,
+   "modul": 16,
+   "n": 3161,
+   "sonum": 0.03505870891657693,
+   "sonum_se": 0.02364347992233862,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.372828782058088,
+   "korunum": 2.9103830456733704e-11
+  },
+  {
+   "ceyrek": 17,
+   "modul": 24,
+   "n": 1171,
+   "sonum": 0.11044520547945205,
+   "sonum_se": 0.061382866543709995,
+   "merkez": 0.0,
+   "merkez_se": 0.0,
+   "log_sap": 5.383683105865385,
+   "korunum": 2.9103830456733704e-11
+  }
+ ],
+ "sonum_sina": {
+  "S": 1.685910387021505e-07,
+  "donem": 12,
+  "tau2": 0.0,
+  "p": 0.387
+ },
+ "merkez_sina": {
+  "S": 0.0,
+  "donem": 3,
+  "tau2": 0.0,
+  "p": 1.0
+ },
+ "C1": {
+  "en_yuksek_iki": [
+   17,
+   1
+  ],
+  "tuttu": false
+ },
+ "C2": {
+  "p": 0.387,
+  "tuttu": false
+ },
+ "C3": {
+  "merkez_p": 1.0,
+  "merkez_tepe": 0,
+  "sonum_tepe": 17,
+  "tuttu": true
+ },
+ "C4": {
+  "en_buyuk": 5.820766091346741e-11,
+  "tuttu": true
+ },
+ "bicim": null
+}

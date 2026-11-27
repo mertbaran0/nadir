@@ -1,0 +1,20 @@
+# Release package: data/ holds small result, weight and cross-check files and IS tracked.
+# Raw downloaded data and large arrays are not part of the repository.
+*.fil
+*.fits
+*.h5
+*.hdf5
+*.mat
+*.npy
+*.memmap
+runs/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.asv
+slprj/
+.DS_Store
+Thumbs.db
+node_modules/

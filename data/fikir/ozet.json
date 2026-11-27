@@ -1,0 +1,50 @@
+{
+ "n": {
+  "anlik_genis": 20,
+  "bilinen": 20,
+  "dar_ton": 20,
+  "dizi": 20,
+  "sifir": 50,
+  "ters": 20,
+  "ton": 20,
+  "trombon": 20
+ },
+ "F1": {
+  "oran": 0.04,
+  "tuttu": true
+ },
+ "F2": {
+  "oran": 0.5,
+  "tur": {
+   "ters": 0.95,
+   "ton": 0.05,
+   "trombon": 0.8,
+   "dizi": 0.2
+  },
+  "tuttu": false
+ },
+ "F3": {
+  "kural": 0.5,
+  "rastgele": 0.4854166666666667,
+  "tuttu": false
+ },
+ "F4": {
+  "oran": 0.2,
+  "tuttu": false
+ },
+ "F5": {
+  "en_buyuk": 8.881784197001252e-16,
+  "tuttu": true
+ },
+ "kontrol_bilinen": 1.0,
+ "hepsi_kabul_tur": {
+  "anlik_genis": 0.25,
+  "bilinen": 1.0,
+  "dar_ton": 0.15,
+  "dizi": 1.0,
+  "sifir": 0.1,
+  "ters": 1.0,
+  "ton": 1.0,
+  "trombon": 1.0
+ }
+}

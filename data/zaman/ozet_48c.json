@@ -1,0 +1,117 @@
+{
+ "n_saptanan": {
+  "yuruyus": 169,
+  "seviye": 271,
+  "suruklenme": 297,
+  "gecici": 30,
+  "kaybolan": 289,
+  "beliren": 276
+ },
+ "Y1": {
+  "bilinmiyor_once": 0.21301775147928995,
+  "bilinmiyor_sonra": 0.5207100591715976,
+  "artis": 0.3076923076923077,
+  "tuttu": true
+ },
+ "Y2": {
+  "dogru_once": 0.76522506619594,
+  "dogru_sonra": 0.735216240070609,
+  "dusus": 0.030008826125330956,
+  "tuttu": true
+ },
+ "Y3": {
+  "oran": 0.0392156862745098,
+  "n": 867,
+  "tuttu": true
+ },
+ "Y4": {
+  "en_buyuk": 5.551115123125783e-17,
+  "tuttu": true
+ },
+ "betimleyici": {
+  "yuruyus": {
+   "once": {
+    "seviye": 66,
+    "gecici": 14,
+    "suruklenme": 53,
+    "bilinmiyor": 36
+   },
+   "sonra": {
+    "seviye": 44,
+    "gecici": 7,
+    "suruklenme": 30,
+    "bilinmiyor": 88
+   }
+  },
+  "seviye": {
+   "once": {
+    "seviye": 226,
+    "gecici": 2,
+    "suruklenme": 10,
+    "bilinmiyor": 33
+   },
+   "sonra": {
+    "seviye": 218,
+    "gecici": 1,
+    "suruklenme": 10,
+    "bilinmiyor": 42
+   }
+  },
+  "suruklenme": {
+   "once": {
+    "seviye": 4,
+    "suruklenme": 278,
+    "bilinmiyor": 15
+   },
+   "sonra": {
+    "seviye": 4,
+    "suruklenme": 267,
+    "bilinmiyor": 26
+   }
+  },
+  "gecici": {
+   "once": {
+    "seviye": 5,
+    "gecici": 9,
+    "bilinmiyor": 16
+   },
+   "sonra": {
+    "seviye": 5,
+    "gecici": 8,
+    "bilinmiyor": 17
+   }
+  },
+  "kaybolan": {
+   "once": {
+    "seviye": 45,
+    "suruklenme": 4,
+    "kaybolan": 183,
+    "gecici": 3,
+    "bilinmiyor": 54
+   },
+   "sonra": {
+    "seviye": 42,
+    "suruklenme": 4,
+    "kaybolan": 173,
+    "gecici": 3,
+    "bilinmiyor": 67
+   }
+  },
+  "beliren": {
+   "once": {
+    "seviye": 39,
+    "beliren": 180,
+    "suruklenme": 4,
+    "gecici": 4,
+    "bilinmiyor": 49
+   },
+   "sonra": {
+    "seviye": 38,
+    "beliren": 175,
+    "suruklenme": 3,
+    "gecici": 4,
+    "bilinmiyor": 56
+   }
+  }
+ }
+}

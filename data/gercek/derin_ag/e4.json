@@ -1,0 +1,33 @@
+{
+ "bulunan": 120,
+ "S5": {
+  "B_ustu": 37,
+  "C_ustu": 11,
+  "B_hiz": 0.9692265127161324,
+  "C_hiz": 0.8644452680981721,
+  "p": 0.8680157037496836,
+  "karar": "TUTTU"
+ },
+ "gunler": {
+  "57644": {
+   "esik": 0.7720848321914674,
+   "bulunan": 47,
+   "katalog_disi": 50,
+   "B_ustu": 19,
+   "C_ustu": 4
+  },
+  "57645": {
+   "esik": 0.4726308882236481,
+   "bulunan": 73,
+   "katalog_disi": 29,
+   "B_ustu": 18,
+   "C_ustu": 7
+  }
+ },
+ "kayitli_bulunan": 119,
+ "ortak": 117,
+ "yalniz_yeni": 3,
+ "yalniz_kayitli": 2,
+ "torch": "2.14.1+cu130",
+ "cihaz": "cuda"
+}

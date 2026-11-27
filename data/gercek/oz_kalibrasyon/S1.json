@@ -1,0 +1,62 @@
+{
+ "sertifika": {
+  "durum": "gecerli",
+  "birincil": "C",
+  "esik": 8.516915046635763,
+  "hiz": {
+   "nokta": 0.9629468003895004,
+   "alt": 0.6288632165808983,
+   "ust": 2.271670162758618
+  },
+  "aileler": {
+   "C": {
+    "yok_ettigi": [
+     "dagilmis_darbe"
+    ],
+    "a": "gecti",
+    "b": "gecti",
+    "c": "gecti",
+    "c_p": 0.7445376719146684,
+    "hiz": 0.9629468003895004,
+    "hiz_alt": 0.7123933440255414,
+    "hiz_ust": 1.2730667375993328,
+    "sayim": 49,
+    "saat": 50.88546945706667,
+    "silindi": false,
+    "gerekce": "",
+    "kume_alt": 0.864686922798735,
+    "kume_ust": 1.5471637560430234
+   },
+   "R": {
+    "yok_ettigi": [
+     "dagilmis_darbe"
+    ],
+    "a": "gecti",
+    "b": "gecti",
+    "c": "yetersiz",
+    "c_p": NaN,
+    "hiz": 0.6288632165808983,
+    "hiz_alt": 0.07615825299544812,
+    "hiz_ust": 2.271670162758618,
+    "sayim": 2,
+    "saat": 3.180341841066667,
+    "silindi": false,
+    "gerekce": "",
+    "kume_alt": 0.6288632165808983,
+    "kume_ust": 2.271670162758618
+   }
+  },
+  "uyarilar": []
+ },
+ "cetvel": {
+  "hiz": 0.6288632165808983,
+  "aralik": [
+   0.015921438165778058,
+   3.5038015844675368
+  ],
+  "uyumlu": true,
+  "yan_bant_sayim": 1,
+  "yan_bant_payi": 0.5,
+  "saat": 3.180341841066667
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "s0": 27.063180980960404,
+ "d0": 0.1,
+ "P1": {
+  "oran": 0.0,
+  "tuttu": true
+ },
+ "P2": {
+  "oneriler": [
+   {
+    "n": 26,
+    "gulumseme": 26
+   }
+  ],
+  "k4_gulumseme": 27,
+  "a_gulumseme": 30,
+  "tuttu": true
+ },
+ "P3": {
+  "gulumseme": 0.75,
+  "sifir": 0.05,
+  "tuttu": false
+ },
+ "P4": {
+  "oran": 1.0,
+  "tuttu": true,
+  "t5_kabul_bilinen": 0.0,
+  "t5_kabul_ters": 0.15
+ },
+ "P5": {
+  "en_buyuk": 8.881784197001252e-16,
+  "tuttu": true
+ }
+}

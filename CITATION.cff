@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "NADİR: an auditable signal-decomposition engine with null worlds, conservation and an explicit 'unknown'"
+type: software
+authors:
+  - family-names: "Aslan"
+    given-names: "Mert Baran"
+    email: "m.baranaslan0@gmail.com"
+    affiliation: "Department of Electrical and Electronics Engineering, Fırat University, Elazığ, Türkiye"
+repository-code: "https://github.com/mertbaran0/nadir"
+version: "1.0.1"
+date-released: "2026-11-27"
+license: MIT
+keywords:
+  - fast radio bursts
+  - anomaly detection
+  - null hypothesis calibration
+  - signal decomposition
+  - pre-registration
+  - false discovery rate
+  - Breakthrough Listen
+  - Kepler

@@ -1,0 +1,30 @@
+{
+ "n": {
+  "sifir": 50,
+  "gokyuzu": 80,
+  "bilinen": 20
+ },
+ "Q1": {
+  "oran": 0.0,
+  "tuttu": true
+ },
+ "Q2": {
+  "fdr": 0.0,
+  "tuttu": true
+ },
+ "Q3": {
+  "guc": 0.8725,
+  "tuttu": true
+ },
+ "Q4": {
+  "dogru": 0.9885386819484241,
+  "n": 698,
+  "tuttu": true
+ },
+ "betimleyici": {
+  "guc_bolge_p_ile": 0.0,
+  "bilinen_K1": 1.0,
+  "sifir_bolge_p_KS": 0.001804198587197603,
+  "sifir_bolge_p_le_0.05": 0.04
+ }
+}

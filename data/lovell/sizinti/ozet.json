@@ -1,0 +1,64 @@
+{
+ "ozet": {
+  "C": {
+   "8": {
+    "n": 40,
+    "sizinti": 0
+   },
+   "15": {
+    "n": 40,
+    "sizinti": 0
+   },
+   "30": {
+    "n": 40,
+    "sizinti": 0
+   },
+   "60": {
+    "n": 40,
+    "sizinti": 5
+   },
+   "120": {
+    "n": 40,
+    "sizinti": 21
+   }
+  },
+  "R": {
+   "8": {
+    "n": 40,
+    "sizinti": 0
+   },
+   "15": {
+    "n": 40,
+    "sizinti": 0
+   },
+   "30": {
+    "n": 40,
+    "sizinti": 1
+   },
+   "60": {
+    "n": 40,
+    "sizinti": 0
+   },
+   "120": {
+    "n": 40,
+    "sizinti": 9
+   }
+  }
+ },
+ "kapilar": {
+  "K1": {
+   "aile": "C",
+   "sayim": 0,
+   "n": 80,
+   "karar": "TUTTU"
+  },
+  "K2": {
+   "aile": "R",
+   "sayim": 0,
+   "n": 80,
+   "karar": "TUTTU"
+  }
+ },
+ "n_satir": 400,
+ "not": "iki koşu üst üste bindi; 19 yinelenen satır (değerler birebir aynı) çıkarıldı"
+}

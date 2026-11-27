@@ -1,0 +1,9 @@
+[project]
+name = "nadir"
+version = "1.0.1"
+description = "NADİR: auditable signal-decomposition engine with null worlds, conservation and an explicit unknown"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["testler"]
+pythonpath = ["."]

@@ -1,0 +1,7 @@
+# NADİR — yerel çalışma (CPU). Python >= 3.12
+numpy>=2.0
+scipy>=1.14
+matplotlib>=3.9
+pytest>=8.0
+pyfive>=0.4       # Breakthrough Listen HDF5 okuyucu (saf Python; derlenmiş HDF5 gerekmez)
+astropy>=6.0      # Kepler FITS (yalnız okuma)

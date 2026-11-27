@@ -1,0 +1,76 @@
+{
+ "n": 190,
+ "K0": {
+  "dogru_havuz": 0.4979166666666666,
+  "sifir_kabul": 0.04666666666666667,
+  "parazit_kabul": 0.025,
+  "bilinen": 0.5,
+  "tur": {
+   "ters": 0.5,
+   "ton": 0.475,
+   "trombon": 0.5166666666666667,
+   "dizi": 0.5
+  }
+ },
+ "K1": {
+  "dogru_havuz": 0.5625,
+  "sifir_kabul": 0.04,
+  "parazit_kabul": 0.0,
+  "bilinen": 1.0,
+  "tur": {
+   "ters": 0.95,
+   "ton": 0.15,
+   "trombon": 1.0,
+   "dizi": 0.15
+  }
+ },
+ "K2": {
+  "dogru_havuz": 0.9875,
+  "sifir_kabul": 0.06,
+  "parazit_kabul": 0.05,
+  "bilinen": 1.0,
+  "tur": {
+   "ters": 1.0,
+   "ton": 0.95,
+   "trombon": 1.0,
+   "dizi": 1.0
+  }
+ },
+ "K3": {
+  "dogru_havuz": 0.9625,
+  "sifir_kabul": 0.04,
+  "parazit_kabul": 0.05,
+  "bilinen": 1.0,
+  "tur": {
+   "ters": 1.0,
+   "ton": 0.95,
+   "trombon": 0.9,
+   "dizi": 1.0
+  }
+ },
+ "B1": {
+  "K2": 0.9875,
+  "K0": 0.4979166666666666,
+  "tuttu": true
+ },
+ "B2": {
+  "oran": 0.06,
+  "tuttu": true
+ },
+ "B3": {
+  "oran": 0.05,
+  "tuttu": true
+ },
+ "B4": {
+  "fark": 0.4645833333333334,
+  "tuttu": true
+ },
+ "B5": {
+  "gecerli": 1.0,
+  "tuttu": true
+ },
+ "B6": {
+  "en_buyuk": 8.881784197001252e-16,
+  "tuttu": true
+ }
+}

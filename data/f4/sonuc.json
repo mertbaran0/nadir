@@ -1,0 +1,60 @@
+{
+ "F4a": {
+  "sinama": {
+   "esik": 0.016092544421553615,
+   "bulunan": 17,
+   "n": 24,
+   "B_ustu": 3,
+   "C_ustu": 0,
+   "p_kalibrasyon": 0.5555555555555555,
+   "motor_bulunan": 24,
+   "yalniz_motor": 7,
+   "yalniz_fetch": 0,
+   "mcnemar_iki_yonlu": 0.015625,
+   "standart_0.5_bulunan": 16
+  },
+  "on": {
+   "esik": 0.016092544421553615,
+   "bulunan": 6,
+   "n": 8,
+   "B_ustu": 3,
+   "C_ustu": 0,
+   "p_kalibrasyon": 0.5555555555555555,
+   "motor_bulunan": 7,
+   "yalniz_motor": 1,
+   "yalniz_fetch": 0,
+   "mcnemar_iki_yonlu": 1.0,
+   "standart_0.5_bulunan": 5
+  }
+ },
+ "S1": "TUTTU",
+ "F4b": {
+  "sinama": {
+   "esik": 0.9783672690391542,
+   "bulunan": 13,
+   "n": 24,
+   "B_ustu": 3,
+   "C_ustu": 1,
+   "p_kalibrasyon": 1.0,
+   "motor_bulunan": 24,
+   "yalniz_motor": 11,
+   "yalniz_heimdall_fetch": 0,
+   "mcnemar_iki_yonlu": 0.0009765625,
+   "heimdall_aday_saatte_esik_dunyalari": 5095.887096774193
+  },
+  "on": {
+   "esik": 0.9783672690391542,
+   "bulunan": 6,
+   "n": 8,
+   "B_ustu": 3,
+   "C_ustu": 1,
+   "p_kalibrasyon": 1.0,
+   "motor_bulunan": 7,
+   "yalniz_motor": 1,
+   "yalniz_heimdall_fetch": 0,
+   "mcnemar_iki_yonlu": 1.0,
+   "heimdall_aday_saatte_esik_dunyalari": 5095.887096774193
+  }
+ },
+ "S2": "TUTTU"
+}

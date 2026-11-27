@@ -1,0 +1,155 @@
+{
+ "Z1": {
+  "oran": 0.08,
+  "tuttu": true
+ },
+ "Z2": {
+  "fdr": 0.08499729437229436,
+  "tuttu": true
+ },
+ "Z3": {
+  "guc_basamak": 0.9108333333333334,
+  "donem_dogru": 0.9560841720036597,
+  "tur_guc": {
+   "kaybolan": 0.915,
+   "beliren": 0.905,
+   "seviye": 0.9125,
+   "gecici": 0.09,
+   "suruklenme": 0.99
+  },
+  "tuttu": true
+ },
+ "Z4": {
+  "dogru": 0.7377049180327869,
+  "n": 1525,
+  "karisiklik": {
+   "kaybolan": {
+    "kaybolan": 215,
+    "beliren": 0,
+    "seviye": 77,
+    "gecici": 4,
+    "suruklenme": 8,
+    "bilinmiyor": 62
+   },
+   "beliren": {
+    "kaybolan": 0,
+    "beliren": 225,
+    "seviye": 68,
+    "gecici": 6,
+    "suruklenme": 9,
+    "bilinmiyor": 54
+   },
+   "seviye": {
+    "kaybolan": 0,
+    "beliren": 0,
+    "seviye": 310,
+    "gecici": 3,
+    "suruklenme": 7,
+    "bilinmiyor": 45
+   },
+   "gecici": {
+    "kaybolan": 0,
+    "beliren": 0,
+    "seviye": 6,
+    "gecici": 12,
+    "suruklenme": 0,
+    "bilinmiyor": 18
+   },
+   "suruklenme": {
+    "kaybolan": 0,
+    "beliren": 0,
+    "seviye": 11,
+    "gecici": 0,
+    "suruklenme": 363,
+    "bilinmiyor": 22
+   }
+  },
+  "tuttu": false
+ },
+ "korunum_sentetik": 5.551115123125783e-17,
+ "betimleyici_yuruyus": {
+  "n_p_le_0.01": 121,
+  "siniflar": {
+   "bilinmiyor": 27,
+   "suruklenme": 26,
+   "gecici": 8,
+   "seviye": 60
+  }
+ },
+ "n_sinama": 84,
+ "n_red": 1,
+ "bulunan": [
+  {
+   "olcu": "seviye",
+   "bant": 2,
+   "p": 0.001,
+   "sinif": "bilinmiyor",
+   "donem_mjd": null,
+   "aralik_mjd": [
+    "57611",
+    "57758"
+   ]
+  }
+ ],
+ "n_temiz_doluluk": 5,
+ "Z5": {
+  "beliren": {
+   "tespit": 0.95,
+   "sinif": 1.0
+  },
+  "seviye": {
+   "tespit": 0.71,
+   "sinif": 0.7887323943661971
+  },
+  "tuttu": false
+ },
+ "korunum_gercek": 3.469446951953614e-18,
+ "darbe_donem": {
+  "57473": 1,
+  "57611": 1,
+  "57625": 2,
+  "57636": 1,
+  "57758": 1,
+  "57762": 1,
+  "57763": 1,
+  "57768": 1,
+  "57769": 1,
+  "57771": 2,
+  "57779": 2,
+  "57781": 2,
+  "57785": 1,
+  "57787": 2,
+  "57791": 2,
+  "57797": 2,
+  "57798": 1,
+  "57805": 1,
+  "57821": 2,
+  "57826": 5
+ },
+ "dosya_sayisi_mjd": {
+  "57473": 1,
+  "57611": 1,
+  "57625": 2,
+  "57636": 1,
+  "57758": 1,
+  "57762": 1,
+  "57763": 1,
+  "57768": 1,
+  "57769": 1,
+  "57771": 2,
+  "57779": 2,
+  "57781": 1,
+  "57785": 1,
+  "57787": 2,
+  "57791": 2,
+  "57797": 2,
+  "57798": 1,
+  "57805": 1,
+  "57821": 2,
+  "57826": 5
+ },
+ "Z6": {
+  "en_buyuk": 5.551115123125783e-17,
+  "tuttu": true
+ }
+}

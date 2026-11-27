@@ -1,0 +1,1692 @@
+{
+ "T1": {
+  "n": 25,
+  "pay": 1.0,
+  "karar": "TUTTU"
+ },
+ "T2": {
+  "n": 85,
+  "pay": 0.16470588235294117,
+  "karar": "TUTTU"
+ },
+ "supap": {
+  "dm0_G": 0.4,
+  "dm0_S": 0.9058823529411765,
+  "fark": 0.5058823529411764,
+  "karar": "a kalir"
+ },
+ "test_paylari": {
+  "kimlik": {
+   "G": 1.0,
+   "S": 0.16470588235294117
+  },
+  "sinir": {
+   "G": 0.0,
+   "S": 0.058823529411764705
+  },
+  "dm0": {
+   "G": 0.4,
+   "S": 0.9058823529411765
+  },
+  "tek_kanal": {
+   "G": 0.0,
+   "S": 0.0
+  }
+ },
+ "n": {
+  "G": 25,
+  "S": 85
+ },
+ "satirlar": [
+  {
+   "dosya": "57473_72564_J0532+3305_000009.fil",
+   "dunya": null,
+   "t_s": 49.811,
+   "dm": 566.0,
+   "snr": 15.96,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "on"
+  },
+  {
+   "dosya": "57625_19751_J0532+3305_000027.fil",
+   "dunya": null,
+   "t_s": 26.485,
+   "dm": 561.7,
+   "snr": 15.27,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": null,
+   "t_s": 4.758,
+   "dm": 566.0,
+   "snr": 17.75,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "on"
+  },
+  {
+   "dosya": "57758_12646_J0532+3305_000023.fil",
+   "dunya": null,
+   "t_s": 22.698,
+   "dm": 560.1,
+   "snr": 39.8,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "on"
+  },
+  {
+   "dosya": "57763_82789_J0532+3305_000025.fil",
+   "dunya": null,
+   "t_s": 7.833,
+   "dm": 562.8,
+   "snr": 8.11,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "on"
+  },
+  {
+   "dosya": "57768_12810_J0532+3305_000016.fil",
+   "dunya": null,
+   "t_s": 7.877,
+   "dm": 560.1,
+   "snr": 13.45,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57769_11933_J0532+3305_000007.fil",
+   "dunya": null,
+   "t_s": 31.036,
+   "dm": 562.8,
+   "snr": 9.58,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57771_81394_J0532+3305_000018.fil",
+   "dunya": null,
+   "t_s": 20.085,
+   "dm": 560.1,
+   "snr": 10.83,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57779_81277_J0532+3305_000024.fil",
+   "dunya": null,
+   "t_s": 13.662,
+   "dm": 560.1,
+   "snr": 51.77,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57781_65987_J0532+3305_000010.fil",
+   "dunya": null,
+   "t_s": 54.29,
+   "dm": 565.6,
+   "snr": 36.92,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57785_83521_J0532+3305_000009.fil",
+   "dunya": null,
+   "t_s": 37.742,
+   "dm": 560.1,
+   "snr": 12.84,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57787_72568_J0532+3305_000007.fil",
+   "dunya": null,
+   "t_s": 14.787,
+   "dm": 560.1,
+   "snr": 94.01,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57787_70688_J0532+3305_000005.fil",
+   "dunya": null,
+   "t_s": 35.811,
+   "dm": 562.8,
+   "snr": 10.75,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57791_81089_J0532+3305_000005.fil",
+   "dunya": null,
+   "t_s": 17.548,
+   "dm": 560.1,
+   "snr": 7.09,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57797_79331_J0532+3305_000012.fil",
+   "dunya": null,
+   "t_s": 17.043,
+   "dm": 560.1,
+   "snr": 6.66,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57797_79331_J0532+3305_000017.fil",
+   "dunya": null,
+   "t_s": 5.255,
+   "dm": 565.6,
+   "snr": 7.02,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57798_73718_J0532+3305_000027.fil",
+   "dunya": null,
+   "t_s": 13.544,
+   "dm": 565.6,
+   "snr": 102.63,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57805_81359_J0532+3305_000025.fil",
+   "dunya": null,
+   "t_s": 39.596,
+   "dm": 557.3,
+   "snr": 43.81,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57821_66823_J0532+3305_000017.fil",
+   "dunya": null,
+   "t_s": 9.409,
+   "dm": 565.6,
+   "snr": 21.76,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57821_66823_J0532+3305_000023.fil",
+   "dunya": null,
+   "t_s": 8.836,
+   "dm": 568.3,
+   "snr": 25.54,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_71672_J0532+3305_000023.fil",
+   "dunya": null,
+   "t_s": 28.01,
+   "dm": 560.1,
+   "snr": 22.16,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000000.fil",
+   "dunya": null,
+   "t_s": 52.678,
+   "dm": 562.8,
+   "snr": 9.59,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_71672_J0532+3305_000017.fil",
+   "dunya": null,
+   "t_s": 21.892,
+   "dm": 562.8,
+   "snr": 12.55,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000021.fil",
+   "dunya": null,
+   "t_s": 5.558,
+   "dm": 560.1,
+   "snr": 6.93,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000015.fil",
+   "dunya": null,
+   "t_s": 49.223,
+   "dm": 560.1,
+   "snr": 6.96,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "G",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57473_72564_J0532+3305_000009.fil",
+   "dunya": 1,
+   "t_s": 53.135,
+   "dm": 467.2,
+   "snr": 6.02,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57473_72564_J0532+3305_000009.fil",
+   "dunya": 2,
+   "t_s": 8.278,
+   "dm": 505.8,
+   "snr": 6.06,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57473_72564_J0532+3305_000009.fil",
+   "dunya": 2,
+   "t_s": 30.78,
+   "dm": 527.3,
+   "snr": 6.08,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57473_72564_J0532+3305_000009.fil",
+   "dunya": 3,
+   "t_s": 8.303,
+   "dm": 467.2,
+   "snr": 6.19,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57611_38898_J0532+3305_000003.fil",
+   "dunya": 1,
+   "t_s": 30.407,
+   "dm": 589.6,
+   "snr": 6.02,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57611_38898_J0532+3305_000003.fil",
+   "dunya": 2,
+   "t_s": 38.642,
+   "dm": 527.3,
+   "snr": 6.02,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57625_19751_J0532+3305_000026.fil",
+   "dunya": 4,
+   "t_s": 36.659,
+   "dm": 651.9,
+   "snr": 6.07,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": 1,
+   "t_s": 0.324,
+   "dm": 477.9,
+   "snr": 6.78,
+   "testler": {
+    "sinir": "evet",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": 1,
+   "t_s": 23.187,
+   "dm": 527.3,
+   "snr": 6.32,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": 1,
+   "t_s": 38.015,
+   "dm": 454.3,
+   "snr": 7.14,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": 1,
+   "t_s": 55.497,
+   "dm": 553.1,
+   "snr": 7.7,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": 1,
+   "t_s": 57.797,
+   "dm": 634.7,
+   "snr": 6.33,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": 2,
+   "t_s": 2.105,
+   "dm": 499.4,
+   "snr": 7.89,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": 2,
+   "t_s": 39.422,
+   "dm": 611.1,
+   "snr": 6.01,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": 2,
+   "t_s": 55.644,
+   "dm": 452.1,
+   "snr": 6.62,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": 3,
+   "t_s": 2.243,
+   "dm": 467.2,
+   "snr": 7.06,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": 3,
+   "t_s": 31.556,
+   "dm": 484.4,
+   "snr": 6.08,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": 3,
+   "t_s": 37.935,
+   "dm": 488.7,
+   "snr": 6.19,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": 4,
+   "t_s": 2.267,
+   "dm": 452.1,
+   "snr": 6.78,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57636_41276_J0532+3305_000017.fil",
+   "dunya": 4,
+   "t_s": 0.432,
+   "dm": 460.7,
+   "snr": 6.44,
+   "testler": {
+    "sinir": "evet",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57762_12049_J0532+3305_000022.fil",
+   "dunya": 2,
+   "t_s": 56.951,
+   "dm": 623.3,
+   "snr": 6.04,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57762_12049_J0532+3305_000022.fil",
+   "dunya": 3,
+   "t_s": 47.811,
+   "dm": 598.6,
+   "snr": 6.31,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57762_12049_J0532+3305_000022.fil",
+   "dunya": 3,
+   "t_s": 52.091,
+   "dm": 450.0,
+   "snr": 6.37,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57762_12049_J0532+3305_000022.fil",
+   "dunya": 4,
+   "t_s": 58.227,
+   "dm": 609.6,
+   "snr": 6.25,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "on"
+  },
+  {
+   "dosya": "57768_12810_J0532+3305_000016.fil",
+   "dunya": 4,
+   "t_s": 37.274,
+   "dm": 557.3,
+   "snr": 6.0,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57769_11933_J0532+3305_000007.fil",
+   "dunya": 1,
+   "t_s": 6.312,
+   "dm": 593.1,
+   "snr": 6.72,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57769_11933_J0532+3305_000007.fil",
+   "dunya": 1,
+   "t_s": 14.197,
+   "dm": 571.1,
+   "snr": 7.4,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57769_11933_J0532+3305_000007.fil",
+   "dunya": 2,
+   "t_s": 6.345,
+   "dm": 551.8,
+   "snr": 6.34,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57769_11933_J0532+3305_000007.fil",
+   "dunya": 2,
+   "t_s": 14.182,
+   "dm": 590.3,
+   "snr": 6.74,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57769_11933_J0532+3305_000007.fil",
+   "dunya": 3,
+   "t_s": 14.258,
+   "dm": 513.3,
+   "snr": 6.84,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57769_11933_J0532+3305_000007.fil",
+   "dunya": 4,
+   "t_s": 52.136,
+   "dm": 452.8,
+   "snr": 6.68,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57771_81394_J0532+3305_000018.fil",
+   "dunya": 2,
+   "t_s": 27.204,
+   "dm": 524.3,
+   "snr": 6.15,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57771_81394_J0532+3305_000024.fil",
+   "dunya": 4,
+   "t_s": 46.735,
+   "dm": 458.3,
+   "snr": 6.42,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57779_81277_J0532+3305_000024.fil",
+   "dunya": 1,
+   "t_s": 13.783,
+   "dm": 480.3,
+   "snr": 8.4,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57779_81277_J0532+3305_000024.fil",
+   "dunya": 3,
+   "t_s": 13.736,
+   "dm": 576.6,
+   "snr": 9.18,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57779_81277_J0532+3305_000024.fil",
+   "dunya": 4,
+   "t_s": 13.832,
+   "dm": 606.8,
+   "snr": 7.21,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57781_65987_J0532+3305_000010.fil",
+   "dunya": 2,
+   "t_s": 0.082,
+   "dm": 524.3,
+   "snr": 7.55,
+   "testler": {
+    "sinir": "evet",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57781_65987_J0532+3305_000010.fil",
+   "dunya": 3,
+   "t_s": 0.102,
+   "dm": 466.5,
+   "snr": 7.59,
+   "testler": {
+    "sinir": "evet",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57781_65987_J0532+3305_000010.fil",
+   "dunya": 4,
+   "t_s": 0.033,
+   "dm": 474.8,
+   "snr": 6.56,
+   "testler": {
+    "sinir": "evet",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57787_70688_J0532+3305_000005.fil",
+   "dunya": 1,
+   "t_s": 25.479,
+   "dm": 601.3,
+   "snr": 6.13,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57787_70688_J0532+3305_000005.fil",
+   "dunya": 4,
+   "t_s": 11.944,
+   "dm": 631.6,
+   "snr": 7.16,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57787_70688_J0532+3305_000005.fil",
+   "dunya": 4,
+   "t_s": 50.066,
+   "dm": 568.3,
+   "snr": 6.2,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57787_72568_J0532+3305_000007.fil",
+   "dunya": 1,
+   "t_s": 14.85,
+   "dm": 628.8,
+   "snr": 6.51,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57787_72568_J0532+3305_000007.fil",
+   "dunya": 3,
+   "t_s": 14.856,
+   "dm": 620.6,
+   "snr": 6.52,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57787_72568_J0532+3305_000007.fil",
+   "dunya": 4,
+   "t_s": 15.016,
+   "dm": 450.0,
+   "snr": 6.75,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57791_81089_J0532+3305_000005.fil",
+   "dunya": 2,
+   "t_s": 53.393,
+   "dm": 463.8,
+   "snr": 6.37,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57791_81089_J0532+3305_000005.fil",
+   "dunya": 3,
+   "t_s": 53.363,
+   "dm": 510.5,
+   "snr": 6.19,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57791_81089_J0532+3305_000005.fil",
+   "dunya": 4,
+   "t_s": 53.391,
+   "dm": 472.0,
+   "snr": 7.1,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57791_81089_J0532+3305_000011.fil",
+   "dunya": 4,
+   "t_s": 13.123,
+   "dm": 521.5,
+   "snr": 6.29,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57797_79331_J0532+3305_000012.fil",
+   "dunya": 4,
+   "t_s": 27.392,
+   "dm": 609.6,
+   "snr": 6.16,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57797_79331_J0532+3305_000017.fil",
+   "dunya": 2,
+   "t_s": 52.519,
+   "dm": 472.0,
+   "snr": 6.58,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57797_79331_J0532+3305_000017.fil",
+   "dunya": 3,
+   "t_s": 52.533,
+   "dm": 450.0,
+   "snr": 6.93,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57797_79331_J0532+3305_000017.fil",
+   "dunya": 4,
+   "t_s": 52.562,
+   "dm": 538.0,
+   "snr": 6.39,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57798_73718_J0532+3305_000027.fil",
+   "dunya": 1,
+   "t_s": 13.607,
+   "dm": 595.8,
+   "snr": 7.12,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57798_73718_J0532+3305_000027.fil",
+   "dunya": 1,
+   "t_s": 57.643,
+   "dm": 634.3,
+   "snr": 6.31,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57798_73718_J0532+3305_000027.fil",
+   "dunya": 2,
+   "t_s": 13.482,
+   "dm": 455.5,
+   "snr": 10.12,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57798_73718_J0532+3305_000027.fil",
+   "dunya": 3,
+   "t_s": 13.605,
+   "dm": 582.1,
+   "snr": 9.17,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57798_73718_J0532+3305_000027.fil",
+   "dunya": 3,
+   "t_s": 22.436,
+   "dm": 639.8,
+   "snr": 6.34,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57798_73718_J0532+3305_000027.fil",
+   "dunya": 4,
+   "t_s": 13.377,
+   "dm": 474.8,
+   "snr": 7.25,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57805_81359_J0532+3305_000025.fil",
+   "dunya": 1,
+   "t_s": 25.616,
+   "dm": 604.1,
+   "snr": 6.3,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57805_81359_J0532+3305_000025.fil",
+   "dunya": 1,
+   "t_s": 39.746,
+   "dm": 461.0,
+   "snr": 6.03,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57821_66823_J0532+3305_000017.fil",
+   "dunya": 3,
+   "t_s": 40.312,
+   "dm": 535.3,
+   "snr": 6.27,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57821_66823_J0532+3305_000023.fil",
+   "dunya": 1,
+   "t_s": 54.943,
+   "dm": 502.3,
+   "snr": 9.85,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57821_66823_J0532+3305_000023.fil",
+   "dunya": 2,
+   "t_s": 55.052,
+   "dm": 620.6,
+   "snr": 7.85,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57821_66823_J0532+3305_000023.fil",
+   "dunya": 3,
+   "t_s": 54.932,
+   "dm": 582.1,
+   "snr": 8.04,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57821_66823_J0532+3305_000023.fil",
+   "dunya": 3,
+   "t_s": 54.61,
+   "dm": 631.6,
+   "snr": 6.14,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57821_66823_J0532+3305_000023.fil",
+   "dunya": 3,
+   "t_s": 56.062,
+   "dm": 645.4,
+   "snr": 7.17,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57821_66823_J0532+3305_000023.fil",
+   "dunya": 4,
+   "t_s": 54.815,
+   "dm": 466.5,
+   "snr": 7.23,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57821_66823_J0532+3305_000023.fil",
+   "dunya": 4,
+   "t_s": 56.096,
+   "dm": 626.1,
+   "snr": 6.99,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_71672_J0532+3305_000017.fil",
+   "dunya": 1,
+   "t_s": 22.129,
+   "dm": 494.0,
+   "snr": 6.11,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_71672_J0532+3305_000017.fil",
+   "dunya": 1,
+   "t_s": 27.113,
+   "dm": 477.5,
+   "snr": 6.01,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_71672_J0532+3305_000017.fil",
+   "dunya": 1,
+   "t_s": 54.178,
+   "dm": 648.1,
+   "snr": 6.01,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_71672_J0532+3305_000017.fil",
+   "dunya": 3,
+   "t_s": 27.081,
+   "dm": 466.5,
+   "snr": 6.06,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_71672_J0532+3305_000017.fil",
+   "dunya": 4,
+   "t_s": 37.362,
+   "dm": 474.8,
+   "snr": 6.06,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000000.fil",
+   "dunya": 1,
+   "t_s": 26.585,
+   "dm": 452.8,
+   "snr": 7.78,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000000.fil",
+   "dunya": 1,
+   "t_s": 31.009,
+   "dm": 499.5,
+   "snr": 6.08,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000000.fil",
+   "dunya": 2,
+   "t_s": 26.624,
+   "dm": 483.0,
+   "snr": 8.25,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000000.fil",
+   "dunya": 2,
+   "t_s": 30.947,
+   "dm": 648.1,
+   "snr": 6.7,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000000.fil",
+   "dunya": 3,
+   "t_s": 26.575,
+   "dm": 483.0,
+   "snr": 8.17,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000000.fil",
+   "dunya": 3,
+   "t_s": 30.98,
+   "dm": 612.3,
+   "snr": 6.26,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000000.fil",
+   "dunya": 4,
+   "t_s": 26.638,
+   "dm": 461.0,
+   "snr": 7.91,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000015.fil",
+   "dunya": 2,
+   "t_s": 13.667,
+   "dm": 584.8,
+   "snr": 6.61,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "hayir",
+    "tek_kanal": "hayir",
+    "kimlik": "evet"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000015.fil",
+   "dunya": 4,
+   "t_s": 29.772,
+   "dm": 466.5,
+   "snr": 6.67,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000021.fil",
+   "dunya": 1,
+   "t_s": 9.388,
+   "dm": 452.8,
+   "snr": 6.09,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  },
+  {
+   "dosya": "57826_73552_J0532+3305_000021.fil",
+   "dunya": 4,
+   "t_s": 33.124,
+   "dm": 538.0,
+   "snr": 6.68,
+   "testler": {
+    "sinir": "hayir",
+    "dm0": "evet",
+    "tek_kanal": "hayir",
+    "kimlik": "hayir"
+   },
+   "kume": "S",
+   "grup": "sinama"
+  }
+ ]
+}

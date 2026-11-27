@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" font-family="sans-serif" font-size="12">
+<rect width="640" height="360" fill="white"/>
+<text x="320.0" y="20" text-anchor="middle" font-size="14">Fp — W = 40 ms (tüm parazit senaryoları)</text>
+<line x1="60" x2="490" y1="310" y2="310" stroke="#ddd"/>
+<text x="52" y="314" text-anchor="end">0.00</text>
+<line x1="60" x2="490" y1="242.5" y2="242.5" stroke="#ddd"/>
+<text x="52" y="246.5" text-anchor="end">0.25</text>
+<line x1="60" x2="490" y1="175.0" y2="175.0" stroke="#ddd"/>
+<text x="52" y="179.0" text-anchor="end">0.50</text>
+<line x1="60" x2="490" y1="107.5" y2="107.5" stroke="#ddd"/>
+<text x="52" y="111.5" text-anchor="end">0.75</text>
+<line x1="60" x2="490" y1="40.0" y2="40.0" stroke="#ddd"/>
+<text x="52" y="44.0" text-anchor="end">1.00</text>
+<text x="60.0" y="328" text-anchor="middle">10</text>
+<text x="121.42857142857142" y="328" text-anchor="middle">20</text>
+<text x="182.85714285714283" y="328" text-anchor="middle">100</text>
+<text x="244.28571428571428" y="328" text-anchor="middle">150</text>
+<text x="305.71428571428567" y="328" text-anchor="middle">300</text>
+<text x="367.14285714285717" y="328" text-anchor="middle">500</text>
+<text x="428.57142857142856" y="328" text-anchor="middle">1000</text>
+<text x="490.0" y="328" text-anchor="middle">3000</text>
+<text x="275.0" y="348" text-anchor="middle">DM (pc/cm³)</text>
+<polyline fill="none" stroke="#888888" stroke-width="2" points="60.0,40.0 121.4,40.0 182.9,40.0 244.3,40.0 305.7,40.0 367.1,40.0 428.6,40.0 490.0,40.0"/>
+<circle cx="60.0" cy="40.0" r="3" fill="#888888"/>
+<circle cx="121.4" cy="40.0" r="3" fill="#888888"/>
+<circle cx="182.9" cy="40.0" r="3" fill="#888888"/>
+<circle cx="244.3" cy="40.0" r="3" fill="#888888"/>
+<circle cx="305.7" cy="40.0" r="3" fill="#888888"/>
+<circle cx="367.1" cy="40.0" r="3" fill="#888888"/>
+<circle cx="428.6" cy="40.0" r="3" fill="#888888"/>
+<circle cx="490.0" cy="40.0" r="3" fill="#888888"/>
+<rect x="505" y="40" width="12" height="12" fill="#888888"/>
+<text x="522" y="50">ham</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="60.0,40.0 121.4,40.0 182.9,40.0 244.3,40.0 305.7,40.0 367.1,40.0 428.6,40.0 490.0,40.0"/>
+<circle cx="60.0" cy="40.0" r="3" fill="#1f77b4"/>
+<circle cx="121.4" cy="40.0" r="3" fill="#1f77b4"/>
+<circle cx="182.9" cy="40.0" r="3" fill="#1f77b4"/>
+<circle cx="244.3" cy="40.0" r="3" fill="#1f77b4"/>
+<circle cx="305.7" cy="40.0" r="3" fill="#1f77b4"/>
+<circle cx="367.1" cy="40.0" r="3" fill="#1f77b4"/>
+<circle cx="428.6" cy="40.0" r="3" fill="#1f77b4"/>
+<circle cx="490.0" cy="40.0" r="3" fill="#1f77b4"/>
+<rect x="505" y="58" width="12" height="12" fill="#1f77b4"/>
+<text x="522" y="68">iqrm</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="60.0,310.0 121.4,297.1 182.9,40.0 244.3,40.0 305.7,40.0 367.1,40.0 428.6,40.0 490.0,40.0"/>
+<circle cx="60.0" cy="310.0" r="3" fill="#d62728"/>
+<circle cx="121.4" cy="297.1" r="3" fill="#d62728"/>
+<circle cx="182.9" cy="40.0" r="3" fill="#d62728"/>
+<circle cx="244.3" cy="40.0" r="3" fill="#d62728"/>
+<circle cx="305.7" cy="40.0" r="3" fill="#d62728"/>
+<circle cx="367.1" cy="40.0" r="3" fill="#d62728"/>
+<circle cx="428.6" cy="40.0" r="3" fill="#d62728"/>
+<circle cx="490.0" cy="40.0" r="3" fill="#d62728"/>
+<rect x="505" y="76" width="12" height="12" fill="#d62728"/>
+<text x="522" y="86">zdmf</text>
+<polyline fill="none" stroke="#9467bd" stroke-width="2" points="60.0,310.0 121.4,303.6 182.9,40.0 244.3,40.0 305.7,40.0 367.1,40.0 428.6,40.0 490.0,40.0"/>
+<circle cx="60.0" cy="310.0" r="3" fill="#9467bd"/>
+<circle cx="121.4" cy="303.6" r="3" fill="#9467bd"/>
+<circle cx="182.9" cy="40.0" r="3" fill="#9467bd"/>
+<circle cx="244.3" cy="40.0" r="3" fill="#9467bd"/>
+<circle cx="305.7" cy="40.0" r="3" fill="#9467bd"/>
+<circle cx="367.1" cy="40.0" r="3" fill="#9467bd"/>
+<circle cx="428.6" cy="40.0" r="3" fill="#9467bd"/>
+<circle cx="490.0" cy="40.0" r="3" fill="#9467bd"/>
+<rect x="505" y="94" width="12" height="12" fill="#9467bd"/>
+<text x="522" y="104">iqrm_zdmf</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="60.0,50.7 121.4,50.7 182.9,40.0 244.3,40.0 305.7,40.0 367.1,40.0 428.6,40.0 490.0,40.0"/>
+<circle cx="60.0" cy="50.7" r="3" fill="#2ca02c"/>
+<circle cx="121.4" cy="50.7" r="3" fill="#2ca02c"/>
+<circle cx="182.9" cy="40.0" r="3" fill="#2ca02c"/>
+<circle cx="244.3" cy="40.0" r="3" fill="#2ca02c"/>
+<circle cx="305.7" cy="40.0" r="3" fill="#2ca02c"/>
+<circle cx="367.1" cy="40.0" r="3" fill="#2ca02c"/>
+<circle cx="428.6" cy="40.0" r="3" fill="#2ca02c"/>
+<circle cx="490.0" cy="40.0" r="3" fill="#2ca02c"/>
+<rect x="505" y="112" width="12" height="12" fill="#2ca02c"/>
+<text x="522" y="122">rf_korumali</text>
+</svg>

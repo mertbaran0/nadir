@@ -1,0 +1,232 @@
+{
+ "_not": "Hombal ve ark. 2026 (arXiv:2601.08351) deney duzeninden esinlenmistir; onlarin 21 parazit gerceklestirmesinin tam listesi okunan kaynakta yok, bu liste birebir degildir. Olcek 'kucuk' gelistirme icindir; makale kosusu icin 'tam' kullanilmalidir.",
+ "olcek": "kucuk",
+ "ana_tohum": 2026,
+ "darbe": {
+  "tur": "dizi",
+  "dm": [
+   10,
+   20,
+   100,
+   150,
+   300,
+   500,
+   1000,
+   3000
+  ],
+  "genislik_s": [
+   0.008,
+   0.04,
+   0.08,
+   0.8
+  ],
+  "snr": [
+   9.1,
+   14.1,
+   42.4,
+   84.9,
+   141.4
+  ],
+  "periyot_s": 8.0,
+  "sayi": 6,
+  "ilk_varis_s": 1.0
+ },
+ "parazit_secenekleri": [
+  [],
+  [
+   {
+    "tur": "dar",
+    "siddet": 0.5,
+    "oran": 0.1
+   }
+  ],
+  [
+   {
+    "tur": "dar",
+    "siddet": 1.0,
+    "oran": 0.1
+   }
+  ],
+  [
+   {
+    "tur": "dar",
+    "siddet": 2.0,
+    "oran": 0.1
+   }
+  ],
+  [
+   {
+    "tur": "genis",
+    "siddet": 0.5,
+    "oran": 0.1
+   }
+  ],
+  [
+   {
+    "tur": "genis",
+    "siddet": 1.0,
+    "oran": 0.1
+   }
+  ],
+  [
+   {
+    "tur": "genis",
+    "siddet": 2.0,
+    "oran": 0.1
+   }
+  ],
+  [
+   {
+    "tur": "periyodik",
+    "siddet": 0.5,
+    "oran": 0.1
+   }
+  ],
+  [
+   {
+    "tur": "periyodik",
+    "siddet": 1.0,
+    "oran": 0.1
+   }
+  ],
+  [
+   {
+    "tur": "periyodik",
+    "siddet": 2.0,
+    "oran": 0.1
+   }
+  ],
+  [
+   {
+    "tur": "dar",
+    "siddet": 0.5,
+    "oran": 0.05
+   },
+   {
+    "tur": "genis",
+    "siddet": 0.5,
+    "oran": 0.05
+   }
+  ],
+  [
+   {
+    "tur": "dar",
+    "siddet": 2.0,
+    "oran": 0.05
+   },
+   {
+    "tur": "genis",
+    "siddet": 2.0,
+    "oran": 0.05
+   }
+  ],
+  [
+   {
+    "tur": "dar",
+    "siddet": 0.5,
+    "oran": 0.05
+   },
+   {
+    "tur": "periyodik",
+    "siddet": 0.5,
+    "oran": 0.05
+   }
+  ],
+  [
+   {
+    "tur": "dar",
+    "siddet": 2.0,
+    "oran": 0.05
+   },
+   {
+    "tur": "periyodik",
+    "siddet": 2.0,
+    "oran": 0.05
+   }
+  ],
+  [
+   {
+    "tur": "genis",
+    "siddet": 0.5,
+    "oran": 0.05
+   },
+   {
+    "tur": "periyodik",
+    "siddet": 0.5,
+    "oran": 0.05
+   }
+  ],
+  [
+   {
+    "tur": "genis",
+    "siddet": 2.0,
+    "oran": 0.05
+   },
+   {
+    "tur": "periyodik",
+    "siddet": 2.0,
+    "oran": 0.05
+   }
+  ],
+  [
+   {
+    "tur": "dar",
+    "siddet": 0.5,
+    "oran": 0.05
+   },
+   {
+    "tur": "genis",
+    "siddet": 0.5,
+    "oran": 0.05
+   },
+   {
+    "tur": "periyodik",
+    "siddet": 0.5,
+    "oran": 0.05
+   }
+  ],
+  [
+   {
+    "tur": "dar",
+    "siddet": 2.0,
+    "oran": 0.05
+   },
+   {
+    "tur": "genis",
+    "siddet": 2.0,
+    "oran": 0.05
+   },
+   {
+    "tur": "periyodik",
+    "siddet": 2.0,
+    "oran": 0.05
+   }
+  ],
+  [
+   {
+    "tur": "dar",
+    "siddet": 1.0,
+    "oran": 0.25
+   }
+  ],
+  [
+   {
+    "tur": "genis",
+    "siddet": 1.0,
+    "oran": 0.25
+   }
+  ],
+  [
+   {
+    "tur": "periyodik",
+    "siddet": 1.0,
+    "oran": 0.25
+   }
+  ]
+ ],
+ "huzme": null,
+ "k2": [],
+ "kirmizi": null,
+ "kazanc": null,
+ "kirpma": null
+}

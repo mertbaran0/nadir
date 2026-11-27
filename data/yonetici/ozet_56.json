@@ -1,0 +1,60 @@
+{
+ "gunler": {
+  "57644": {
+   "kullan": "yonetici",
+   "izin_sinif": [
+    16,
+    0,
+    3
+   ],
+   "izin": 19,
+   "parca": [
+    596,
+    112,
+    38
+   ],
+   "C_yonetici": 9,
+   "C_kuresel": 7,
+   "katalog_yonetici": 46,
+   "katalog_kuresel": 42,
+   "hedef_yonetici": 1872,
+   "hedef_kuresel": 1827
+  },
+  "57645": {
+   "kullan": "yonetici",
+   "izin_sinif": [
+    16,
+    1,
+    1
+   ],
+   "izin": 18,
+   "parca": [
+    555,
+    104,
+    35
+   ],
+   "C_yonetici": 6,
+   "C_kuresel": 5,
+   "katalog_yonetici": 64,
+   "katalog_kuresel": 63,
+   "hedef_yonetici": 1886,
+   "hedef_kuresel": 1884
+  }
+ },
+ "Y1": {
+  "C_asim": 15,
+  "beklenen": 12.724923608177779,
+  "p": 0.29711092601221545,
+  "tuttu": true
+ },
+ "Y2": {
+  "yonetici": 110,
+  "kuresel": 105,
+  "kazanc": 5,
+  "tuttu": true
+ },
+ "Y3": {
+  "kayip": 0,
+  "tuttu": true
+ }
+}

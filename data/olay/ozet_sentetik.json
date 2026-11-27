@@ -1,0 +1,27 @@
+{
+ "E1": {
+  "oran": 0.097,
+  "tuttu": false
+ },
+ "E2": {
+  "saptama": 0.99,
+  "yer": 1.0,
+  "tuttu": true
+ },
+ "E3": {
+  "saptama": 0.992,
+  "yer": 1.0,
+  "son_iki_saptama": 0.984,
+  "tuttu": true
+ },
+ "E4": {
+  "saptama": 0.998,
+  "isaret_orani": 0.998,
+  "yanlis_isaret": 0.466,
+  "tuttu": true
+ },
+ "E5": {
+  "en_buyuk": 0.0,
+  "tuttu": true
+ }
+}

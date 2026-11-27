@@ -1,0 +1,142 @@
+{
+ "Z1": {
+  "oran": 0.1,
+  "tuttu": true
+ },
+ "Z2": {
+  "fdr": 0.07554717504717505,
+  "tuttu": true
+ },
+ "Z3": {
+  "guc_basamak": 0.8883333333333333,
+  "donem_dogru": 0.9559099437148217,
+  "tur_guc": {
+   "kaybolan": 0.9,
+   "beliren": 0.89,
+   "seviye": 0.875,
+   "gecici": 0.125,
+   "suruklenme": 0.995
+  },
+  "tuttu": true
+ },
+ "Z4": {
+  "dogru": 0.5535006605019815,
+  "n": 1514,
+  "karisiklik": {
+   "kaybolan": {
+    "kaybolan": 149,
+    "beliren": 0,
+    "seviye": 8,
+    "gecici": 0,
+    "suruklenme": 17,
+    "bilinmiyor": 186
+   },
+   "beliren": {
+    "kaybolan": 0,
+    "beliren": 139,
+    "seviye": 5,
+    "gecici": 0,
+    "suruklenme": 13,
+    "bilinmiyor": 199
+   },
+   "seviye": {
+    "kaybolan": 0,
+    "beliren": 0,
+    "seviye": 152,
+    "gecici": 0,
+    "suruklenme": 14,
+    "bilinmiyor": 184
+   },
+   "gecici": {
+    "kaybolan": 0,
+    "beliren": 0,
+    "seviye": 4,
+    "gecici": 7,
+    "suruklenme": 1,
+    "bilinmiyor": 38
+   },
+   "suruklenme": {
+    "kaybolan": 0,
+    "beliren": 0,
+    "seviye": 0,
+    "gecici": 0,
+    "suruklenme": 391,
+    "bilinmiyor": 7
+   }
+  },
+  "tuttu": false
+ },
+ "korunum_sentetik": 5.551115123125783e-17,
+ "betimleyici_yuruyus": {
+  "n_p_le_0.01": 127,
+  "siniflar": {
+   "suruklenme": 44,
+   "bilinmiyor": 67,
+   "seviye": 16
+  }
+ },
+ "n_sinama": 84,
+ "n_red": 0,
+ "bulunan": [],
+ "n_temiz_doluluk": 5,
+ "Z5": {
+  "beliren": {
+   "tespit": 0.76,
+   "sinif": 0.7368421052631579
+  },
+  "seviye": {
+   "tespit": 0.53,
+   "sinif": 0.5660377358490566
+  },
+  "tuttu": false
+ },
+ "korunum_gercek": 3.469446951953614e-18,
+ "darbe_donem": {
+  "57473": 1,
+  "57611": 1,
+  "57625": 2,
+  "57636": 1,
+  "57758": 1,
+  "57762": 1,
+  "57763": 1,
+  "57768": 1,
+  "57769": 1,
+  "57771": 2,
+  "57779": 2,
+  "57781": 2,
+  "57785": 1,
+  "57787": 2,
+  "57791": 2,
+  "57797": 2,
+  "57798": 1,
+  "57805": 1,
+  "57821": 2,
+  "57826": 5
+ },
+ "dosya_sayisi_mjd": {
+  "57473": 1,
+  "57611": 1,
+  "57625": 2,
+  "57636": 1,
+  "57758": 1,
+  "57762": 1,
+  "57763": 1,
+  "57768": 1,
+  "57769": 1,
+  "57771": 2,
+  "57779": 2,
+  "57781": 1,
+  "57785": 1,
+  "57787": 2,
+  "57791": 2,
+  "57797": 2,
+  "57798": 1,
+  "57805": 1,
+  "57821": 2,
+  "57826": 5
+ },
+ "Z6": {
+  "en_buyuk": 5.551115123125783e-17,
+  "tuttu": true
+ }
+}

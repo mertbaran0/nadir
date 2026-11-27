@@ -1,0 +1,49 @@
+{
+ "n": {
+  "P1": 200,
+  "P2": 100,
+  "P3": 50
+ },
+ "P1": {
+  "oran": 0.05,
+  "ks_p": 0.24331904694343645,
+  "analitik_esik": 5.079204985901026,
+  "analitik_deneme": 263840,
+  "analitik_far": 1.0,
+  "tuttu": true
+ },
+ "P2": {
+  "oran": 0.5,
+  "fft_oran": 0.01,
+  "harmonik_dogru": 0.56,
+  "genel_p_005": 0.58,
+  "kararlar": {
+   "periyodik": 58,
+   "tek parlak darbe": 0,
+   "periyodik degil": 42
+  },
+  "tuttu": false
+ },
+ "P3": {
+  "tek_darbede_periyodik": 0.06,
+  "dizide_tek_darbe": 0.0,
+  "n_dizi": 50,
+  "tuttu": true
+ },
+ "P4": {
+  "en_buyuk": 1.7763568394002505e-15,
+  "tuttu": true
+ },
+ "P5": {
+  "a_oran": 0.56,
+  "a_medyan": 0.45295803428372605,
+  "b_ks_p": 0.9994508350279725,
+  "tuttu": false
+ },
+ "P6": {
+  "dosyalar": [],
+  "sayi": 0,
+  "n": 0,
+  "tuttu": false
+ }
+}

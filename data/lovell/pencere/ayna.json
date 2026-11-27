@@ -1,0 +1,23 @@
+{
+ "snr": 60.0,
+ "on": {
+  "n": 40,
+  "dedektor": 40,
+  "arama": 0,
+  "ayna": 40,
+  "ayna_saf_yanlis": 1,
+  "yalniz_dedektor": 0,
+  "yalniz_ayna": 0,
+  "mcnemar_p_dedektor_ustun": 1.0
+ },
+ "sinama": {
+  "n": 40,
+  "dedektor": 40,
+  "arama": 1,
+  "ayna": 40,
+  "ayna_saf_yanlis": 0,
+  "yalniz_dedektor": 0,
+  "yalniz_ayna": 0,
+  "mcnemar_p_dedektor_ustun": 1.0
+ }
+}

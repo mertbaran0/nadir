@@ -1,0 +1,57 @@
+{
+ "sertifika": {
+  "durum": "aralikli",
+  "birincil": "C",
+  "esik": 0.7119570970535279,
+  "hiz": {
+   "nokta": 1.8451789722957002,
+   "alt": 0.0,
+   "ust": 7.932519623296077
+  },
+  "aileler": {
+   "C": {
+    "yok_ettigi": [
+     "dagilmis_darbe"
+    ],
+    "a": "gecti",
+    "b": "gecti",
+    "c": "kaldi",
+    "c_p": 0.008823180748192187,
+    "hiz": 1.8451789722957002,
+    "hiz_alt": 0.9211066948299039,
+    "hiz_ust": 3.3015348724235354,
+    "sayim": 11,
+    "saat": 5.961481333333333,
+    "silindi": false,
+    "gerekce": "",
+    "kume_alt": 0.7548459432118773,
+    "kume_ust": 7.932519623296077
+   },
+   "R": {
+    "yok_ettigi": [
+     "dagilmis_darbe"
+    ],
+    "a": "gecti",
+    "b": "gecti",
+    "c": "yetersiz",
+    "c_p": NaN,
+    "hiz": 0.0,
+    "hiz_alt": 0.0,
+    "hiz_ust": 7.425428509161458,
+    "sayim": 0,
+    "saat": 0.49679011111111115,
+    "silindi": false,
+    "gerekce": "",
+    "kume_alt": 0.0,
+    "kume_ust": 7.425428509161458
+   }
+  },
+  "uyarilar": []
+ },
+ "s2": {
+  "sayim": 8,
+  "saat": 3.9743208888888892,
+  "hiz": 2.0129225152316725,
+  "kapsar": true
+ }
+}

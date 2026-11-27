@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NADIR Discovery Engine</title>
+<!-- Stage 31: experiment engine. One page that flows downwards:
+     load data → data info and type confirmation → catalogue → parameters → live test → results. Server: arayuz/sunucu.py (/),
+     back end: arayuz/motor.py. External resources are optional (Inter, KaTeX); the page works offline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root{--bg:#07090f;--bg2:#0c1018;--yuzey:rgba(255,255,255,.035);--yuzey2:rgba(255,255,255,.065);--cizgi:rgba(255,255,255,.08);--cizgi2:rgba(255,255,255,.16);
+ --yazi:#e9ecf3;--soluk:#8e95a6;--soluk2:#5c6375;--ana:#7c8cff;--ana2:#5eead4;--vurgu:#ff9f43;--iyi:#34d399;--kotu:#f87171;--mor:#c084fc;--sari:#fbbf24;
+ --gradyan:linear-gradient(120deg,#7c8cff 0%,#5eead4 100%);--r:18px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--yazi);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 600px at 85% -10%,rgba(124,140,255,.16),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(94,234,212,.08),transparent 60%);pointer-events:none;z-index:0}
+.izgara-arka{position:fixed;inset:0;background-image:linear-gradient(var(--cizgi) 1px,transparent 1px),linear-gradient(90deg,var(--cizgi) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 70%);opacity:.35;pointer-events:none;z-index:0}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px clamp(16px,4vw,48px);background:rgba(7,9,15,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--cizgi)}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--gradyan);box-shadow:0 0 28px rgba(124,140,255,.55);position:relative}
+.logo::after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid #07090f}
+header b{letter-spacing:.18em;font-weight:800}header span{color:var(--soluk);font-size:13px}
+.ilerleme-adim{margin-left:auto;display:flex;gap:6px}.ilerleme-adim i{width:26px;height:4px;border-radius:9px;background:var(--cizgi2);transition:.3s}.ilerleme-adim i.ok{background:var(--gradyan)}
+main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 120px}
+section{padding:56px 0 8px;scroll-margin-top:70px;transition:opacity .4s}section.kilitli{opacity:.25;pointer-events:none;filter:saturate(.3)}
+.adim-no{font:600 12px var(--mono);color:var(--ana2);letter-spacing:.2em}h2{font-size:clamp(22px,2.6vw,30px);margin:6px 0 6px;letter-spacing:-.4px}
+.aciklama{color:var(--soluk);margin:0 0 24px;max-width:760px}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--r);padding:22px;backdrop-filter:blur(10px)}
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--cizgi2);background:var(--yuzey2);color:var(--yazi);padding:11px 18px;border-radius:12px;font:600 14px Inter,system-ui;cursor:pointer;transition:.15s}
+.dugme:hover{border-color:var(--ana);transform:translateY(-1px)}.dugme:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.dugme.ana{background:var(--gradyan);color:#07090f;border:0;box-shadow:0 10px 30px rgba(124,140,255,.35)}.dugme.buyuk{padding:15px 26px;font-size:16px}
+.rozet{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--cizgi2);color:var(--soluk);white-space:nowrap}
+.r-iyi{color:var(--iyi);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1)}.r-vurgu{color:var(--vurgu);border-color:rgba(255,159,67,.4);background:rgba(255,159,67,.1)}
+.r-mor{color:var(--mor);border-color:rgba(192,132,252,.4);background:rgba(192,132,252,.1)}.r-sari{color:var(--sari);border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.08)}.r-ana{color:var(--ana2);border-color:rgba(94,234,212,.4)}
+.soluk{color:var(--soluk)}.mono{font-family:var(--mono);font-size:13px}.gizli{display:none!important}
+input,select{font:inherit;color:var(--yazi);background:var(--bg2);border:1px solid var(--cizgi2);border-radius:10px;padding:10px 12px;width:100%}
+input:focus,select:focus,.dugme:focus-visible{outline:2px solid var(--ana);outline-offset:2px}
+/* hero */
+.hero{padding:72px 0 10px;text-align:center}.hero .ust{font:600 12px var(--mono);letter-spacing:.35em;color:var(--ana2)}
+.hero h1{font-size:clamp(46px,8vw,92px);line-height:1;margin:14px 0 6px;font-weight:800;letter-spacing:.06em;background:linear-gradient(180deg,#fff 30%,#9aa6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .alt{font-size:clamp(15px,1.6vw,19px);color:var(--soluk);max-width:720px;margin:10px auto 0}
+.hero .slogan{margin:22px auto 0;max-width:760px;font-size:clamp(17px,2vw,22px);font-weight:500;letter-spacing:-.2px}
+.hero .slogan em{font-style:normal;background:var(--gradyan);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.denklem{margin:18px auto 0;display:inline-flex;gap:10px;align-items:center;font:500 14px var(--mono);color:var(--soluk);padding:8px 14px;border:1px solid var(--cizgi);border-radius:999px;background:var(--yuzey)}
+/* yükleme */
+.yukle{display:block;position:relative;border:1.5px dashed var(--cizgi2);border-radius:24px;padding:52px 24px;text-align:center;cursor:pointer;transition:.2s;background:linear-gradient(180deg,rgba(124,140,255,.05),transparent)}
+.yukle:hover,.yukle.uzerinde{border-color:var(--ana);background:linear-gradient(180deg,rgba(124,140,255,.12),transparent);box-shadow:0 0 0 6px rgba(124,140,255,.08)}
+.yukle .ikon{width:64px;height:64px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:var(--yuzey2);border:1px solid var(--cizgi2);font-size:28px}
+.yukle b{font-size:18px}.cubuk{height:8px;border-radius:99px;background:var(--yuzey2);overflow:hidden}.cubuk i{display:block;height:100%;width:0;background:var(--gradyan);transition:width .25s}
+.kutuphane{margin-top:14px}.kutuphane summary{cursor:pointer;color:var(--soluk);font-size:14px}
+.liste{display:grid;gap:8px;margin-top:12px;max-height:260px;overflow:auto}.oge{display:flex;gap:12px;align-items:center;padding:11px 14px;border:1px solid var(--cizgi);border-radius:12px;background:var(--bg2);cursor:pointer}
+.oge:hover{border-color:var(--ana)}.oge .uz{font:700 11px var(--mono);color:var(--ana2);width:36px}.oge .ad{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* bilgi */
+.bilgi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:860px){.bilgi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bilgi .k{background:var(--bg2);border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px}.bilgi .a{font-size:12px;color:var(--soluk)}.bilgi .d{font-size:18px;font-weight:700;margin-top:2px;word-break:break-word}
+.karar{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}@media(max-width:860px){.karar{grid-template-columns:minmax(0,1fr)}}
+.kanit{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--cizgi);font-size:14px}.kanit:last-child{border:0}.kanit .i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none;margin-top:2px}
+.i.e{background:rgba(52,211,153,.18);color:var(--iyi)}.i.h{background:var(--yuzey2);color:var(--soluk)}
+.secenek{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}.secenek label{border:1px solid var(--cizgi2);border-radius:14px;padding:14px;cursor:pointer;background:var(--bg2);display:flex;gap:10px;align-items:flex-start}
+.secenek input{width:auto;margin-top:4px}.secenek label:has(input:checked){border-color:var(--ana);box-shadow:0 0 0 3px rgba(124,140,255,.18)}
+.uyari{border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.07);color:var(--sari);border-radius:12px;padding:10px 13px;font-size:13px;margin:8px 0}
+.hata{border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08);color:var(--kotu)}
+/* katalog */
+.kataloglar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.katalog{border:1px solid var(--cizgi);border-radius:16px;padding:16px;background:var(--bg2);cursor:pointer;transition:.15s;position:relative}
+.katalog:hover{border-color:var(--cizgi2)}.katalog.secili{border-color:var(--ana);box-shadow:0 0 0 3px rgba(124,140,255,.2)}.katalog.pasif{opacity:.4;cursor:not-allowed}
+.katalog b{display:block;margin:8px 0 4px;font-size:15px}.katalog .n{font:700 26px Inter;margin-top:6px}
+/* parametre */
+.sekme{display:inline-flex;padding:4px;border-radius:12px;background:var(--bg2);border:1px solid var(--cizgi);margin-bottom:16px}
+.sekme button{border:0;background:none;color:var(--soluk);padding:8px 18px;border-radius:9px;font:600 14px Inter;cursor:pointer}.sekme button.secili{background:var(--yuzey2);color:var(--yazi)}
+.param{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.param label{display:block;font-size:12.5px;color:var(--soluk);margin-bottom:6px}
+.param .degisti label{color:var(--sari)}.param .kal{font-size:11px;color:var(--soluk2);float:right}
+.duyar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.duyar button{border:1px solid var(--cizgi2);background:var(--bg2);color:var(--yazi);border-radius:12px;padding:12px;cursor:pointer;font:inherit;text-align:left}
+.duyar button.secili{border-color:var(--ana);box-shadow:0 0 0 3px rgba(124,140,255,.18)}.duyar small{display:block;color:var(--soluk);font-size:12px}
+/* canlı */
+.ekran{border-radius:22px;overflow:hidden;border:1px solid var(--cizgi2);background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(124,140,255,.1)}
+.ekran-ust{display:flex;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(180deg,#121624,#0c1018);border-bottom:1px solid var(--cizgi)}
+.ekran-ust .canli{display:inline-flex;align-items:center;gap:6px;font:700 11px var(--mono);letter-spacing:.15em;color:var(--kotu)}.canli::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kotu);box-shadow:0 0 10px var(--kotu);animation:nabiz 1.2s infinite}
+.canli.bitti{color:var(--iyi)}.canli.bitti::before{background:var(--iyi);box-shadow:0 0 10px var(--iyi);animation:none}
+@keyframes nabiz{50%{opacity:.25}}
+.panel{position:relative}.panel img{display:block;width:100%;height:150px;image-rendering:pixelated}.panel canvas{position:absolute;inset:0;width:100%;height:150px}
+.panel .etk{position:absolute;left:10px;top:8px;font:500 11px var(--mono);color:#fff;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:6px}
+.tarayici{position:absolute;top:0;bottom:0;width:2px;background:rgba(94,234,212,.9);box-shadow:0 0 14px rgba(94,234,212,.9);left:0;transition:left .2s linear;pointer-events:none}
+.olcu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--cizgi);border-top:1px solid var(--cizgi)}@media(max-width:860px){.olcu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.olcu div{background:#0b0e16;padding:12px 16px}.olcu .s{font:700 22px Inter;font-variant-numeric:tabular-nums}.olcu .e{font-size:11.5px;color:var(--soluk)}
+.ikili{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:16px}@media(max-width:960px){.ikili{grid-template-columns:minmax(0,1fr)}}
+canvas.grafik{width:100%;height:220px;display:block}
+.akis{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.akis .s{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--bg2);border:1px solid var(--cizgi);animation:gir .35s ease-out}
+.akis .s .t{color:var(--iyi);font-weight:700}@keyframes gir{from{opacity:0;transform:translateY(-6px)}}
+.lejant{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--soluk);margin:10px 0}.lejant i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+/* sonuç */
+.sayilar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:860px){.sayilar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sayilar .k{padding:18px;border-radius:16px;background:var(--bg2);border:1px solid var(--cizgi)}.sayilar .s{font:800 34px Inter}.sayilar .e{color:var(--soluk);font-size:13px}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.bulgu{border:1px solid var(--cizgi);border-radius:16px;background:var(--bg2);overflow:hidden;display:flex;flex-direction:column}
+.bulgu img{width:100%;height:150px;object-fit:cover;image-rendering:pixelated;background:#000}.bulgu .ic{padding:14px;display:flex;flex-direction:column;gap:6px}
+.bulgu .sa{display:flex;justify-content:space-between;gap:8px;font-size:13px}.testler{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.testler .dugme{padding:7px 11px;font-size:12.5px}
+.test-sonuc{margin-top:8px;padding:10px;border-radius:12px;background:#0b0e16;border:1px solid var(--cizgi);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--cizgi);text-align:left}th{color:var(--soluk);font-weight:500}
+.tasma{overflow-x:auto}
+dialog{border:1px solid var(--cizgi2);border-radius:20px;background:#0c1018;color:var(--yazi);max-width:min(980px,94vw);width:100%;padding:0}dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.dlg-ust{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--cizgi)}.dlg-ic{padding:20px;max-height:75vh;overflow:auto}
+.bolum{border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:var(--yuzey)}.formul{overflow-x:auto;padding:8px;background:var(--bg2);border-radius:10px;margin:8px 0}
+.degerler{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}.deger{background:var(--bg2);border:1px solid var(--cizgi);border-radius:10px;padding:7px 10px}.deger .a{font-size:11px;color:var(--soluk)}.deger .d{font-weight:600}
+.liste{grid-template-columns:minmax(0,1fr)}.oge{min-width:0}
+@media(max-width:600px){.ilerleme-adim{display:none}header span{display:none}.hero .ust{letter-spacing:.15em}.secenek{grid-template-columns:1fr}.duyar{grid-template-columns:1fr}
+ .yukle{padding:34px 14px}.olcu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{position:relative;z-index:1;text-align:center;color:var(--soluk2);font-size:12.5px;padding:30px}footer a{color:var(--soluk)}
+</style>
+</head>
+<body>
+<div class="izgara-arka"></div>
+<header><div class="logo"></div><b>NADIR</b><span>Discovery Engine</span><div class="ilerleme-adim" aria-hidden="true"><i id="ad1"></i><i id="ad2"></i><i id="ad3"></i><i id="ad4"></i><i id="ad5"></i><i id="ad6"></i></div></header>
+<main>
+ <div class="hero">
+  <div class="ust">SIGNAL DECOMPOSITION · ANOMALY DISCOVERY</div>
+  <h1>NADIR</h1>
+  <div class="alt">A field-independent discovery engine that measures its own false alarms</div>
+  <p class="slogan">Every signal is the sum of what we know and a residual. <em>Discovery starts in the residual.</em></p>
+  <div class="denklem">original = known components + residual</div>
+ </div>
+
+ <!-- 1 · YÜKLEME -->
+ <section id="s1">
+  <div class="adim-no">01 · DATA</div><h2>Load your dataset</h2>
+  <p class="aciklama">Drop your file; there is no size limit. Your original file is only read, never changed. Supported: SIGPROC <span class="mono">.fil</span> (radio) and dimuon <span class="mono">.csv</span> (particles).</p>
+  <label class="yukle" id="yukle" tabindex="0"><input type="file" id="dosya" accept=".fil,.csv" hidden>
+   <div class="ikon">⇪</div><b>Drop the file here</b><div class="soluk" style="margin-top:4px">or click to choose</div>
+   <div class="cubuk" style="max-width:520px;margin:22px auto 0"><i id="ycubuk"></i></div><div class="soluk mono" id="ydurum" style="margin-top:8px;font-size:12px">&nbsp;</div>
+  </label>
+  <details class="kutuphane"><summary>or choose from the data library on the server</summary><div class="liste" id="liste"></div></details>
+ </section>
+
+ <!-- 2 · BİLGİ ve TÜR -->
+ <section id="s2" class="kilitli">
+  <div class="adim-no">02 · RECOGNITION</div><h2>Your data</h2>
+  <p class="aciklama">The engine decided what the file is from its header and contents. The reasons are below.</p>
+  <div class="bilgi"><div class="k"><div class="a">File</div><div class="d" id="b-ad">–</div></div><div class="k"><div class="a">Size</div><div class="d" id="b-boyut">–</div></div>
+   <div class="k"><div class="a">Format</div><div class="d" id="b-bicim">–</div></div><div class="k"><div class="a">Type found by the engine</div><div class="d" id="b-tur">–</div></div></div>
+  <div class="karar"><div class="kart"><div class="soluk" style="font-size:13px">ENGINE DECISION</div><div style="font-size:19px;font-weight:700;margin:4px 0" id="b-baslik"></div><div class="soluk" id="b-alt"></div>
+    <div style="margin-top:12px" id="b-kanit"></div></div>
+   <div class="kart"><b>Not your data type?</b><div class="soluk" style="font-size:13.5px">Override the engine's decision. Two modules are available now; new ones will appear here as they are added.</div>
+    <div class="secenek"><label><input type="radio" name="tur" value="radyo_fil"><span><b>RF module</b><br><span class="soluk" style="font-size:13px">radio dynamic spectrum (.fil)</span></span></label>
+     <label><input type="radio" name="tur" value="parcacik_csv"><span><b>Quark / particle</b><br><span class="soluk" style="font-size:13px">dimuon invariant mass (.csv)</span></span></label></div>
+    <div id="tur-hata"></div><button class="dugme ana buyuk" id="onayla" style="width:100%">Confirm and continue →</button></div></div>
+ </section>
+
+ <!-- 3 · KATALOG -->
+ <section id="s3" class="kilitli">
+  <div class="adim-no">03 · CATALOGUE</div><h2>Which catalogue should we compare with?</h2>
+  <p class="aciklama">Signals found are compared live with the catalogue you choose. Those not in the catalogue count as anomaly/discovery candidates. New catalogues appear here as they are added.</p>
+  <div class="kataloglar" id="kataloglar"></div>
+  <div style="margin-top:18px"><button class="dugme ana buyuk" id="katalog-tamam" disabled>Continue →</button></div>
+ </section>
+
+ <!-- 4 · PARAMETRE -->
+ <section id="s4" class="kilitli">
+  <div class="adim-no">04 · PARAMETERS</div><h2>Set up the scan</h2>
+  <p class="aciklama">Simple settings are enough for most experiments. In advanced settings every parameter you move away from its calibrated value turns yellow and is reported as a warning in the results.</p>
+  <div class="sekme"><button class="secili" data-k="basit">Simple</button><button data-k="gelismis">Advanced</button></div>
+  <div id="p-basit" class="kart"></div><div id="p-gelismis" class="kart gizli"><div class="param" id="p-alan"></div></div>
+  <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="dugme ana buyuk" id="basla">▶ Start test</button><span class="soluk" id="p-ozet"></span></div>
+ </section>
+
+ <!-- 5 · CANLI -->
+ <section id="s5" class="kilitli">
+  <div class="adim-no">05 · LIVE TEST</div><h2 id="c-baslik">Live test</h2><p class="aciklama" id="c-alt">The data flow from left to right in windows as they are read; detections are marked with geometric shapes.</p>
+  <div class="ekran"><div class="ekran-ust"><span class="canli" id="c-canli">LIVE</span><span class="mono soluk" id="c-pencere">–</span><span style="margin-left:auto" class="mono soluk" id="c-katalog"></span><button class="dugme" id="durdur" style="padding:6px 12px">■ Stop</button></div>
+   <div id="c-gorsel"><div style="height:450px;display:grid;place-items:center;color:var(--soluk)">preparing…</div></div>
+   <div class="olcu"><div><div class="s" id="m-yuzde">0%</div><div class="e">read</div></div><div><div class="s" id="m-gecen">0 s</div><div class="e">elapsed</div></div>
+    <div><div class="s" id="m-hiz">–</div><div class="e">speed (× real time)</div></div><div><div class="s" id="m-mb">–</div><div class="e">reading (MB/s)</div></div>
+    <div><div class="s" id="m-kalan">–</div><div class="e">remaining (estimate)</div></div><div><div class="s" id="m-aday">0</div><div class="e">detected</div></div></div>
+   <div class="cubuk" style="border-radius:0;height:4px"><i id="m-cubuk"></i></div></div>
+  <div class="lejant" id="lejant"></div>
+  <div class="ikili"><div class="kart"><b>Detections over time</b><div class="soluk" style="font-size:13px">horizontal: percent read · vertical: S/N (z for particles); colour: decision</div><canvas class="grafik" id="g-sacilim"></canvas>
+    <b style="display:block;margin-top:14px">Cumulative counts</b><canvas class="grafik" id="g-birikim" style="height:170px"></canvas></div>
+   <div class="kart"><b>Live catalogue matches</b><div class="soluk" style="font-size:13px">a detection is marked here when it matches an entry in the chosen catalogue</div><div class="akis" id="esles" style="margin-top:10px"><div class="soluk">no matches yet</div></div></div></div>
+ </section>
+
+ <!-- 6 · SONUÇ -->
+ <section id="s6" class="kilitli">
+  <div class="adim-no">06 · RESULTS</div><h2>Results</h2><p class="aciklama" id="r-alt"></p>
+  <div class="sayilar"><div class="k"><div class="s" id="r-aday">0</div><div class="e">detected</div></div><div class="k"><div class="s" style="color:var(--iyi)" id="r-katalog">0</div><div class="e">matched to catalogue</div></div>
+   <div class="k"><div class="s" style="color:var(--vurgu)" id="r-anomali">0</div><div class="e">anomaly / discovery candidate</div></div><div class="k"><div class="s" style="color:var(--kotu)" id="r-kacan">0</div><div class="e">in catalogue but not found</div></div></div>
+  <div id="r-uyari"></div>
+  <div style="margin:18px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="dugme" id="indir" href="#">⬇ Download finding images (ZIP)</a><span class="soluk mono" id="r-klasor"></span></div>
+  <h3 style="margin-top:30px">New anomalies and discovery candidates</h3><p class="soluk" style="margin-top:-6px">Signals the engine detected that are not in the catalogue. You can run extra tests on each.</p>
+  <div class="kartlar" id="r-anomaliler"></div>
+  <h3 style="margin-top:34px">Matched to catalogue</h3><div class="tasma"><table id="r-eslesen"></table></div>
+  <details style="margin-top:20px"><summary class="soluk">In catalogue but not found, and other detections</summary><div class="tasma" style="margin-top:10px"><table id="r-diger"></table></div></details>
+ </section>
+</main>
+<dialog id="dlg"><div class="dlg-ust"><b id="dlg-baslik">Extra test</b><button class="dugme" onclick="dlg.close()" style="padding:6px 12px">Close</button></div><div class="dlg-ic" id="dlg-ic"></div></dialog>
+<footer>NADIR Discovery Engine · runs locally · exploratory results are not verified findings · <a href="/eski">previous panel</a></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fmt=(v,d=2)=>v==null||isNaN(v)?"–":Number(v).toFixed(d);
+const temiz=m=>String(m).replace(/^[A-Za-z]+Error:\s*/,"");   // sunucu hata türü önekini gösterme
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const DURUM={katalog:["matched to catalogue","r-iyi","--iyi"],anomali:["anomaly","r-vurgu","--vurgu"],aday:["discovery candidate (unscored)","r-ana","--ana2"],bilinmiyor:["UNKNOWN","r-mor","--mor"],yanlis_alarm:["likely false alarm","","--soluk"]};
+const rz=d=>{const x=DURUM[d]||DURUM.aday;return `<span class="rozet ${x[1]}">${x[0]}</span>`;};
+let S={k:null,tani:null,tur:null,katalog:null,kataloglar:[],param:null,akis:null,kosu:null,parcalar:[],adaylar:[],eslesen:[],bitti:null,metrik:null};
+const boyutYaz=b=>b>=1e9?(b/1e9).toFixed(2)+" GB":b>=1e6?(b/1e6).toFixed(1)+" MB":(b/1e3).toFixed(0)+" kB";
+function ac(n){for(let i=1;i<=6;i++){$("#s"+i).classList.toggle("kilitli",i>n);$("#ad"+i).classList.toggle("ok",i<=n);}setTimeout(()=>$("#s"+n).scrollIntoView({behavior:"smooth"}),80);}
+
+/* 1 · yükleme */
+fetch("/api/studyo/kaynaklar").then(r=>r.json()).then(l=>{$("#liste").innerHTML=l.map(k=>`<div class="oge" data-k="${esc(k.kimlik)}"><span class="uz">${k.ad.split(".").pop().toUpperCase()}</span><span class="ad" title="${esc(k.ad)}">${esc(k.ad)}</span><span class="soluk mono">${k.boyut_mb} MB</span></div>`).join("");
+ $$("#liste .oge").forEach(o=>o.onclick=()=>tanit(o.dataset.k));});
+const yk=$("#yukle");yk.onclick=e=>{if(e.target!==$("#dosya"))$("#dosya").click();};yk.onkeydown=e=>{if(e.key==="Enter")$("#dosya").click();};
+["dragenter","dragover"].forEach(v=>yk.addEventListener(v,e=>{e.preventDefault();yk.classList.add("uzerinde");}));["dragleave","drop"].forEach(v=>yk.addEventListener(v,e=>{e.preventDefault();yk.classList.remove("uzerinde");}));
+yk.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)yukle(f);});$("#dosya").onchange=e=>{const f=e.target.files[0];if(f)yukle(f);};
+function yukle(f){const x=new XMLHttpRequest();x.open("POST","/api/studyo/yukle?ad="+encodeURIComponent(f.name));const t0=performance.now();
+ x.upload.onprogress=e=>{if(e.lengthComputable){$("#ycubuk").style.width=(100*e.loaded/e.total)+"%";const h=e.loaded/1e6/((performance.now()-t0)/1000);$("#ydurum").textContent=`uploading… ${boyutYaz(e.loaded)} / ${boyutYaz(e.total)} · ${h.toFixed(1)} MB/s`;}};
+ x.onload=()=>{if(x.status!==200){$("#ydurum").innerHTML=`<span style="color:var(--kotu)">${esc(x.responseText)}</span>`;return;}const d=JSON.parse(x.responseText);$("#ydurum").textContent="uploaded ✓";tanit(d.kimlik);};
+ x.onerror=()=>{$("#ydurum").textContent="upload failed";};x.send(f);}
+
+/* 2 · tanıma ve tür */
+async function tanit(k,zorla){S.k=k;const r=await fetch(`/api/motor/tani?k=${encodeURIComponent(k)}${zorla?"&tur="+zorla:""}`);
+ if(!r.ok){const m=await r.text();if(zorla){$("#tur-hata").innerHTML=`<div class="uyari hata">${esc(temiz(m))}</div>`;$$('input[name=tur]').forEach(i=>i.checked=i.value===S.tani.tur);return;}$("#ydurum").innerHTML=`<span style="color:var(--kotu)">${esc(m)}</span>`;return;}
+ const t=await r.json();S.tani=t;S.kataloglar=t.kataloglar;$("#tur-hata").innerHTML="";
+ $("#b-ad").textContent=t.dosya.ad;$("#b-boyut").textContent=boyutYaz(t.dosya.boyut_bayt);$("#b-bicim").textContent=t.dosya.bicim;
+ $("#b-tur").innerHTML=t.tur==="bilinmiyor"?'<span style="color:var(--kotu)">not recognized</span>':esc(t.modul_ad)+(t.elle?' <span class="rozet r-sari">chosen manually</span>':"");
+ $("#b-baslik").textContent=t.baslik;$("#b-alt").textContent=`${t.alt_baslik||""} · decision confidence ${Math.round(t.guven*100)}%`;
+ if(t.cekirdek){t.kanitlar=t.kanitlar.concat([{ad:"core module registry",deger:(t.cekirdek.modul||"unknown")+" ("+t.cekirdek.durum+") · "+Object.entries(t.cekirdek.puanlar).map(([m,v])=>m+" "+v.puan).join(", "),destek:!!t.cekirdek.modul}]);}
+ $("#b-kanit").innerHTML=t.kanitlar.map(c=>`<div class="kanit"><div class="i ${c.destek?"e":"h"}">${c.destek?"✓":"·"}</div><div><b>${esc(c.ad)}</b> <span class="soluk">${esc(c.deger)}</span></div></div>`).join("");
+ $$('input[name=tur]').forEach(i=>i.checked=i.value===t.tur);$("#onayla").disabled=(t.tur==="bilinmiyor"&&!$('input[name=tur]:checked'))||t.tur==="bl"||t.tur==="isik_kepler";ac(2);}
+$$('input[name=tur]').forEach(i=>i.onchange=()=>{$("#tur-hata").innerHTML="";if(S.k&&i.value!==S.tani.tur)tanit(S.k,i.value);$("#onayla").disabled=false;});
+$("#onayla").onclick=()=>{const s=$('input[name=tur]:checked');if(!s){$("#tur-hata").innerHTML='<div class="uyari">Choose a module.</div>';return;}S.tur=s.value;katalogCiz();ac(3);};
+
+/* 3 · katalog */
+function katalogCiz(){const l=S.kataloglar.filter(k=>k.modul==="*"||k.modul===S.tur);S.katalog=(l.find(k=>k.uygun&&k.id!=="yok")||l.find(k=>k.id==="yok")).id;
+ $("#kataloglar").innerHTML=l.map(k=>`<div class="katalog ${k.uygun?"":"pasif"} ${k.id===S.katalog?"secili":""}" data-id="${k.id}" tabindex="0">${k.uygun?'<span class="rozet r-iyi">fits this data</span>':'<span class="rozet">does not fit this data</span>'}
+  <b>${esc(k.ad)}</b><div class="soluk" style="font-size:13px">${esc(k.neden)}</div><div class="n">${k.n}<span class="soluk" style="font-size:13px;font-weight:500"> entries</span></div></div>`).join("");
+ $$(".katalog").forEach(e=>e.onclick=()=>{if(e.classList.contains("pasif"))return;S.katalog=e.dataset.id;$$(".katalog").forEach(x=>x.classList.toggle("secili",x===e));});$("#katalog-tamam").disabled=false;}
+$("#katalog-tamam").onclick=()=>{paramCiz();ac(4);};
+
+/* 4 · parametreler */
+let duyar="orta";
+function paramCiz(){const t=S.tani,r=S.tur==="radyo_fil";
+ $("#p-basit").innerHTML=r?`<div class="param"><div><label>Start (seconds)</label><input id="b-bas" type="number" value="0" min="0" step="8"></div>
+  <div><label>Duration to scan (seconds)</label><input id="b-sure" type="number" value="64" min="8" step="8"><div class="soluk" style="font-size:12px;margin-top:4px">file duration: ${fmt(t.meta?.sure_s,0)} s</div></div>
+  <div style="grid-column:1/-1"><label>Sensitivity</label><div class="duyar"><button data-d="dusuk"><b>Low</b><small>S/N ≥ 8 · few false alarms</small></button><button data-d="orta" class="secili"><b>Medium (calibrated)</b><small>S/N ≥ 6 · ~1 false alarm per hour</small></button><button data-d="yuksek"><b>High</b><small>S/N ≥ 5 · more candidates, more false alarms</small></button></div></div></div>`
+  :`<div class="param"><div><label>Number of mass windows</label><input id="b-pencere" type="number" value="6" min="2" max="12"></div><div><label>Bump threshold</label><input value="calibrated (event-mixing null worlds)" disabled></div></div>`;
+ $$(".duyar button").forEach(b=>b.onclick=()=>{duyar=b.dataset.d;$$(".duyar button").forEach(x=>x.classList.toggle("secili",x===b));});
+ $("#p-alan").innerHTML=(t.parametreler||[]).map(p=>{const kal=p.kalibre!==undefined?`<span class="kal">calibrated: ${p.kalibre}</span>`:"";
+  if(p.tur==="secim")return `<div data-k="${p.kalibre??""}"><label>${p.etiket}${kal}</label><select id="g-${p.ad}">${p.secenek.map(s=>`<option ${s===p.varsayilan?"selected":""}>${s}</option>`).join("")}</select></div>`;
+  if(p.tur==="anahtar")return `<div><label><input type="checkbox" id="g-${p.ad}" ${p.varsayilan?"checked":""} style="width:auto"> ${p.etiket}</label></div>`;
+  return `<div data-k="${p.kalibre??""}"><label>${p.etiket}${kal}</label><input type="number" id="g-${p.ad}" value="${p.varsayilan??""}" min="${p.alt}" max="${p.ust}" step="${p.adim}" placeholder="${p.varsayilan==null?"calibrated":""}"></div>`;}).join("");
+ $$("#p-alan input,#p-alan select").forEach(e=>e.oninput=isaretle);isaretle();}
+function isaretle(){$$("#p-alan [data-k]").forEach(d=>{const k=d.dataset.k;if(k==="")return;const e=d.querySelector("input,select");d.classList.toggle("degisti",String(e.value)!==String(k)&&Number(e.value)!==Number(k));});}
+$$(".sekme button").forEach(b=>b.onclick=()=>{$$(".sekme button").forEach(x=>x.classList.toggle("secili",x===b));$("#p-basit").classList.toggle("gizli",b.dataset.k!=="basit");$("#p-gelismis").classList.toggle("gizli",b.dataset.k!=="gelismis");});
+function paramOku(){const gel=!$("#p-gelismis").classList.contains("gizli"),o={};
+ if(gel){(S.tani.parametreler||[]).forEach(p=>{const e=$("#g-"+p.ad);if(e)o[p.ad]=p.tur==="anahtar"?(e.checked?"1":"0"):e.value;});}
+ else if(S.tur==="radyo_fil"){o.bas_s=$("#b-bas").value;o.sure_s=$("#b-sure").value;o.duyarlilik=duyar;}else{o.pencere=$("#b-pencere").value;}
+ return o;}
+
+/* 5 · canlı test */
+$("#basla").onclick=()=>basla();
+function basla(){if(S.akis)S.akis.close();S.parcalar=[];S.adaylar=[];S.eslesen=[];S.bitti=null;S.metrik=null;
+ $("#esles").innerHTML='<div class="soluk">no matches yet</div>';$("#c-canli").className="canli";$("#c-canli").textContent="LIVE";
+ $("#c-gorsel").innerHTML='<div style="height:450px;display:grid;place-items:center;color:var(--soluk)">reading the first window…</div>';ac(5);
+ const q=new URLSearchParams({k:S.k,tur:S.tur,katalog:S.katalog,...paramOku()});const es=new EventSource("/api/motor/akis?"+q);S.akis=es;
+ es.addEventListener("parametre",e=>{S.param=JSON.parse(e.data);$("#p-ozet").textContent=S.param.kalibre?"calibrated settings":"⚠ setting outside calibration";});
+ es.addEventListener("basla",e=>{const b=JSON.parse(e.data);S.kosu=b.kosu;$("#c-baslik").textContent=b.tani.baslik;$("#c-alt").textContent=`${b.tani.modul_ad} · catalogue: ${b.katalog} (${b.n_katalog} entries) · run ${b.kosu}`;$("#c-katalog").textContent=b.katalog;});
+ es.addEventListener("parca",e=>{const s=JSON.parse(e.data),p=S.parcalar.length;S.parcalar.push(s);s.adaylar.forEach((a,j)=>S.adaylar.push({...a,p,j,yuzde:100*(s.sira+(S.tur==="radyo_fil"?a.x:0.5))/s.toplam}));goster(s);cizGrafik();});
+ es.addEventListener("eslesme",e=>{const m=JSON.parse(e.data);S.eslesen.push(m);const el=$("#esles");if(S.eslesen.length===1)el.innerHTML="";
+  el.insertAdjacentHTML("afterbegin",`<div class="s"><span class="t">✓</span><div>${S.tur==="radyo_fil"?`Detected: <b>t = ${fmt(m.aday.t_s,3)} s</b>, DM ${fmt(m.aday.dm,1)}, S/N ${fmt(m.aday.snr,1)} → matches <b>${esc(m.katalog.kimlik)}</b> in the catalogue <span class="soluk">(Δt = ${m.fark_ms} ms${m.katalog.dm?`, catalogue DM ${fmt(m.katalog.dm,1)}`:""})</span>`
+   :`Detected: <b>${fmt(m.aday.m,3)} GeV</b> (z ${fmt(m.aday.z,0)}) → <b>${esc(m.katalog.kimlik)}</b> (${fmt(m.katalog.m,4)} GeV; difference ${m.fark_yuzde}%)`}</div></div>`);});
+ es.addEventListener("metrik",e=>{const m=JSON.parse(e.data);S.metrik=m;$("#m-yuzde").textContent=fmt(m.yuzde,0)+"%";$("#m-gecen").textContent=fmt(m.gecen_s,0)+" s";$("#m-hiz").textContent=m.hiz_x==null?"–":fmt(m.hiz_x,1)+"×";
+  $("#m-mb").textContent=fmt(m.mb_s,1);$("#m-kalan").textContent=fmt(m.kalan_s,0)+" s";$("#m-aday").textContent=m.n_aday;$("#m-cubuk").style.width=m.yuzde+"%";});
+ es.addEventListener("bitti",e=>{S.bitti=JSON.parse(e.data);bitir();sonuc();});
+ es.addEventListener("hata",e=>{$("#c-gorsel").insertAdjacentHTML("afterbegin",`<div class="uyari hata">${esc(JSON.parse(e.data).metin)}</div>`);bitir();});
+ es.onerror=()=>bitir();}
+function bitir(){if(S.akis){S.akis.close();S.akis=null;}$("#c-canli").className="canli bitti";$("#c-canli").textContent=S.bitti?"COMPLETE":"STOPPED";}
+$("#durdur").onclick=bitir;
+function goster(s){$("#c-pencere").textContent=S.tur==="radyo_fil"?`window ${s.sira+1}/${s.toplam} · ${fmt(s.t0,1)}–${fmt(s.t1,1)} s`:`mass window ${s.sira+1}/${s.toplam} · ${fmt(s.m0,2)}–${fmt(s.m1,2)} GeV`;
+ $("#lejant").innerHTML=(S.tur==="radyo_fil"?`<span><i style="background:var(--iyi);clip-path:polygon(0 0,100% 0,50% 100%)"></i>catalogue entry</span>`:"")+Object.values(DURUM).map(v=>`<span><i style="border:2px solid var(${v[2]});border-radius:3px"></i>${v[0]}</span>`).join("");
+ if(S.tur==="radyo_fil"){$("#c-gorsel").innerHTML=[["ham","raw data · frequency × time"],["temiz","cleaned with the SVD prism"],["dmt","DM × time (X-ray)"]].map(([k,e])=>`<div class="panel"><img src="${s[k+"_png"]}" alt="${e}"><canvas id="o-${k}"></canvas><span class="etk">${e}</span><div class="tarayici" id="tr-${k}"></div></div>`).join("");
+  requestAnimationFrame(()=>{sekil(s);tara();});}
+ else{$("#c-gorsel").innerHTML=`<div class="panel" style="background:#05070c"><canvas id="o-sp" style="position:static;height:450px"></canvas><span class="etk">invariant mass spectrum · ${fmt(s.m0,2)}–${fmt(s.m1,2)} GeV</span></div>`;requestAnimationFrame(()=>spektrum(s));}}
+function tuval(c){const r=c.getBoundingClientRect();c.width=r.width*devicePixelRatio;c.height=r.height*devicePixelRatio;const x=c.getContext("2d");x.scale(devicePixelRatio,devicePixelRatio);return [x,r.width,r.height];}
+function sekil(s){["ham","temiz","dmt"].forEach(k=>{const c=$("#o-"+k);if(!c)return;const [x,W,H]=tuval(c);
+  (s.katalog||[]).forEach(q=>{x.fillStyle=q.bulundu?css("--iyi"):css("--kotu");const X=q.x*W;x.beginPath();x.moveTo(X-8,2);x.lineTo(X+8,2);x.lineTo(X,15);x.fill();});
+  s.adaylar.forEach(a=>{x.strokeStyle=css((DURUM[a.durum]||DURUM.aday)[2]);x.lineWidth=2.2;const X=a.x*W;
+   if(k==="dmt"){const Y=(1-a.y)*H,R=8+Math.min(a.snr,30)/2;x.beginPath();x.arc(X,Y,R,0,7);x.stroke();x.beginPath();x.moveTo(X-R-6,Y);x.lineTo(X-R,Y);x.moveTo(X+R,Y);x.lineTo(X+R+6,Y);x.stroke();}
+   else{const w=Math.max(10,(a.w_ms||2)/((s.t1-s.t0)*1000)*W*6);x.strokeRect(X-w/2,6,w,H-12);x.fillStyle=x.strokeStyle;x.font="600 11px Inter";x.fillText(`S/N ${fmt(a.snr,1)}`,X+w/2+4,18);}});});}
+function tara(){const t=["ham","temiz","dmt"].map(k=>$("#tr-"+k));let p=0;const adim=()=>{p+=2.5;t.forEach(e=>e&&(e.style.left=Math.min(p,100)+"%"));if(p<100&&t[0]&&document.body.contains(t[0]))requestAnimationFrame(adim);else t.forEach(e=>e&&(e.style.opacity=0));};adim();}
+function spektrum(s){const c=$("#o-sp");if(!c||!s.kutle.length)return;const [x,W,H]=tuval(c);const L=60,R=20,T=30,B=36;
+ const m0=Math.log(s.m0),m1=Math.log(s.m1),ymax=Math.log10(Math.max(...s.sayim,...s.model,2)*1.5),ymin=Math.max(-.3,Math.log10(Math.max(Math.min(...s.zemin.filter(v=>v>0),1e9)*.4,.5)));
+ const px=m=>L+(Math.log(m)-m0)/(m1-m0)*(W-L-R),py=v=>H-B-(Math.log10(Math.max(v,.5))-ymin)/(ymax-ymin)*(H-T-B);
+ x.strokeStyle="rgba(255,255,255,.12)";x.strokeRect(L,T,W-L-R,H-T-B);x.fillStyle="#8e95a6";x.font="12px Inter";
+ [2,3,4,5,6,8,10,15,20,30,50,80,100].filter(v=>v>=s.m0&&v<=s.m1).forEach(v=>x.fillText(v,px(v)-6,H-B+18));x.fillText("mass (GeV)",W/2-30,H-6);
+ const yol=(a,r,k)=>{x.strokeStyle=r;x.lineWidth=k;x.beginPath();a.forEach((v,i)=>{const X=px(s.kutle[i]),Y=py(v);i?x.lineTo(X,Y):x.moveTo(X,Y);});x.stroke();};
+ yol(s.sayim,css("--ana"),1.2);yol(s.zemin,"#8e95a6",1.5);yol(s.model,css("--vurgu"),2);
+ s.adaylar.forEach(a=>{const X=px(a.m),i=s.kutle.reduce((b,m,j)=>Math.abs(m-a.m)<Math.abs(s.kutle[b]-a.m)?j:b,0),Y=py(s.model[i]);x.strokeStyle=css((DURUM[a.durum]||DURUM.aday)[2]);x.lineWidth=2.5;
+  x.beginPath();x.arc(X,Y,16,0,7);x.stroke();x.fillStyle=x.strokeStyle;x.font="700 12px Inter";x.fillText((a.katalog_eslesme||"?").replace("psi","ψ").replace("Upsilon","Υ"),X+20,Y-8);});}
+function cizGrafik(){const A=S.adaylar,r=S.tur==="radyo_fil";{const [x,W,H]=tuval($("#g-sacilim"));const L=34,B=20,ym=Math.max(10,...A.map(a=>r?a.snr:a.z));
+  x.strokeStyle="rgba(255,255,255,.1)";x.strokeRect(L,6,W-L-6,H-B-6);x.fillStyle="#8e95a6";x.font="11px Inter";[0,25,50,75,100].forEach(p=>x.fillText(p+"%",L+(W-L-6)*p/100-8,H-4));
+  const py=v=>H-B-Math.log10(Math.max(v,1))/Math.log10(ym*1.2)*(H-B-12);[6,10,30,100].forEach(v=>{if(v<ym*1.2){x.fillText(v,4,py(v)+4);}});
+  A.forEach(a=>{x.fillStyle=css((DURUM[a.durum]||DURUM.aday)[2]);x.beginPath();x.arc(L+(W-L-6)*Math.min(a.yuzde,100)/100,py(r?a.snr:a.z),a.anomali||a.durum==="katalog"?4.5:3,0,7);x.fill();});}
+ {const [x,W,H]=tuval($("#g-birikim"));const n=S.parcalar.length,top=S.parcalar[0]?.toplam||1;if(!n)return;const seri=[["candidates",()=>true,"--ana"],["catalogue",a=>a.durum==="katalog","--iyi"],["anomalies",a=>a.anomali,"--vurgu"]];
+  const mx=Math.max(1,A.length);x.strokeStyle="rgba(255,255,255,.1)";x.strokeRect(30,6,W-36,H-26);x.fillStyle="#8e95a6";x.font="11px Inter";x.fillText(mx,4,14);x.fillText("0",14,H-20);
+  seri.forEach(([ad,f,renk],si)=>{x.strokeStyle=css(renk);x.lineWidth=2;x.beginPath();for(let i=0;i<n;i++){const c=A.filter(a=>a.p<=i&&f(a)).length,X=30+(W-36)*(i+1)/top,Y=H-20-(H-26)*c/mx;i?x.lineTo(X,Y):x.moveTo(30,H-20),x.lineTo(X,Y);}x.stroke();
+   x.fillStyle=css(renk);x.fillText(ad,40+si*70,H-4);});}}
+addEventListener("resize",()=>{const s=S.parcalar.at(-1);if(s){if(S.tur==="radyo_fil")sekil(s);else spektrum(s);cizGrafik();}});
+
+/* 6 · sonuçlar */
+function sonuc(){const b=S.bitti,r=S.tur==="radyo_fil";ac(6);
+ $("#r-alt").textContent=`${S.tani.baslik} · ${b.n_aday} detections · run ${S.kosu}`;$("#r-aday").textContent=b.n_aday;$("#r-katalog").textContent=b.n_katalog_eslesen;$("#r-anomali").textContent=b.n_anomali;$("#r-kacan").textContent=(b.kacan||[]).length;
+ $("#r-uyari").innerHTML=(b.uyarilar||[]).map(u=>`<div class="uyari">⚠ ${esc(u)}</div>`).join("")+(b.not?`<div class="uyari" style="color:var(--soluk);border-color:var(--cizgi2);background:var(--yuzey)">ⓘ ${esc(b.not)}</div>`:"");
+ $("#indir").href=`/api/motor/indir?kosu=${S.kosu}`;$("#r-klasor").textContent=`data/kosular/${S.kosu}/bulgular · ${b.n_bulgu} files`;
+ const B=b.bulgular||[],an=B.filter(a=>a.anomali||a.durum==="bilinmiyor");
+ $("#r-anomaliler").innerHTML=an.length?an.sort((u,v)=>(v.snr??v.z)-(u.snr??u.z)).map((a,i)=>`<div class="bulgu">${a.goruntu?`<img src="/api/motor/goruntu?kosu=${S.kosu}&ad=${encodeURIComponent(a.goruntu)}" alt="">`:""}
+  <div class="ic"><div class="sa"><b>${r?`t = ${fmt(a.t_s,3)} s`:`${fmt(a.m,3)} GeV`}</b>${rz(a.durum)}</div>
+  <div class="sa soluk"><span>${r?`DM ${fmt(a.dm,1)} · ${fmt(a.w_ms,1)} ms`:`z ${fmt(a.z,1)}`}</span><span>${r?`S/N ${fmt(a.snr,1)}`:esc(a.en_yakin_pdg||"")}</span></div>
+  ${a.p_gercek!=null?`<div class="sa soluk"><span>P(real) ${fmt(a.p_gercek,2)}</span><span>UNKNOWN ${fmt(a.bilinmiyor,2)}</span></div>`:""}
+  ${a.cekirdek_kova?`<div class="sa soluk" title="Core loop: a component that passed the conservation check, signatures + UNKNOWN compete"><span>core bucket ${esc(a.cekirdek_kova)}</span><span>UNKNOWN ${fmt((a.dagilim||{}).BILINMIYOR??0,2)}</span></div>`:""}
+  ${a.tani?`<div class="soluk" style="font-size:12px" title="Differential diagnosis (a tested estimate, not evidence). Likelihoods calibrated on Arecibo; not recalibrated for other instruments.">differential diagnosis (hypothesis): <b>${esc({H1:"real burst",H2:"interference / instrument",H3:"processing artefact",H4:"noise",BILINMIYOR:"UNKNOWN"}[a.tani.karar]||a.tani.karar)}</b>${a.tani.kesin?"":" (not definite)"}${a.tani.tablo?` <span class="soluk">[table: ${esc(a.tani.tablo)}]</span>`:""}${a.tani.kalibre?"":` <span style="color:var(--kotu)">⚠ not calibrated for this instrument — information only</span>`} · ${["frb_tek_darbe","rfi","islemsel_kalinti","gurultu"].map(k=>`${{frb_tek_darbe:"H1",rfi:"H2",islemsel_kalinti:"H3",gurultu:"H4"}[k]} ${fmt((a.dagilim||{})[k]??0,2)}`).join(" · ")}<br>tests: ${Object.entries(a.tani.testler).map(([t,v])=>`${esc(t)}=${esc(v)}`).join(", ")}${(a.tani.dislama||[]).length?`<br><b>exclusion report:</b> ${a.tani.dislama.map(x=>`not ${esc(x.hipotez)} ${esc(x.ad)} — ${esc(x.neden)}`).join(" · ")}`:""}</div>`:""}
+  ${a.bilinmeyen?`<div class="soluk" style="font-size:12px" title="Unknown detector (natural killer cell): normal learned only from null worlds; p calibrated.">unknown detector: ${a.bilinmeyen.p==null?esc(a.bilinmeyen.not||"could not be scored"):`p = <b>${fmt(a.bilinmeyen.p,3)}</b> · FAR ${fmt(a.bilinmeyen.far_saatte,1)}/h${a.bilinmeyen.olagan_disi?' <span class="rozet r-sari">unusual</span>':""}`} <span class="soluk">[model: ${esc(a.bilinmeyen.model)}]</span></div>`:""}
+  ${a.goruntu?`<div class="soluk mono" style="font-size:11px;word-break:break-all">${esc(a.goruntu)}</div>`:""}
+  <div class="testler">${r?`<button class="dugme" data-t="dm_egrisi" data-i="${B.indexOf(a)}">DM curve</button><button class="dugme" data-t="alt_bant" data-i="${B.indexOf(a)}">Sub-band</button><button class="dugme" data-t="sifir_dunya" data-i="${B.indexOf(a)}">Null world</button>`:""}<button class="dugme" data-t="aciklama" data-i="${B.indexOf(a)}">Why? (explanation)</button></div></div></div>`).join("")
+  :'<div class="soluk">No off-catalogue anomaly in this scan.</div>';
+ $$("#r-anomaliler .testler .dugme").forEach(d=>d.onclick=()=>ekTest(B[+d.dataset.i],d.dataset.t));
+ const es=B.filter(a=>a.durum==="katalog");
+ $("#r-eslesen").innerHTML=es.length?`<tr><th>${r?"t (s)":"mass (GeV)"}</th><th>${r?"DM":"z"}</th><th>${r?"S/N":"difference"}</th><th>catalogue entry</th>${r?"<th title='differential diagnosis · unknown detector p'>diagnosis · detector</th>":""}<th></th></tr>`+es.map(a=>`<tr><td>${r?fmt(a.t_s,3):fmt(a.m,3)}</td><td>${r?fmt(a.dm,1):fmt(a.z,1)}</td><td>${r?fmt(a.snr,1):"%"+a.pdg_fark_yuzde}</td><td><span class="rozet r-iyi">${esc(a.katalog_eslesme)}</span></td>${r?`<td class="soluk" style="font-size:12px" title="${esc((a.tani&&a.tani.dislama||[]).map(x=>"not "+x.hipotez+": "+x.neden).join(" | "))}">${a.tani?esc(a.tani.karar):"–"} · ${a.bilinmeyen&&a.bilinmeyen.p!=null?"p "+fmt(a.bilinmeyen.p,3):"–"}</td>`:""}<td><button class="dugme" style="padding:5px 10px;font-size:12px" data-i="${B.indexOf(a)}">explanation</button></td></tr>`).join(""):'<tr><td class="soluk">no matches</td></tr>';
+ $$("#r-eslesen .dugme").forEach(d=>d.onclick=()=>ekTest(B[+d.dataset.i],"aciklama"));
+ const di=B.filter(a=>!a.anomali&&a.durum!=="katalog"&&a.durum!=="bilinmiyor");
+ $("#r-diger").innerHTML=`<tr><th>type</th><th>${r?"t (s)":"mass"}</th><th>${r?"DM":"z"}</th><th>${r?"S/N":""}</th></tr>`+(b.kacan||[]).map(k=>`<tr><td><span class="rozet" style="color:var(--kotu)">in catalogue, not found · ${esc(k.kimlik)}</span></td><td>${fmt(k.t_s,3)}</td><td>${fmt(k.dm,1)}</td><td>${fmt(k.snr,1)}</td></tr>`).join("")
+  +di.map(a=>`<tr><td>${rz(a.durum)}</td><td>${r?fmt(a.t_s,3):fmt(a.m,3)}</td><td>${r?fmt(a.dm,1):fmt(a.z,1)}</td><td>${r?fmt(a.snr,1):""}</td></tr>`).join("");}
+const dlg=$("#dlg");
+function tex(f){if(!f)return"";if(window.katex){try{return katex.renderToString(f,{displayMode:true,throwOnError:false});}catch(e){}}return `<span class="mono">${esc(f)}</span>`;}
+async function ekTest(a,t){const ad={dm_egrisi:"DM curve",alt_bant:"Sub-band test",sifir_dunya:"Null-world test",aciklama:"Why this decision?"}[t];
+ $("#dlg-baslik").textContent=`${ad} · ${S.tur==="radyo_fil"?`t = ${fmt(a.t_s,3)} s, DM ${fmt(a.dm,1)}`:`${fmt(a.m,3)} GeV`}`;$("#dlg-ic").innerHTML='<div class="soluk">engine computing…</div>';dlg.showModal();
+ const r=await fetch("/api/motor/test",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({k:S.k,tur:S.tur,aday:a,test:t})});
+ if(!r.ok){$("#dlg-ic").innerHTML=`<div class="uyari hata">${esc(await r.text())}</div>`;return;}const d=await r.json();
+ if(t==="aciklama"){$("#dlg-ic").innerHTML=`<div class="uyari" style="color:var(--yazi);border-color:var(--ana);background:rgba(124,140,255,.08)">${esc(d.karar.metin)}</div>`+d.bolumler.map(b=>`<div class="bolum"><b>${esc(b.baslik)}</b><div class="soluk" style="font-size:13.5px">${esc(b.ozet)}</div>${b.formul?`<div class="formul">${tex(b.formul)}</div>`:""}
+  ${b.degerler?.length?`<div class="degerler">${b.degerler.map(v=>`<div class="deger"><div class="a">${esc(v.ad)}</div><div class="d">${esc(v.deger)}</div></div>`).join("")}</div>`:""}${b.yorum?`<div class="soluk" style="font-size:12.5px;margin-top:8px">${esc(b.yorum)}</div>`:""}</div>`).join("");return;}
+ $("#dlg-ic").innerHTML=`<canvas class="grafik" id="dlg-g" style="height:300px"></canvas><div class="test-sonuc" id="dlg-y"></div>`;
+ requestAnimationFrame(()=>{const [x,W,H]=tuval($("#dlg-g"));const L=44,B=30;x.strokeStyle="rgba(255,255,255,.12)";x.strokeRect(L,10,W-L-10,H-B-10);x.fillStyle="#8e95a6";x.font="12px Inter";
+  if(t==="dm_egrisi"){const ym=Math.max(...d.snr,1),yn=Math.min(...d.snr,0),px=i=>L+(W-L-10)*i/(d.dm.length-1),py=v=>H-B-(v-yn)/(ym-yn)*(H-B-20);
+   x.strokeStyle=css("--ana");x.lineWidth=2;x.beginPath();d.snr.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));x.stroke();
+   const i0=d.dm.indexOf(d.tepe_dm);x.fillStyle=css("--vurgu");x.beginPath();x.arc(px(i0),py(d.snr[i0]),5,0,7);x.fill();x.fillStyle="#8e95a6";[0,Math.floor(d.dm.length/2),d.dm.length-1].forEach(i=>x.fillText(d.dm[i],px(i)-12,H-10));x.fillText("DM",W/2,H-10);
+   $("#dlg-y").innerHTML=`Peak DM <b>${fmt(d.tepe_dm,1)}</b> (candidate DM ${fmt(a.dm,1)}) · highest S/N ${fmt(Math.max(...d.snr),1)}<div class="soluk" style="margin-top:6px">${esc(d.yorum)}</div>`;}
+  else{const vals=t==="alt_bant"?d.snr:[d.gercek_snr,...d.dunya_snr],ad=t==="alt_bant"?d.bant_mhz.map(b=>`${b[0]}–${b[1]} MHz`):["real data","d21","d22","d23","d24"];
+   const ym=Math.max(...vals,3),bw=(W-L-10)/vals.length;vals.forEach((v,i)=>{const h=Math.max(v,0)/ym*(H-B-20);x.fillStyle=t==="sifir_dunya"&&i===0?css("--vurgu"):css(t==="sifir_dunya"?"--soluk":"--ana2");x.fillRect(L+i*bw+bw*.2,H-B-h,bw*.6,h);x.fillStyle="#e9ecf3";x.fillText(fmt(v,1),L+i*bw+bw*.4,H-B-h-6);x.fillStyle="#8e95a6";x.fillText(ad[i],L+i*bw+bw*.15,H-10);});
+   $("#dlg-y").innerHTML=(t==="sifir_dunya"?`S/N in real data <b>${fmt(d.gercek_snr,1)}</b>; at most <b>${fmt(Math.max(...d.dunya_snr),1)}</b> in null worlds.`:`Sub-band S/N values: ${d.snr.map(v=>fmt(v,1)).join(" · ")}`)+`<div class="soluk" style="margin-top:6px">${esc(d.yorum)}</div>`;}});}
+</script>
+</body>
+</html>

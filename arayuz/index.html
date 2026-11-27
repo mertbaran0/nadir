@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NADIR · signal discovery</title>
+<style>
+:root{--ana-yazi:#fff;--bg:#f6f6f3;--kart:#fff;--yazi:#1c1c1e;--soluk:#6b6b6b;--cizgi:#e2e2de;--ana:#0072B2;--vurgu:#D55E00;--iyi:#009E73;--sari:#E69F00;--golge:0 1px 2px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--kart:#1c1c1c;--yazi:#ececec;--soluk:#9a9a9a;--cizgi:#2e2e2e;--ana:#56B4E9;--vurgu:#E69F00;--iyi:#3fc49a;--sari:#F0E442;--golge:none;--ana-yazi:#111}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--yazi);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px;border-bottom:1px solid var(--cizgi);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font-size:17px;margin:0;letter-spacing:.2px}h1 span{color:var(--soluk);font-weight:400}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button,.dugme{background:var(--kart);border:1px solid var(--cizgi);color:var(--yazi);padding:6px 12px;border-radius:7px;cursor:pointer;font:inherit}
+nav button.secili,.dugme.ana{background:var(--ana);color:var(--ana-yazi);border-color:var(--ana)}.dugme:disabled{opacity:.5;cursor:default}
+main{padding:16px;max-width:1240px;margin:auto}.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:var(--golge)}
+.izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}.sayi{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums}.soluk{color:var(--soluk)}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:5px 8px;border-bottom:1px solid var(--cizgi);text-align:left}th{font-weight:600;color:var(--soluk)}
+tr.tik{cursor:pointer}tr.tik:hover{background:rgba(127,127,127,.1)}
+.rozet{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px}.k{background:rgba(0,158,115,.15);color:var(--iyi)}.y{background:rgba(213,94,0,.15);color:var(--vurgu)}.b{background:rgba(127,127,127,.15)}
+.cubuk{height:16px;background:var(--ana);border-radius:3px}.vurgu{background:var(--vurgu)}
+.yan{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}@media(max-width:860px){.yan{grid-template-columns:1fr}}
+img.resim{width:100%;image-rendering:pixelated;border:1px solid var(--cizgi);border-radius:4px}
+.secenek{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}select,input{font:inherit;background:var(--kart);color:var(--yazi);border:1px solid var(--cizgi);border-radius:6px;padding:4px 6px}
+.panel{position:relative;margin-bottom:6px;overflow:hidden}.panel img{display:block;width:100%;height:150px;image-rendering:pixelated;border-radius:4px}
+.panel canvas{position:absolute;inset:0;width:100%;height:150px;pointer-events:none}.panel canvas.tiklanir{pointer-events:auto;cursor:pointer}.panel .etiket{position:absolute;left:8px;top:6px;max-width:calc(100% - 16px);background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:1px 7px;border-radius:5px}
+.ilerleme{height:6px;background:var(--cizgi);border-radius:3px;overflow:hidden;margin:8px 0}.ilerleme div{height:100%;background:var(--ana);width:0;transition:width .3s}
+.serit{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.serit img{height:54px;border-radius:3px;border:2px solid var(--cizgi);cursor:pointer;image-rendering:pixelated}.serit img.simdi{border-color:var(--ana)}
+.lejant{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soluk)}.lejant i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+canvas#grafik{width:100%;height:360px}
+.tasma{overflow-x:auto;max-width:100%}img,canvas{max-width:100%}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.ikili{grid-template-columns:1fr}}
+#cpaneller,#ckart{scroll-margin-top:70px}.sutun-baslik{font-size:13px;margin:2px 0 4px;min-height:3.1em}.sutun-baslik span{display:block}#genel{width:100%;height:220px;display:block;cursor:crosshair}
+:focus-visible{outline:2px solid var(--ana);outline-offset:2px}
+@media(max-width:400px){main{padding:8px}.kart{padding:10px}h1 span{display:block}.sayi{font-size:22px}}
+</style>
+</head>
+<body>
+<header><h1>NADIR signal discovery <span>· FRB 121102 and CMS dimuons</span></h1>
+<nav><button data-s="ozet" class="secili">Summary</button><button data-s="canli">Live scan</button><button data-s="frb">FRB candidates</button><button data-s="parcacik">Particles</button><button data-s="hakkinda">How to read</button><a href="/studyo" style="background:linear-gradient(135deg,#7c8cff,#5eead4);color:#0b0d12;padding:6px 12px;border-radius:7px;text-decoration:none;font-weight:600">Discovery studio ↗</a></nav></header>
+<main>
+<section id="ozet"></section>
+
+<section id="canli" hidden>
+ <div class="kart">
+  <div class="secenek"><b>Whole recording</b>
+   <label>Day <select id="ggun"><option>57645</option><option>57644</option></select></label>
+   <span id="gbilgi" class="soluk">Click a point and the live scan processes that chunk.</span></div>
+  <canvas id="genel" tabindex="0" aria-label="Time–DM overview of the whole recording"></canvas>
+  <div class="lejant" style="margin-top:4px"><span><i style="background:var(--ana)"></i>candidate accepted by the network (size = S/N, darkness = network score)</span><span><i style="background:#2ecc71;border-radius:0"></i>catalogue burst (found by the network)</span><span><i style="background:#ff4d4d;border-radius:0"></i>catalogue burst (missed)</span><span><i style="background:rgba(127,127,127,.35);border-radius:0"></i>region scanned live</span></div>
+ </div>
+ <div class="kart">
+  <div class="secenek">
+   <label>Day <select id="cgun"><option>57645</option><option>57644</option></select></label>
+   <label>Start (s) <input id="cbas" type="number" value="3160" min="0" step="8" style="width:90px"></label>
+   <label>Chunks <input id="cadet" type="number" value="12" min="1" max="60" style="width:60px"></label>
+   <button class="dugme ana" id="cbasla">Start scan</button><button class="dugme" id="cdur" disabled>Stop</button>
+  </div>
+  <div class="secenek">
+   <label><input type="checkbox" id="csifir"> null world side by side</label>
+   <label>world <input id="cdunya" type="number" value="21" min="1" max="44" style="width:56px"></label>
+   <label><input type="checkbox" id="cbil"> panel 4: floor removed by the SVD prism</label>
+  </div>
+  <div class="secenek">
+   <span class="soluk">Preset regions:</span>
+   <button class="dugme" data-hazir="57645,4280,4">Brightest burst</button>
+   <button class="dugme" data-hazir="57645,3160,12">Off-catalogue candidates</button>
+   <button class="dugme" data-hazir="57644,5944,3">File end</button>
+  </div>
+  <div class="ilerleme"><div id="cbar"></div></div>
+  <div class="izgara" style="margin-bottom:10px">
+   <div><div class="soluk">Scanned</div><div class="sayi" id="csure">0 s</div></div>
+   <div><div class="soluk">Candidates (S/N ≥ 6)</div><div class="sayi" id="caday">0</div></div>
+   <div><div class="soluk">Catalogue bursts found</div><div class="sayi" id="ckat">0 / 0</div></div>
+   <div><div class="soluk">Modes removed by the SVD prism</div><div class="sayi" id="ckip">–</div></div>
+  </div>
+  <div class="lejant"><span><i style="background:#2ecc71"></i>catalogue burst (found)</span><span><i style="background:#ff4d4d"></i>catalogue burst (missed)</span><span><i style="background:#ffb000"></i>learned scorer: candidate</span><span><i style="background:#9a9a9a"></i>learned scorer: false alarm</span><span><i style="background:#c77dff"></i>learned scorer: UNKNOWN</span><span><i style="background:transparent;border:2px solid #ffb000"></i>not scored (click the ring)</span><span id="caralik"></span></div>
+  <div id="ckorunum" class="soluk" style="font-size:12px;margin:4px 0"></div><div id="cpuan" class="soluk" style="font-size:12px;margin:0 0 4px"></div>
+  <div id="cpaneller"></div>
+  <div class="serit" id="cserit" aria-label="Processed chunks (navigate with ← →)"></div>
+  <div class="soluk" style="font-size:12px">Keyboard: ← → moves between chunks.</div>
+ </div>
+ <div class="yan">
+  <div class="kart"><b>Candidates found</b> <span class="soluk">(strongest first; click a row or press Enter)</span><div class="tasma"><table id="ctablo"></table></div></div>
+  <div class="kart" id="ckart"><b>Candidate card</b><div class="soluk">Click a candidate: saved network score and differential diagnosis (if any).</div></div>
+ </div>
+</section>
+
+<section id="frb" hidden>
+ <div class="kart"><div class="secenek">
+  <label>Day <select id="gun"><option value="">both</option><option>57644</option><option>57645</option></select></label>
+  <label><input type="checkbox" id="kd" checked> off-catalogue only</label>
+  <label>Sort <select id="sir"><option value="q_yb">sideband q</option><option value="puan">network score</option><option value="t_s">time</option></select></label>
+  <span id="say" class="soluk"></span></div>
+  <div class="yan"><div style="max-height:600px;overflow:auto;max-width:100%"><table id="tablo"></table></div>
+  <div><div id="secili" class="soluk">Click a row: the two images the network sees (left frequency–time, right DM–time "X-ray") and the differential diagnosis.</div><img id="resim" class="resim" alt="" hidden><div id="tani" style="margin-top:10px"></div></div></div></div>
+</section>
+
+<section id="parcacik" hidden><div class="kart"><div class="secenek"><button class="dugme ana" id="calistir">Run the core on CMS data</button><span id="pdurum" class="soluk"></span></div>
+<canvas id="grafik" width="1180" height="360"></canvas><div class="lejant" style="margin:6px 0"><span><i style="background:var(--ana)"></i>opposite-sign pairs</span><span><i style="background:var(--soluk)"></i>background component</span><span><i style="background:var(--vurgu)"></i>extracted bumps (in order)</span></div><div class="tasma"><table id="ptablo"></table></div></div></section>
+
+<section id="hakkinda" hidden><div class="kart">
+<p><b>Live scan:</b> the real Arecibo recording passes, in 8-second chunks, through the same chain as the search. 1) Raw data: channels top to bottom, time left to right. 2) The SVD prism separates the floor that fluctuates together in all channels. 3) DM–time map: a real burst leaves a bright spot at the right DM with a "bow-tie" trace around it. Green/red marks are bursts in the published catalogue. Rings are the system's candidates; their colour shows the decision of the core's learned scorer (orange = candidate, grey = false alarm, purple = UNKNOWN, dashed = not scored). The scorer never saw that day and its threshold was frozen in advance.</p>
+<p><b>Null world side by side:</b> a copy of the same chunk with its channels shuffled block by block (the d21 control world of the search). Noise and interference stay as they are, but the slanted track of a dispersed burst across frequency is broken: the bow-tie of a real burst in DM–time disappears in the right column. <b>Panel 4:</b> the floor removed by the SVD prism; the conservation line shows the largest value of raw − (clean + floor). <b>Whole recording:</b> all candidates of the day from saved results (no new analysis); click a point to process that region live.</p>
+<p><b>Network score:</b> the deep network's "burst" probability; the threshold was chosen on control copies in which a burst cannot exist (null worlds), at most 1 false alarm per hour. <b>Region:</b> K = the source's identity region (DM 540–600), Y = sidebands; <b>sideband q</b> ≤ 0.05 means "supported".</p>
+<p><b>Differential diagnosis:</b> real burst / interference-instrument / processing artefact / noise / UNKNOWN; the system picks the most informative test and updates the probabilities (exploratory).</p>
+<p><b>Particles:</b> the same core, unchanged, separates quark–antiquark bumps step by step in CERN open data.</p>
+<p class="soluk">This page opens only on this computer; exploratory results are not verified findings.</p></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s), fmt=(v,d=2)=>v==null||isNaN(v)?"–":Number(v).toFixed(d);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("secili",x===b));
+ document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==b.dataset.s);if(b.dataset.s==="frb")frb();if(b.dataset.s==="canli"){if(!genelVeri)genelYukle();else genelCiz();if(cur>=0)goster(cur);}});
+
+/* ---------- özet ---------- */
+async function ozet(){const o=await (await fetch("/api/ozet")).json();const g=o.frb.gelisim;
+ $("#ozet").innerHTML=`<div class="izgara">
+ <div class="kart"><div class="soluk">FRB: catalogue bursts found</div><div class="sayi">${o.frb.H12?.cnn??"–"} / 133</div><div class="soluk">at ≤ 1 false alarm per hour</div></div>
+ <div class="kart"><div class="soluk">Deep network vs small network</div><div class="sayi">p = ${o.frb.H12?Number(o.frb.H12.p).toExponential(1):"–"}</div><div class="soluk">pre-registered H12: ${({KABUL:"held",RED:"failed",TUTTU:"held",TUTMADI:"failed"})[o.frb.H12?.karar]??o.frb.H12?.karar??"–"}</div></div>
+ <div class="kart"><div class="soluk">Supported off-catalogue candidates</div><div class="sayi">${o.frb.yan_bant.destekli??"–"}</div><div class="soluk">sideband q ≤ 0.05 (exploratory)</div></div>
+ <div class="kart"><div class="soluk">Particles: found</div><div class="sayi">${(o.parcacik.bulunan||[]).length}</div><div class="soluk">${(o.parcacik.bulunan||[]).join(", ")}</div></div></div>
+ <div class="kart"><b>Methods at the same false-alarm rate</b>${g.map((x,i)=>`<div style="display:grid;grid-template-columns:minmax(150px,230px) 1fr 40px;gap:8px;align-items:center;margin-top:6px"><span>${x[0]}</span><div class="cubuk ${i===g.length-1?"vurgu":""}" style="width:${(x[1]||0)/133*100}%"></div><span>${x[1]??"–"}</span></div>`).join("")}</div>`;}
+
+/* ---------- canlı tarama ---------- */
+let akis=null, parcalar=[], tumAday=[], cur=-1, odak=null, elle=false, gunCanli="57645", genelVeri=null, secAday=null;
+const PANEL=[["ham","1 · raw (normalized) — frequency × time"],["temiz","2 · cleaned with the SVD prism"],["dmt",'3 · DM × time ("X-ray", 450–650)'],["bilesen","4 · floor removed by the SVD prism (component) — raw = clean + floor"]];
+function panelleriKur(){const ikili=$("#csifir").checked,bil=$("#cbil").checked;
+ const sut=(on,bas)=>`<div>${ikili?`<div class="sutun-baslik"><b>${bas}</b> <span class="soluk" id="${on||"g"}ozet"></span></div>`:""}${PANEL.map(([k,e])=>`<div class="panel" ${k==="bilesen"&&!bil?"hidden":""}><img id="${on}p${k}" alt="${bas}: ${e}"><canvas id="${on}o${k}" ${k==="dmt"?'class="tiklanir"':""}></canvas><span class="etiket">${e}</span></div>`).join("")}</div>`;
+ $("#cpaneller").className=ikili?"ikili":"";
+ $("#cpaneller").innerHTML=sut("","real chunk")+(ikili?sut("s",`null world d${$("#cdunya").value} (channels shuffled block by block)`):"");
+ ["","s"].forEach(on=>{const c=document.getElementById(on+"odmt");if(c)c.onclick=e=>halkaTik(e,on);});
+ if(cur>=0)goster(cur);}
+function isaretle(s,on){if(!s||cur<0)return;
+ const ciz=(id,fn)=>{const c=document.getElementById(id);if(!c||c.parentElement.hidden)return;const r=c.getBoundingClientRect();c.width=r.width*devicePixelRatio;c.height=r.height*devicePixelRatio;const x=c.getContext("2d");x.scale(devicePixelRatio,devicePixelRatio);x.clearRect(0,0,r.width,r.height);fn(x,r.width,r.height);};
+ const kat=parcalar[cur].katalog;
+ const ust=(x,W,H)=>kat.forEach(k=>{const px=k.x*W;x.fillStyle=k.bulundu?"#2ecc71":"#ff4d4d";x.beginPath();x.moveTo(px-7,2);x.lineTo(px+7,2);x.lineTo(px,13);x.fill();x.strokeStyle=x.fillStyle;x.globalAlpha=.5;x.beginPath();x.moveTo(px,13);x.lineTo(px,H);x.stroke();x.globalAlpha=1;});
+ const tik=(x,W,H)=>s.adaylar.forEach(a=>{x.strokeStyle="#ffb000";x.lineWidth=2;x.beginPath();x.moveTo(a.x*W,H-14);x.lineTo(a.x*W,H);x.stroke();});
+ ["ham","temiz","bilesen"].forEach(k=>ciz(on+"o"+k,(x,W,H)=>{ust(x,W,H);tik(x,W,H)}));
+ ciz(on+"odmt",(x,W,H)=>{ust(x,W,H);s.adaylar.forEach(a=>{x.strokeStyle=a===secAday?"#ffffff":KOVA_RENK[a.kova]||"#ffb000";x.lineWidth=a===secAday?3:(a.kova?2.5:1.5);x.setLineDash(a.kova?[]:[3,3]);x.beginPath();x.arc(a.x*W,(1-a.y)*H,6+Math.min(a.snr,20)/2,0,7);x.stroke();x.setLineDash([]);});});}
+const KOVA_RENK={aday:"#ffb000",bilinen:"#9a9a9a",BILINMIYOR:"#c77dff",kenar:"#9a9a9a"},KOVA_AD={aday:"candidate",bilinen:"false alarm",BILINMIYOR:"UNKNOWN",kenar:"edge (cutout did not fit)"};
+const kovaRozet=a=>a.kova==null?'<span class="soluk">–</span>':`<span class="rozet" style="background:${KOVA_RENK[a.kova]}33;color:${a.kova==="bilinen"||a.kova==="kenar"?"var(--soluk)":KOVA_RENK[a.kova]}">${KOVA_AD[a.kova]}</span>${a.sinir_asimi?` <span class="rozet y" title="This candidate is more 'burst-like' than anything seen in training (clear in many channels). Without the asymmetric rule its UNKNOWN share would be ${fmt(a.bilinmiyor_ham,2)}.">beyond training range · S/N ${fmt(a.snr,0)}</span>`:""}${a.puan!=null?` <span class="soluk">${fmt(a.puan,2)}</span>`:""}`;
+const enGuclu=ad=>{const k=ad.filter(a=>a.dm>=540&&a.dm<=600);return `strongest candidate S/N ${ad.length?fmt(Math.max(...ad.map(a=>a.snr)),1):"none"} · in the identity region (DM 540–600) ${k.length?fmt(Math.max(...k.map(a=>a.snr)),1):"none"}`;};
+function goster(p){const s=parcalar[p];if(!s)return;if(p!==cur)secAday=null;cur=p;
+ const yaz=(on,v)=>PANEL.forEach(([k])=>{const im=document.getElementById(on+"p"+k);if(im)im.src=v[k+"_png"];});
+ yaz("",s);$("#ckip").textContent=s.kip;
+ if($("#gozet"))$("#gozet").textContent=enGuclu(s.adaylar);
+ if($("#sozet"))$("#sozet").textContent=s.sifir?enGuclu(s.sifir.adaylar):"(this scan was started without a null world; restart it)";
+ if(s.sifir&&$("#spham"))yaz("s",s.sifir);
+ $("#ckorunum").textContent=`conservation (active channels): raw = clean + floor, largest difference ${s.korunum_hata.toExponential(1)}`+(s.sifir?` · null world: ${s.sifir.korunum_hata.toExponential(1)}`:"");
+ $("#caralik").textContent=`shown: ${s.t0.toFixed(1)}–${s.t1.toFixed(1)} s (chunk ${p+1}/${parcalar.length})`;
+ document.querySelectorAll("#cserit img").forEach((im,i)=>{im.classList.toggle("simdi",i===p);im.setAttribute("aria-current",i===p?"true":"false");});
+ setTimeout(()=>{isaretle(s,"");if(s.sifir)isaretle(s.sifir,"s");genelCiz();},30);}
+function halkaTik(e,on){const s=parcalar[cur];if(!s)return;const v=on?s.sifir:s;if(!v)return;const r=e.currentTarget.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+ let en=null,ed=1e9;v.adaylar.forEach(a=>{const d=Math.hypot(a.x*r.width-mx,(1-a.y)*r.height-my);if(d<ed){ed=d;en=a;}});
+ if(!en||ed>22)return;
+ if(on){$("#ckart").innerHTML=`<b>Candidate card</b><div>Null world d${v.dunya} candidate · DM ${fmt(en.dm,1)} · S/N ${fmt(en.snr,1)} · learned scorer: ${kovaRozet(en)}</div><div class="soluk">A dispersed burst cannot add up in this copy; candidates here come from noise or interference. No saved diagnosis.</div>`;return;}
+ adayKart({...en,p:cur});}
+function tabloCiz(){tumAday.sort((a,b)=>b.snr-a.snr);$("#ctablo").innerHTML="<tr><th>t (s)</th><th>DM</th><th>Width (ms)</th><th>S/N</th><th>Region</th><th>Learned scorer (score)</th><th>Catalogue</th></tr>"+
+ tumAday.slice(0,60).map((a,j)=>`<tr class="tik" tabindex="0" data-j="${j}"><td>${fmt(a.t_s,2)}</td><td>${fmt(a.dm,1)}</td><td>${fmt(a.w_ms,1)}</td><td>${fmt(a.snr,1)}</td><td><span class="rozet ${a.dm>=540&&a.dm<=600?"k":"b"}">${a.dm>=540&&a.dm<=600?"K":"–"}</span></td><td>${kovaRozet(a)}</td><td>${a.kat?"yes":""}</td></tr>`).join("");
+ document.querySelectorAll("#ctablo tr.tik").forEach(r=>{const a=tumAday[+r.dataset.j],f=()=>adayKart(a);r.onclick=f;r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}};});}
+const TANI_AD={H1:"real burst",H2:"interference / instrument",H3:"processing artefact",H4:"noise",BILINMIYOR:"UNKNOWN"};
+function taniHTML(d){if(!d)return"";const ad=TANI_AD;
+ return `<b>Differential diagnosis (exploratory):</b> ${ad[d.karar]} <span class="soluk">— probability ${fmt(d.sonsal[d.karar],2)}; ruled out: ${(d.elenen||[]).map(h=>ad[h]).join(", ")||"none"}</span>
+  <div class="tasma"><table><tr><th>Test (order chosen)</th><th>Result</th><th>Information gain</th></tr>${d.yapilan.map(y=>`<tr><td>${y.test}</td><td>${y.sonuc}</td><td class="soluk">${fmt(y.kazanc_bit,2)} bit</td></tr>`).join("")}</table></div>
+  <div style="margin-top:8px">${Object.entries(d.sonsal).sort((a,b)=>b[1]-a[1]).map(([h,p])=>`<div style="display:grid;grid-template-columns:minmax(90px,130px) 1fr 40px;gap:8px;align-items:center"><span>${ad[h]}</span><div class="cubuk" style="width:${p*100}%;${h===d.karar?"background:var(--vurgu)":""}"></div><span>${fmt(p,2)}</span></div>`).join("")}</div>`;}
+async function adayKart(a){elle=true;if(a.p!=null&&a.p!==cur)goster(a.p);secAday=parcalar[cur].adaylar.find(x=>x.t_s===a.t_s&&x.dm===a.dm)||null;isaretle(parcalar[cur],"");
+ const k=$("#ckart");k.innerHTML=`<b>Candidate card</b><div>${gunCanli} · t = ${fmt(a.t_s,3)} s · DM ${fmt(a.dm,1)} · S/N ${fmt(a.snr,1)} · width ${fmt(a.w_ms,2)} ms</div>${a.kova!=null?`<div style="margin-top:4px">Learned scorer (live): ${kovaRozet(a)}${a.p_gercek!=null?` · P(real burst) ${fmt(a.p_gercek,3)} · UNKNOWN share ${fmt(a.bilinmiyor,3)}${a.sinir_asimi?` (without the asymmetric rule ${fmt(a.bilinmiyor_ham,3)})`:""}`:""}</div>`:'<div class="soluk" style="margin-top:4px">Learned scorer: this candidate was not scored (the 8 strongest candidates per chunk are scored).</div>'}<div id="kdurum" class="soluk">looking up saved results…</div>`;
+ const r=await fetch(`/api/kayitli?gun=${gunCanli}&t=${a.t_s}&dm=${a.dm}`);if(!r.ok){$("#kdurum").textContent=await r.text();return;}const d=await r.json(),x=d.kayit;
+ $("#kdurum").outerHTML=(x?`<div>Network score <b>${fmt(x.puan,3)}</b> · region <span class="rozet ${x.bolge==="K"?"k":x.bolge==="Y"?"y":"b"}">${x.bolge}</span> · sideband q ${fmt(x.q_yb,3)}${x.katalogda?" · in catalogue":""}</div>`
+  :`<div class="soluk">Not in the network's accepted list (its score may be below threshold).</div>`)+
+  `<div style="margin-top:8px">${d.tani?taniHTML(d.tani):'<span class="soluk">No saved diagnosis.</span>'}</div>`;}
+function basla(){if(akis)akis.close();parcalar=[];tumAday=[];cur=-1;secAday=null;elle=false;$("#cserit").innerHTML="";$("#ctablo").innerHTML="";let kt=0,kb=0,adet=+$("#cadet").value;
+ gunCanli=$("#cgun").value;$("#cbasla").disabled=true;$("#cdur").disabled=false;$("#cbar").style.width="0";panelleriKur();
+ const dn=$("#csifir").checked?`&dunya=${+$("#cdunya").value}`:"";
+ akis=new EventSource(`/api/canli?gun=${gunCanli}&bas=${$("#cbas").value}&adet=${adet}${dn}`);
+ akis.addEventListener("basla",e=>{const b=JSON.parse(e.data).puanlayici;$("#cpuan").textContent=b?`learned scorer: ${b.model}, trained on day ${b.egitim_gunu} (has not seen this day) · frozen threshold ${fmt(b.esik,3)}${b.asimetrik?" · asymmetric novelty on (stage 26)":""} · the 8 strongest candidates per chunk are scored`:"learned scorer could not be loaded (no model file); candidates unscored";});
+ akis.addEventListener("parca",e=>{const s=JSON.parse(e.data),p=parcalar.length;parcalar.push(s);
+  s.katalog.forEach(k=>{kt++;if(k.bulundu)kb++;});s.adaylar.forEach(a=>tumAday.push({...a,p,kat:s.katalog.some(k=>Math.abs(k.t_s-a.t_s)<=.05)}));
+  $("#csure").textContent=(s.t1-parcalar[0].t0).toFixed(0)+" s";$("#caday").textContent=tumAday.length;$("#ckat").textContent=kb+" / "+kt;$("#cbar").style.width=(100*parcalar.length/adet)+"%";
+  const im=document.createElement("img");im.src=s.dmt_png;im.alt=im.title=`${s.t0.toFixed(0)}–${s.t1.toFixed(0)} s, ${s.adaylar.length} candidates`;im.tabIndex=0;im.onclick=()=>{elle=true;goster(p);};im.onkeydown=e=>{if(e.key==="Enter"){elle=true;goster(p);}};$("#cserit").appendChild(im);
+  if(odak!=null&&s.t0<=odak&&odak<s.t1){goster(p);elle=true;}else if(cur<0||(!elle&&odak==null))goster(p);else goster(cur);tabloCiz();});   // elle gezinildiyse (ya da odak bulunduysa) seçim korunur
+ const bitir=()=>{akis&&akis.close();akis=null;odak=null;$("#cbasla").disabled=false;$("#cdur").disabled=true;};
+ akis.addEventListener("bitti",bitir);akis.onerror=bitir;$("#cdur").onclick=bitir;}
+$("#cbasla").onclick=()=>{odak=null;basla();};
+["#csifir","#cbil","#cdunya"].forEach(s=>$(s).onchange=panelleriKur);
+document.querySelectorAll("[data-hazir]").forEach(b=>b.onclick=()=>{const [g,t,n]=b.dataset.hazir.split(",");$("#cgun").value=g;$("#cbas").value=t;$("#cadet").value=n;odak=null;basla();});
+addEventListener("resize",()=>{if(cur>=0)goster(cur);genelCiz();});
+addEventListener("keydown",e=>{if($("#canli").hidden||!parcalar.length||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();elle=true;goster(Math.max(0,Math.min(parcalar.length-1,cur+(e.key==="ArrowRight"?1:-1))));}});
+panelleriKur();
+
+/* ---------- tüm kayıt genel bakışı (kayıtlı sonuçlar; canvas) ---------- */
+let genelNokta=[];
+async function genelYukle(){$("#gbilgi").textContent="loading…";const r=await fetch("/api/genel?gun="+$("#ggun").value);
+ if(!r.ok){$("#gbilgi").textContent=await r.text();return;}genelVeri=await r.json();
+ $("#gbilgi").textContent=`${genelVeri.adaylar.length} accepted candidates, ${genelVeri.katalog.length} catalogue bursts (${genelVeri.katalog.filter(k=>k.bulundu).length} found) · ${(genelVeri.sure_s/60).toFixed(0)} min recording · click a point`;genelCiz();}
+function genelCiz(){const v=genelVeri,c=$("#genel");if(!v||!c.offsetParent)return;const r=c.getBoundingClientRect();c.width=r.width*devicePixelRatio;c.height=r.height*devicePixelRatio;
+ const x=c.getContext("2d");x.scale(devicePixelRatio,devicePixelRatio);const W=r.width,H=r.height,L=44,R=10,T=10,B=28;x.clearRect(0,0,W,H);
+ const px=t=>L+t/v.sure_s*(W-L-R),py=d=>T+(1-(Math.min(Math.max(d,450),650)-450)/200)*(H-T-B);
+ x.strokeStyle=css("--cizgi");x.strokeRect(L,T,W-L-R,H-T-B);x.fillStyle=css("--soluk");x.font="11px system-ui";
+ [450,500,550,600,650].forEach(d=>x.fillText(d,4,py(d)+4));
+ const adim=v.sure_s>3000?1200:600;for(let t=0;t<=v.sure_s;t+=adim)x.fillText((t/60).toFixed(0)+" min",Math.min(px(t)-10,W-40),H-B+15);
+ x.fillStyle="rgba(127,127,127,.12)";x.fillRect(L,py(600),W-L-R,py(540)-py(600));   // kimlik bölgesi (DM 540–600)
+ if(parcalar.length&&gunCanli===v.gun){const a=parcalar[0].t0,b=parcalar[parcalar.length-1].t1;x.fillStyle="rgba(127,127,127,.35)";x.fillRect(px(a),T,Math.max(px(b)-px(a),2),H-T-B);
+  if(cur>=0){x.strokeStyle=css("--ana");x.lineWidth=2;x.strokeRect(px(parcalar[cur].t0),T,Math.max(px(parcalar[cur].t1)-px(parcalar[cur].t0),3),H-T-B);x.lineWidth=1;}}
+ genelNokta=[];const pmin=Math.min(...v.adaylar.map(a=>a.puan),.5),ana=css("--ana");
+ v.adaylar.forEach(a=>{const X=px(a.t_s),Y=py(a.dm),rr=2+Math.min(a.snr,40)/6;x.globalAlpha=.25+.75*(a.puan-pmin)/Math.max(1-pmin,1e-6);x.fillStyle=ana;
+  x.beginPath();x.arc(X,Y,rr,0,7);x.fill();x.globalAlpha=1;genelNokta.push({X,Y,t:a.t_s,ad:`candidate t=${fmt(a.t_s,2)} s · DM ${fmt(a.dm,1)} · S/N ${fmt(a.snr,1)} · score ${fmt(a.puan,3)}${a.katalogda?" · in catalogue":""}`});});
+ v.katalog.forEach(k=>{const X=px(k.t_s),Y=py(k.dm);x.strokeStyle=k.bulundu?"#2ecc71":"#ff4d4d";x.lineWidth=1.6;x.beginPath();x.moveTo(X-5,Y+4);x.lineTo(X+5,Y+4);x.lineTo(X,Y-5);x.closePath();x.stroke();
+  genelNokta.push({X,Y,t:k.t_s,ad:`catalogue burst t=${fmt(k.t_s,2)} s · DM ${fmt(k.dm,1)} · S/N ${fmt(k.snr,1)} · ${k.bulundu?"found by the network":"missed"}`});});}
+const genelEn=e=>{const r=$("#genel").getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let en=null,ed=1e9;genelNokta.forEach(n=>{const d=Math.hypot(n.X-mx,n.Y-my);if(d<ed){ed=d;en=n;}});return ed<=12?en:null;};
+$("#genel").onmousemove=e=>{const n=genelEn(e);$("#genel").title=n?n.ad:"";};
+$("#genel").onclick=e=>{const n=genelEn(e);if(!n)return;$("#gbilgi").textContent=n.ad+" — processing live";
+ $("#cgun").value=genelVeri.gun;$("#cbas").value=Math.max(0,Math.floor(n.t/8)*8-8);$("#cadet").value=3;odak=n.t;basla();};
+$("#ggun").onchange=genelYukle;
+
+/* ---------- FRB adayları ---------- */
+async function frb(){const p=new URLSearchParams({gun:$("#gun").value,katalog_disi:$("#kd").checked?"1":"0",sirala:$("#sir").value});
+ const t=await (await fetch("/api/frb?"+p)).json();$("#say").textContent=t.length+" candidates";
+ $("#tablo").innerHTML="<tr><th>Day</th><th>t (s)</th><th>DM</th><th>S/N</th><th>Score</th><th>Region</th><th>Sideband q</th><th></th></tr>"+t.map(x=>`<tr class="tik" data-i="${x.i}" data-g="${x.gun}" data-t="${x.t_s}" data-a="${x.gun} · t=${x.t_s} s · DM ${x.dm} · S/N ${x.snr}"><td>${x.gun}</td><td>${fmt(x.t_s,2)}</td><td>${fmt(x.dm,1)}</td><td>${fmt(x.snr,1)}</td><td>${fmt(x.puan,3)}</td><td><span class="rozet ${x.bolge==="K"?"k":x.bolge==="Y"?"y":"b"}">${x.bolge}</span></td><td>${fmt(x.q_yb,3)}</td><td>${x.katalogda?"in catalogue":""}</td></tr>`).join("");
+ document.querySelectorAll("#tablo tr.tik").forEach(r=>r.onclick=async()=>{$("#resim").src="/api/resim?i="+r.dataset.i;$("#resim").hidden=false;$("#secili").textContent=r.dataset.a;
+  const d=await (await fetch(`/api/tani?gun=${r.dataset.g}&t=${r.dataset.t}`)).json();
+  $("#tani").innerHTML=taniHTML(d);});}
+["#gun","#kd","#sir"].forEach(s=>$(s).onchange=frb);
+
+/* ---------- parçacık (adım adım) ---------- */
+$("#calistir").onclick=async()=>{$("#pdurum").textContent="core running…";$("#calistir").disabled=true;const t0=performance.now();const r=await fetch("/api/parcacik");
+ if(!r.ok){$("#pdurum").textContent=await r.text();$("#calistir").disabled=false;return;}const s=await r.json();
+ $("#pdurum").textContent=`done (${((performance.now()-t0)/1000).toFixed(1)} s) · threshold z ≥ ${fmt(s.esik,2)} · conservation error ${s.korunum_hata.toExponential(1)} events`;
+ const sira=[...s.adaylar].sort((a,b)=>a.sira-b.sira);let n=-1;$("#ptablo").innerHTML="";
+ const adim=()=>{ciz(s,sira.slice(0,Math.max(n,0)),n>=0);if(n<sira.length){n++;setTimeout(adim,650);}else{$("#calistir").disabled=false;
+  $("#ptablo").innerHTML="<tr><th>Order</th><th>Mass (GeV)</th><th>z</th><th>Most likely signature</th><th>Probability</th><th>UNKNOWN share</th></tr>"+sira.map((a,i)=>`<tr><td>${i+1}</td><td>${fmt(a.m,3)}</td><td>${fmt(a.z,1)}</td><td>${a.imza}</td><td>${fmt(a.olasilik,2)}</td><td>${fmt(a.bilinmiyor,2)}</td></tr>`).join("");}};adim();};
+function ciz(s,tumsek,zeminVar){const c=$("#grafik"),r=c.getBoundingClientRect();c.width=r.width*devicePixelRatio;c.height=r.height*devicePixelRatio;const x=c.getContext("2d");x.scale(devicePixelRatio,devicePixelRatio);
+ const W=r.width,H=r.height,L=56,R=16,T=18,B=36;x.clearRect(0,0,W,H);
+ const lx=v=>L+(Math.log(v)-Math.log(2))/(Math.log(110)-Math.log(2))*(W-L-R),mx=Math.log10(Math.max(...s.sayim)*1.3),ly=v=>H-B-Math.max(Math.log10(Math.max(v,.5)),-.3)/mx*(H-T-B);
+ x.strokeStyle=css("--cizgi");x.strokeRect(L,T,W-L-R,H-T-B);x.fillStyle=css("--soluk");x.font="12px system-ui";
+ [2,3,5,10,20,50,100].forEach(v=>x.fillText(v,lx(v)-6,H-B+16));x.fillText("invariant mass (GeV)",W/2-60,H-6);[1,10,100,1000].forEach(v=>{if(Math.log10(v)<mx)x.fillText(v,L-34,ly(v)+4)});
+ const yol=(arr,renk,k)=>{x.strokeStyle=renk;x.lineWidth=k;x.beginPath();arr.forEach((v,i)=>{const px=lx(s.kutle[i]),py=ly(v);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();};
+ yol(s.sayim,css("--ana"),1);if(!zeminVar)return;
+ let model=s.zemin.slice();yol(model,css("--soluk"),1.6);
+ tumsek.forEach(a=>{const lm=Math.log(a.m);model=model.map((v,i)=>v+a.A*Math.exp(-.5*((Math.log(s.kutle[i])-lm)/a.sigma_ln)**2));});
+ if(tumsek.length)yol(model,css("--vurgu"),2);x.fillStyle=css("--vurgu");const yer=[];   // etiket tümseğin tepesinin üstüne; yakın etiketler üst üste binmesin diye yukarı kaydırılır
+ tumsek.filter(a=>!tumsek.some(b=>b!==a&&b.imza===a.imza&&a.imza!=="BILINMIYOR"&&b.z>a.z)).forEach(a=>{const px=lx(a.m);let i=0;s.kutle.forEach((m,j)=>{if(Math.abs(Math.log(m/a.m))<Math.abs(Math.log(s.kutle[i]/a.m)))i=j;});
+  let py=Math.max(ly(model[i])-8,T+12);while(yer.some(p=>Math.abs(p[0]-px)<70&&Math.abs(p[1]-py)<13))py-=13;yer.push([px,py]);
+  const ad=a.imza==="BILINMIYOR"?"?":a.imza.replace("psi","ψ").replace("Upsilon","Υ");x.fillText(ad,px-x.measureText(ad).width/2,Math.max(py,12));});}
+ozet();
+</script>
+</body>
+</html>

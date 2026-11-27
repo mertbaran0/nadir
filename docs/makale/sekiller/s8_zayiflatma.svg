@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<rect width="640" height="380" fill="white"/>
+<text x="275.0" y="22" text-anchor="middle" font-size="14">Veri azaldıkça bulunma (20 rastgele alt örnek)</text>
+<text x="275.0" y="368" text-anchor="middle">Kullanılan veri oranı</text>
+<text x="16" y="182.5" text-anchor="middle" transform="rotate(-90 16 182.5)">Bulunma oranı</text>
+<line x1="70" x2="480" y1="325.0" y2="325.0" stroke="#e5e5e5"/>
+<text x="62" y="329.0" text-anchor="end">0</text>
+<line x1="70" x2="480" y1="253.8" y2="253.8" stroke="#e5e5e5"/>
+<text x="62" y="257.8" text-anchor="end">0.25</text>
+<line x1="70" x2="480" y1="182.5" y2="182.5" stroke="#e5e5e5"/>
+<text x="62" y="186.5" text-anchor="end">0.5</text>
+<line x1="70" x2="480" y1="111.2" y2="111.2" stroke="#e5e5e5"/>
+<text x="62" y="115.2" text-anchor="end">0.75</text>
+<line x1="70" x2="480" y1="40.0" y2="40.0" stroke="#e5e5e5"/>
+<text x="62" y="44.0" text-anchor="end">1</text>
+<line x1="70.0" x2="70.0" y1="325" y2="330" stroke="#333"/>
+<text x="70.0" y="344" text-anchor="middle">0.01</text>
+<line x1="202.4" x2="202.4" y1="325" y2="330" stroke="#333"/>
+<text x="202.4" y="344" text-anchor="middle">0.03</text>
+<line x1="347.6" x2="347.6" y1="325" y2="330" stroke="#333"/>
+<text x="347.6" y="344" text-anchor="middle">0.1</text>
+<line x1="480.0" x2="480.0" y1="325" y2="330" stroke="#333"/>
+<text x="480.0" y="344" text-anchor="middle">0.3</text>
+<rect x="70" y="40" width="410" height="285" fill="none" stroke="#333"/>
+<polyline fill="none" stroke="#0072B2" stroke-width="2" points="70.0,40.0 202.4,40.0 347.6,40.0 480.0,40.0"/>
+<circle cx="70.0" cy="40.0" r="3.5" fill="#0072B2"/>
+<circle cx="202.4" cy="40.0" r="3.5" fill="#0072B2"/>
+<circle cx="347.6" cy="40.0" r="3.5" fill="#0072B2"/>
+<circle cx="480.0" cy="40.0" r="3.5" fill="#0072B2"/>
+<polyline fill="none" stroke="#D55E00" stroke-width="2" points="70.0,325.0 202.4,310.8 347.6,268.0 480.0,54.2"/>
+<circle cx="70.0" cy="325.0" r="3.5" fill="#D55E00"/>
+<circle cx="202.4" cy="310.8" r="3.5" fill="#D55E00"/>
+<circle cx="347.6" cy="268.0" r="3.5" fill="#D55E00"/>
+<circle cx="480.0" cy="54.2" r="3.5" fill="#D55E00"/>
+<polyline fill="none" stroke="#009E73" stroke-width="2" points="70.0,253.8 202.4,139.8 347.6,40.0 480.0,40.0"/>
+<circle cx="70.0" cy="253.8" r="3.5" fill="#009E73"/>
+<circle cx="202.4" cy="139.8" r="3.5" fill="#009E73"/>
+<circle cx="347.6" cy="40.0" r="3.5" fill="#009E73"/>
+<circle cx="480.0" cy="40.0" r="3.5" fill="#009E73"/>
+<polyline fill="none" stroke="#CC79A7" stroke-width="2" points="70.0,325.0 202.4,325.0 347.6,139.8 480.0,40.0"/>
+<circle cx="70.0" cy="325.0" r="3.5" fill="#CC79A7"/>
+<circle cx="202.4" cy="325.0" r="3.5" fill="#CC79A7"/>
+<circle cx="347.6" cy="139.8" r="3.5" fill="#CC79A7"/>
+<circle cx="480.0" cy="40.0" r="3.5" fill="#CC79A7"/>
+<rect x="494" y="40" width="12" height="12" fill="#0072B2"/>
+<text x="512" y="50">J/psi</text>
+<rect x="494" y="60" width="12" height="12" fill="#D55E00"/>
+<text x="512" y="70">psi(2S)</text>
+<rect x="494" y="80" width="12" height="12" fill="#009E73"/>
+<text x="512" y="90">Upsilon(1S)</text>
+<rect x="494" y="100" width="12" height="12" fill="#CC79A7"/>
+<text x="512" y="110">Z</text>
+</svg>

@@ -1,0 +1,4 @@
+# NADİR — Colab ek gereksinimleri (GPU adımları). Colab'da torch hazır gelir; burada sürüm sabitlenmez.
+-r requirements.txt
+torch
+transformers>=4.44   # 44b dil modeli fikir kaynağı (isteğe bağlı)
