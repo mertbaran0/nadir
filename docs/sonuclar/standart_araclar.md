@@ -72,7 +72,7 @@ verisi eşikte kullanılmadı, sıfır dünyaları kullanıldı.
 
 **Açıklık sözü.** Ön kayıt "sonuçtan önce açık depoya konacak; konamadıysa yükleme tarihi sonuçla birlikte yazılır" diyor.
 Depo sonuçtan önce yüklenmedi (27 Kasım 2026 itibarıyla GitHub'a yüklenmedi). Ön kayıt yalnız yazarın sürüm geçmişinde
-(8ff3694, 26 Kasım) sonuçtan önce. Yükleme tarihi, yüklenince buraya yazılır.
+(8ff3694, 26 Kasım) sonuçtan önce. Depo 28 Kasım 2026'da herkese açık yüklendi (https://github.com/mertbaran0/nadir; tek commit, özel geçmiş yok), yani sonuçtan sonra.
 
 **Sürümler.** Colab betiği psrdada, dedisp ve Heimdall'ı commit sabitlemeden klonladı, FETCH'i git'ten kurdu; kullanılan
 commit'ler kaydedilmedi. Yeniden üretimde sürümler farklı olabilir.

@@ -108,4 +108,4 @@ The development history, which also holds private notes, is not public; pre-regi
 `docs/PREREGISTRATION_GATES.md`. In this public copy, short quoted approval messages from the author are replaced by
 "[onay]" (approval); criteria, numbers and results are unchanged.
 
-Released under the MIT licence (`LICENSE`). To cite, see `CITATION.cff`.
+Released under the MIT licence (`LICENSE`). Archived at Zenodo: [doi:10.5281/zenodo.24607191](https://doi.org/10.5281/zenodo.24607191) (all versions; version 1.0.1 is doi:10.5281/zenodo.24607192). To cite, see `CITATION.cff`.
