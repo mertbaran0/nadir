@@ -1,8 +1,8 @@
 # NADIR - 73. dal (on kayit docs/superpowers/specs/2026-11-28-bl-cband-onkayit.md): GBT 4-8 GHz Breakthrough Listen FRB 121102
 # verisinde motorun kor aktarimi; Makale 1 icin YALNIZ ILK IKI TARAMA (0011, 0012). ON KAYIT GITHUB'A YUKLENMEDEN CALISTIRMAYIN.
 # Bu dosyanin TAMAMINI tek bir Colab hucresine yapistirin. Calisma zamani: yuksek RAM'li CPU ya da L4 (GPU gerekmez).
-# Drive'da Makale/nadir-1.0.1.zip (SON paket). Her tarama: indir -> ham dosyayi Drive'a kopyala (Makale/bl73_ham; bir daha
-# indirilmez) -> baslik denetimi -> indirge (Makale/bl73_ind) -> ileri + 12 dunya tara; HER ADIM ve HER DUNYA bitince Drive'a
+# Drive'da Makale/nadir-1.0.1.zip (SON paket). Her tarama: DOGRUDAN Drive'a indir (Makale/bl73_ham; kesilirse kaldigi bayttan
+# surer, bir daha indirilmez) -> baslik denetimi -> indirge (Makale/bl73_ind) -> ileri + 12 dunya tara; HER ADIM ve HER DUNYA bitince Drive'a
 # yazilir. Kopma ya da kapanmada hucreyi yeniden calistirin: bitmis adimlar atlanir.
 # Burst listesi (Zhang ve ark. 2018) BU BETIKTE INDIRILMEZ: kor degerlendirme yerelde, esikler dondurulduktan sonra.
 
@@ -49,9 +49,8 @@ def uzak_boyut(url):
 def indir(url, yol):
     beklenen = uzak_boyut(url)
     assert beklenen, f"boyut okunamadi: {url}"
-    bos = shutil.disk_usage("/content").free
-    if not os.path.exists(yol):
-        assert bos > beklenen + 15e9, f"Colab diski yetmez: bos {bos / 1e9:.0f} GB, dosya {beklenen / 1e9:.0f} GB"
+    if os.path.exists(yol):
+        print(f"  yarim indirme Drive'da: {os.path.getsize(yol) / 1e9:.1f} / {beklenen / 1e9:.1f} GB; kaldigi yerden", flush=True)
     for _ in range(5):
         subprocess.run(["wget", "-q", "-c", "--tries=10", "--timeout=60", "-O", yol, url])
         if os.path.isfile(yol) and os.path.getsize(yol) == beklenen:
@@ -97,11 +96,9 @@ for i, (no, kesir) in enumerate(TARAMALAR):
             kaynak = ham_d
             print(f"[{i + 1}/{len(TARAMALAR)}] {no}: ham dosya Drive'da, indirilmedi", flush=True)
         else:
-            indir(url, ham)
-            print(f"[{i + 1}/{len(TARAMALAR)}] {no}: {beklenen / 1e9:.1f} GB indi ({time.time() - t1:.0f} s); Drive'a kopyalaniyor",
-                  flush=True)
-            kopyala(ham, ham_d)
-            kaynak = ham
+            indir(url, ham_d)                # dogrudan Drive'a: kesilirse inen kisim kalir, wget -c kaldigi yerden surer
+            print(f"[{i + 1}/{len(TARAMALAR)}] {no}: {beklenen / 1e9:.1f} GB Drive'a indi ({time.time() - t1:.0f} s)", flush=True)
+            kaynak = ham_d
         h, _ = baslik_oku(kaynak)
         print("  baslik:", {k: h.get(k) for k in ("nchans", "nbits", "nifs", "tsamp", "fch1", "foff", "tstart")}, flush=True)
         if h.get("nbits") != 8 or h.get("nifs", 1) != 1:
@@ -109,8 +106,6 @@ for i, (no, kesir) in enumerate(TARAMALAR):
             print("  ATLANDI (on kayit: 8 bit tek IF degil)", flush=True)
             continue
         indirge(kaynak, ind)
-        if os.path.exists(ham):
-            os.remove(ham)                   # yerel kopya silinir; Drive'daki ham dosya kalir
         os.makedirs(ind_d, exist_ok=True)
         kopyala(f"{ind}/geo.json", f"{ind_d}/geo.json")
         kopyala(f"{ind}/veri.npy", f"{ind_d}/veri.npy")
