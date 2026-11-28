@@ -270,6 +270,40 @@ def degerlendir() -> dict:
     return out
 
 
+def matlab_girdisi(hedef: str | None = None) -> str:
+    """MATLAB çapraz denetimi (matlab/standart72_capraz.m) girdisi: N/S/F_a/H_a.csv satırları [rol (1 T, 2 C, 3 ileri),
+    açık (maske dışı), dosya no, t_s, puan, yarım kutu s], liste.csv (sınama: dosya no, t_s), parametre.csv (bir dünyanın
+    maskeli saati), beklenen_py.csv (eşik, bulunan, T_ustu, C_ustu, yalnız N, yalnız öteki, tek yönlü McNemar P,
+    kalibrasyon P; N satırında McNemar sütunları 0 ve 1)."""
+    from gercek.dunya_analiz import icinde, maskeli_sure
+    from gercek.f4_standart import _ortak, maske, satirlar
+    hedef = hedef or os.path.join(CIKTI, "matlab")
+    os.makedirs(hedef, exist_ok=True)
+    sureler, liste, _ = _ortak()
+    ar = maske([r for r in satirlar() if r["kaynak"] == "aday"], sureler)
+    no = {f: i + 1 for i, f in enumerate(sorted(sureler))}
+    Y = satirlar_yontemler()
+    kod = {"T": 1, "C": 2, "ileri": 3}
+    bek, n_bul = [], None
+    for ad in ("N", "S", "F_a", "H_a"):
+        rows = [r for r in Y[ad] if r["rol"] in kod]
+        np.savetxt(os.path.join(hedef, f"{ad}.csv"), [[kod[r["rol"]], 0 if icinde(r["t_s"], ar[r["dosya"]]) else 1,
+                   no[r["dosya"]], r["t_s"], r["puan"], r.get("yg", 0.0)] for r in rows], delimiter=",", fmt="%.17g")
+        d = yontem(rows, liste["sinama"], sureler, ar)
+        if n_bul is None:
+            n_bul, k = d["_bul"], {"yalniz_N": 0, "yalniz_oteki": 0, "P_tek": 1.0}
+        else:
+            k = karsilastir(n_bul, d["_bul"])
+        bek.append([d["esik"], d["bulunan"], d["T_ustu"], d["C_ustu"], k["yalniz_N"], k["yalniz_oteki"], k["P_tek"],
+                    d["p_kalibrasyon"]])
+    np.savetxt(os.path.join(hedef, "beklenen_py.csv"), bek, delimiter=",", fmt="%.17g")
+    np.savetxt(os.path.join(hedef, "liste.csv"), [[no[b["dosya"]], b["t_s"]] for b in liste["sinama"]], delimiter=",",
+               fmt="%.17g")
+    np.savetxt(os.path.join(hedef, "parametre.csv"), [[sum(maskeli_sure(s, ar[f]) for f, s in sureler.items()) / 3600]],
+               delimiter=",", fmt="%.17g")
+    return hedef
+
+
 if __name__ == "__main__":
     kip = sys.argv[1] if len(sys.argv) > 1 else "tara"
     if kip == "tara":
@@ -281,3 +315,5 @@ if __name__ == "__main__":
     elif kip == "degerlendir":
         o = degerlendir()
         print(json.dumps(o["kapilar"], ensure_ascii=False, indent=1, default=float))
+    elif kip == "matlab":
+        print(matlab_girdisi())

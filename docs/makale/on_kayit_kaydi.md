@@ -189,6 +189,13 @@ Betimleyici ve ön kayıt dışı analizler sayılmaz. Sayım satırları en alt
 | 66 | blok-yeniden-c3 | C3b Lovell: dosya yeniden örneklemede π aralığı π₀ = 1/3'ü içermez | 0.67–1.00 (11 aday; zayıf) | T | sifir_dunyalar.md |
 | 70 | standart-araclar-f4 (8ff3694, 11-26) | S1 Lovell sınama: motor b − c ≥ 0, FETCH (motorun adayları) karşısında, saatte 1 yanlış alarm | 24 vs 17; b 7, c 0 | T | standart_araclar.md |
 | 70 | standart-araclar-f4 | S2 Lovell sınama: motor b − c ≥ 0, Heimdall + FETCH karşısında, saatte 1 yanlış alarm | 24 vs 13; b 11, c 0 | T | standart_araclar.md |
+| 72 | standart-araclar-2 (e8bac6e, 11-28) | K1 N kalibrasyonu: eşik d33–d40'ta saatte 1, denetim d41–d44, iki yanlı binom P ≥ 0.01 | T 3, C 1; P = 1.00 | T | standart_araclar.md |
+| 72 | standart-araclar-2 | K2 S/N kuralı kalibrasyonu, aynı test | T 3, C 3; P = 0.41 | T | standart_araclar.md |
+| 72 | standart-araclar-2 | K3 FETCH a (motorun adayları) kalibrasyonu, aynı test | T 3, C 0; P = 0.56 | T | standart_araclar.md |
+| 72 | standart-araclar-2 | K4 Heimdall (motorun temizliği) + FETCH a kalibrasyonu, aynı test | T 3, C 3; P = 0.41 | T | standart_araclar.md |
+| 72 | standart-araclar-2 | G1 ağ S/N kuralından çok bulur (tek yanlı McNemar P < 0.05) | 19 vs 22; b 0, c 3; P = 1.00 | X | standart_araclar.md |
+| 72 | standart-araclar-2 | G2 ağ FETCH a'dan çok bulur | 19 vs 16; b 3, c 0; P = 0.125 | X | standart_araclar.md |
+| 72 | standart-araclar-2 | G3 ağ Heimdall + FETCH a'dan çok bulur | 19 vs 23; b 0, c 4; P = 1.00 | X | standart_araclar.md |
 
 ## Notlar
 
@@ -205,10 +212,11 @@ Betimleyici ve ön kayıt dışı analizler sayılmaz. Sayım satırları en alt
   satırlar silinmez.
 - 70. dalda S1/S2 (b − c ≥ 0) motorun 24/24 sonucu bilinerek kuruldu; c = 0 zorunluydu, kapılar tutmamazlık edemezdi
   (kapı tasarım hatası; hakem raporu 3). Satırlar silinmez; bilgi taşımazlar.
+- 72. dalda FETCH g–j modelleri Colab'da yüklenemedi (ön kayıt a–k diyordu); kapılar yalnız model a'ya bağlı, karar etkilenmez.
 - Dal 9–10, 20, 22, 24–27, 29, 31, 35, 36, 38, 39: altyapı, arayüz, belge ya da yeniden düzenleme dalları; ön kayıtlı kapı yok.
 
 ## Sayım
 
-27 Kasım 2026 (70/F4 sonrası) (`python araclar/on_kayit_say.py`): **51 ön kayıtta 177 kapı; 126 tuttu, 48 tutmadı, 2 sınırda tuttu, 1 kısmen;
+28 Kasım 2026 (72. dal sonrası) (`python araclar/on_kayit_say.py`): **52 ön kayıtta 184 kapı; 130 tuttu, 51 tutmadı, 2 sınırda tuttu, 1 kısmen;
 ayrıca 4 kapı durduruldu** (Aşama 2; toplama girmez). 32 ön kaydın 7'si sayısal kapısızdır, 1'i (kimlik–yan bant) kendi
 metninde keşif niteliğindedir.

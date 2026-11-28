@@ -35,10 +35,10 @@ experiment; failures are kept. See **`docs/ORIGIN_OF_IDEAS.md`** (Turkish: `docs
 | `arayuz/` | NADİR interactive scanner (local web interface) |
 | `araclar/` | Tools: number audit, pre-registration counter, downloaders, packaging |
 | `makale_sekil/` | Scripts that regenerate every paper figure from saved outputs |
-| `testler/` | Automated tests (pytest, 724; all pass with the downloaded raw data; those that need it are skipped without it) |
+| `testler/` | Automated tests (pytest, 725; all pass with the downloaded raw data; those that need it are skipped without it) |
 | `docs/superpowers/specs/` | **Pre-registrations**, committed before the corresponding results were seen |
 | `docs/sonuclar/` | Result records for every experiment, failed gates included |
-| `docs/makale/on_kayit_kaydi.md` | Pre-registration record (Turkish): 177 gates from 51 pre-registrations, 48 failed |
+| `docs/makale/on_kayit_kaydi.md` | Pre-registration record (Turkish): 184 gates from 52 pre-registrations, 51 failed |
 | `docs/REPRODUCE.md` | How to recompute every result in the paper, stage by stage |
 | `docs/PREREGISTRATION_GATES.md` | The same record in English: every gate with criterion, result, verdict and record file |
 

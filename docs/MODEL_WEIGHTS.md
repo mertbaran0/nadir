@@ -13,3 +13,8 @@ temperature). Load with `np.load(path, allow_pickle=False)`.
 With these weights, cross-scored by day, the engine recovers 120 of 133 catalogued Arecibo bursts at one false alarm per hour of
 null worlds (`docs/sonuclar/derin_ag.md`, E4). The paper's headline (119) is from the pre-registered training run, whose weights
 were not saved; the two runs share 117 bursts.
+
+**Scoring without PyTorch.** `gercek/ag_numpy.py` runs the same network (three convolution blocks with batch normalisation,
+global average pooling, two dense layers, temperature-scaled softmax) in NumPy from these files. Averaged over the two Arecibo
+day models it reproduces the stored Lovell scores (`data/lovell/ag/puanlar_lovell_s2.npz`, PyTorch on Colab) for all 1 330
+candidates with a largest difference of 1.9 × 10⁻⁶ (test `testler/test_ag_numpy.py`).

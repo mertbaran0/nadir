@@ -63,7 +63,7 @@ def denetim_verisi() -> list[str]:
     import glob
     for desen in ("data/lovell/sizinti/*.csv", "data/lovell/sizinti/*.json", "data/tani_dm/*", "data/f5/*.json",
                   "data/matlab_ozkal_f1/**/*", "data/matlab_olay_f5/*", "data/lovell/katalog_tablo/*", "data/f4/adaylar.csv",
-                  "data/f4/dosyalar.json", "data/f4/f4a.csv", "data/f4/f4b.csv", "data/f4/sonuc.json", "data/f4/matlab/*", "data/lovell/ag/resimler_lovell.npz", "data/lovell/ag/puanlar_lovell_s2.npz", "data/standart72/adaylar.csv", "data/standart72/dosyalar.json", "data/standart72/yeni.npz",
+                  "data/f4/dosyalar.json", "data/f4/f4a.csv", "data/f4/f4b.csv", "data/f4/sonuc.json", "data/f4/matlab/*", "data/lovell/ag/resimler_lovell.npz", "data/lovell/ag/puanlar_lovell_s2.npz", "data/standart72/adaylar.csv", "data/standart72/dosyalar.json", "data/standart72/yeni.npz", "data/standart72/s72_F.csv", "data/standart72/s72_H.csv", "data/standart72/surumler.json", "data/standart72/sonuc.json", "data/standart72/matlab/*",
                   "data/blok_yeniden/*.json", "data/blok_yeniden/*_tablo.csv", "data/blok_yeniden/*_aday.csv",
                   "data/blok_yeniden/*_saat.csv", "data/blok_yeniden/beklenen_py.csv"):
         ys |= {os.path.relpath(y, KOK).replace(os.sep, "/") for y in glob.glob(os.path.join(KOK, desen), recursive=True)}

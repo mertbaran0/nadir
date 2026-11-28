@@ -125,7 +125,11 @@ IDDIALAR = [
      lambda: (_j("f4", "sonuc.json")["F4a"]["sinama"]["bulunan"], _j("f4", "sonuc.json")["F4b"]["sinama"]["bulunan"],
               _j("f4", "sonuc.json")["F4a"]["sinama"]["yalniz_fetch"] + _j("f4", "sonuc.json")["F4b"]["sinama"]["yalniz_heimdall_fetch"],
               _j("f4", "sonuc.json")["S1"], _j("f4", "sonuc.json")["S2"]), (17, 13, 0, "TUTTU", "TUTTU")),
-    ("—", "Ön kayıt kaydı: kapı / tutmadı", "docs/makale/on_kayit_kaydi.md", lambda: _on_kayit(), (177, 48)),
+    ("72", "Taze dünyalarda eşit yanlış alarm: N / S / F_a / H_a bulunan; K1–K4; G1–G3", "docs/sonuclar/standart_araclar.md",
+     lambda: tuple(_j("standart72", "sonuc.json")["yontem"][m]["sinama"]["bulunan"] for m in ("N", "S", "F_a", "H_a"))
+     + tuple(_j("standart72", "sonuc.json")["kapilar"][g]["karar"] for g in ("K1", "K2", "K3", "K4", "G1", "G2", "G3")),
+     (19, 22, 16, 23, "TUTTU", "TUTTU", "TUTTU", "TUTTU", "TUTMADI", "TUTMADI", "TUTMADI")),
+    ("—", "Ön kayıt kaydı: kapı / tutmadı", "docs/makale/on_kayit_kaydi.md", lambda: _on_kayit(), (184, 51)),
 ]
 
 

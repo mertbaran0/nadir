@@ -835,4 +835,7 @@ sıfır dünyalarda (d33–d40) aynı kuralla koyup, öteki taze dünyalarda (d4
 - Ön kayıt sonuçtan önce GitHub'da açık (İngilizce): `docs/superpowers/specs/2026-11-28-standart-araclar-2-onkayit.md`.
 - Yerel: `tara` (motor, 372 iş), `topla` (ağ puanı; `gercek/ag_numpy.py` torch'suz ileri geçiş), `hazirla` (Colab girdisi),
   `degerlendir` (kapılar K1–K4, G1–G3). Colab: temiz 8 bit dosya → Heimdall → FETCH a–k; motor adaylarında FETCH a–k.
-- Durum: Colab koşusu bekliyor.
+- Sonuç (28 Kasım): bulunan / 24 — ağ 19, S/N kuralı 22, FETCH 16, motorun temizliği + Heimdall + FETCH 23. Kalibrasyon
+  kapıları K1–K4 tuttu; "ağ daha çok bulur" kapıları G1–G3 tutmadı. Ağın eşiği taze dünyalarda 0.71'den 0.98'e çıktı.
+- Ders: Lovell'de motorun asıl katkısı ağ değil, ön uç (temizlik); standart araçlar o temizliğin üstüne konunca en iyisi.
+- MATLAB: `py -I -X utf8 gercek/standart_72.py matlab` → `matlab/standart72_capraz.m` — GEÇTİ (fark 1.7e-16). Belge: `docs/sonuclar/standart_araclar.md`.

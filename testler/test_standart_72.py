@@ -111,3 +111,20 @@ def test_eski_dunyalarda_40_dal_sonucu():
     d = S.yontem(rows, liste["sinama"], sureler, ar)
     assert (d["bulunan"], d["T_ustu"], d["C_ustu"]) == (24, 3, 8) and abs(d["esik"] - 0.7119570970535279) < 1e-12
     assert abs(d["p_kalibrasyon"] - 0.0088) < 5e-4
+
+
+SONUC_VAR = pytest.mark.skipif(not os.path.isfile(os.path.join(KOK, "data", "standart72", "s72_H.csv")),
+                               reason="72. dal Colab çıktısı yok")
+
+
+@SONUC_VAR
+def test_matlab_girdisi_72(tmp_path):
+    """MATLAB girdisi: N, S, F_a, H_a satırları ve beklenen sayılar; beklenen, degerlendir() ile aynıdır."""
+    yol = S.matlab_girdisi(str(tmp_path))
+    bek = np.loadtxt(os.path.join(yol, "beklenen_py.csv"), delimiter=",")
+    assert bek.shape == (4, 8)           # eşik, bulunan, T_ustu, C_ustu, yalnız_N, yalnız_öteki, P_tek, P_kalibrasyon
+    assert tuple(bek[:, 1].astype(int)) == (19, 22, 16, 23)
+    for ad in ("N", "S", "F_a", "H_a"):
+        x = np.loadtxt(os.path.join(yol, f"{ad}.csv"), delimiter=",")
+        assert x.shape[1] == 6 and set(np.unique(x[:, 0])) <= {1, 2, 3}
+    assert np.loadtxt(os.path.join(yol, "liste.csv"), delimiter=",").shape == (24, 2)

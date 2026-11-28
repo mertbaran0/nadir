@@ -4,7 +4,7 @@ Every number in the paper can be checked at two levels.
 
 1. **Quick audit (seconds).** `python araclar/sayi_denetimi.py` re-reads saved outputs in `data/` and compares them with the
    result records in `docs/sonuclar/`. `python araclar/on_kayit_say.py` recounts the pre-registered gates
-   (177 gates in 51 pre-registrations at the time of writing).
+   (184 gates in 52 pre-registrations at the time of writing).
 2. **Recomputation from raw data (hours; some steps on Google Colab).** The table below. Every runner resumes where it
    stopped. Raw data are not in the repository; see the README for sources.
 

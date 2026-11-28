@@ -12,7 +12,7 @@ Verdict: **held**; **failed**; **margin** = held at the margin (P between 0.01 a
 development run showed the design was inadequate, the test run was not executed and its held-out data stayed unused.
 Descriptive and non-pre-registered analyses are not counted.
 
-**Count (27 November 2026):** 177 gates in 51 pre-registrations; 126 held, 48 failed, 2 held at the margin, 1 partly; 4 further
+**Count (28 November 2026):** 184 gates in 52 pre-registrations; 130 held, 51 failed, 2 held at the margin, 1 partly; 4 further
 gates stopped (not counted). Of the 32 pre-registration files, 7 contain no quantitative gate, and 1 (identity–sideband)
 declares itself exploratory.
 
@@ -199,6 +199,13 @@ declares itself exploratory.
 | 66 | block resampling of null worlds | C3b Lovell: with file resampling the control share interval excludes 1/3 | 0.67–1.00 (11 candidates; weak) | held | sifir_dunyalar.md |
 | 70 | standard tools (8ff3694, 11-26) | S1 Lovell held-out: engine b − c ≥ 0 against FETCH on the engine's candidates, 1 false alarm/h | 24 vs 17; b 7, c 0 | held | standart_araclar.md |
 | 70 | standard tools | S2 Lovell held-out: engine b − c ≥ 0 against Heimdall + FETCH, 1 false alarm/h | 24 vs 13; b 11, c 0 | held | standart_araclar.md |
+| 72 | standard tools at equal false alarms (e8bac6e, 11-28) | K1 network calibration: threshold on d33–d40 at 1/h, control d41–d44, two-sided binomial P ≥ 0.01 | T 3, C 1; P = 1.00 | held | standart_araclar.md |
+| 72 | standard tools at equal false alarms | K2 S/N rule calibration, same test | T 3, C 3; P = 0.41 | held | standart_araclar.md |
+| 72 | standard tools at equal false alarms | K3 FETCH a (engine candidates) calibration, same test | T 3, C 0; P = 0.56 | held | standart_araclar.md |
+| 72 | standard tools at equal false alarms | K4 Heimdall (engine cleaning) + FETCH a calibration, same test | T 3, C 3; P = 0.41 | held | standart_araclar.md |
+| 72 | standard tools at equal false alarms | G1 network finds more than the S/N rule (one-sided McNemar P < 0.05) | 19 vs 22; b 0, c 3; P = 1.00 | failed | standart_araclar.md |
+| 72 | standard tools at equal false alarms | G2 network finds more than FETCH a | 19 vs 16; b 3, c 0; P = 0.125 | failed | standart_araclar.md |
+| 72 | standard tools at equal false alarms | G3 network finds more than Heimdall + FETCH a | 19 vs 23; b 0, c 4; P = 1.00 | failed | standart_araclar.md |
 
 ## Notes
 
@@ -209,6 +216,7 @@ declares itself exploratory.
 - Stage 15, H7: P = 0.0037 but failed, because amendment 1 stated in advance that H7 would not be claimed if T1 failed.
 - Amendments (stage 15 S1′/S2a′, stage 23 E1–E3, stage 28 E1–E3) were committed after the original gate's result was seen but
   before the new measurement was run; the original rows are kept.
+- Stage 72: FETCH models g–j could not be loaded on Colab (the pre-registration named a–k); the gates use model a only, so no decision is affected.
 - Stage 70 S1 and S2 (b − c ≥ 0) were written knowing that the engine had found all 24 bursts and would be used unchanged,
   so c = 0 and the gates could not fail; they carry no information. The rows are kept.
 - Stage 43 P6 and 43b P6b asked for the Crab pulsar in Lovell files that all point at FRB 20121102A, about 11° away; the gate

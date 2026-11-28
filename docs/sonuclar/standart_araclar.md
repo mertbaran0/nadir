@@ -76,3 +76,68 @@ Depo sonuçtan önce yüklenmedi (27 Kasım 2026 itibarıyla GitHub'a yüklenmed
 
 **Sürümler.** Colab betiği psrdada, dedisp ve Heimdall'ı commit sabitlemeden klonladı, FETCH'i git'ten kurdu; kullanılan
 commit'ler kaydedilmedi. Yeniden üretimde sürümler farklı olabilir.
+
+---
+
+# 72. dal — Standart araçlar eşit yanlış alarmda, taze sıfır dünyalarda: sonuç
+
+Ön kayıt: `docs/superpowers/specs/2026-11-28-standart-araclar-2-onkayit.md` (e8bac6e; GitHub'a sonuçtan önce yüklendi,
+28 Kasım 2026, depo commit 7d02173). Koşu: `colab/standart_72.py` S72-2, Colab T4 GPU, 28 Kasım 2026 (≈ 4 sa).
+Değerlendirme: `py -I -X utf8 gercek/standart_72.py degerlendir` → `data/standart72/sonuc.json`.
+
+## Girdi bütünlüğü
+
+- F: 321 motor adayının (ileri satırlar dahil) 321'i puanlandı; idx kümesi `adaylar.csv` ile birebir.
+- H: 31 dosya × 13 dünya (ileri, d33–d44); 361 parçada aday var (geri kalanında Heimdall aday vermedi), 1 202 aday.
+- Eşdeğerlik denetimi (GPU görüntü adımları ile `your` CPU yolu, temiz dosyada): en büyük göreli fark 0 — geçti.
+- **Ön kayıttan sapmalar:** (1) FETCH modelleri g, h, i, j Colab'da yüklenemedi; F ve H için a–f ve k puanlandı. Kapılar
+  yalnız model a'ya bağlı; b–k betimleyiciydi. (2) FETCH ağırlıklarının SHA-256 kaydı boş çıktı (ağırlıklar paket
+  klasörü dışında tutuluyor); sürümler commit düzeyinde kayıtlı (`surumler.json`: fetch 5b85488, heimdall 69a33da,
+  dedisp 0f763a3, psrdada 151198e, tensorflow 2.21.0).
+
+## Kapılar (sınama grubu, 24 darbe; eşik d33–d40'ta saatte 1 yanlış alarm, 3.97 maskeli saat; denetim d41–d44, 1.99 sa)
+
+| Yöntem | Eşik | Bulunan | T / C üstü | Kalibrasyon P | Kapı |
+|---|---|---|---|---|---|
+| N — donmuş ağ | 0.982 | 19/24 | 3 / 1 | 1.00 | **K1 TUTTU** |
+| S — S/N kuralı | 7.69 | 22/24 | 3 / 3 | 0.41 | **K2 TUTTU** |
+| F — FETCH a, motorun adayları | 0.044 | 16/24 | 3 / 0 | 0.56 | **K3 TUTTU** |
+| H — motorun temizliği + Heimdall + FETCH a | 0.078 | 23/24 | 3 / 3 | 0.41 | **K4 TUTTU** |
+
+| Kapı | Karşılaştırma | Yalnız N | Yalnız öteki | McNemar P (tek / çift) | Karar |
+|---|---|---|---|---|---|
+| G1 | N > S | 0 | 3 | 1.00 / 0.25 | **TUTMADI** |
+| G2 | N > F | 3 | 0 | 0.125 / 0.25 | **TUTMADI** |
+| G3 | N > H | 0 | 4 | 1.00 / 0.125 | **TUTMADI** |
+
+MATLAB çapraz denetimi (`matlab/standart72_capraz.m`, girdi `py -I -X utf8 gercek/standart_72.py matlab`; kullanıcı,
+28 Kasım): dört yöntemde eşik, bulunan, T/C üstü, kalibrasyon P ve G1–G3 McNemar sayımları birebir (en büyük fark
+1.7e-16); **GEÇTİ**.
+
+## Betimleyici
+
+- FETCH modelleri (bulunan / 24): F: b 11, c 16, d 16, e 18, f 16, k 15. H: b 22, c 22, d 23, e 23, f 23, k 23.
+  Bütün yöntemlerin kalibrasyon P'si ≥ 0.18.
+- Ön ölçüm grubu (8 darbe): N 6, S 7, F 6, H 7.
+- N'nin kaçırdığı 5 darbenin 2'sini S de kaçırdı; H bu 5'in 4'ünü buldu ve yalnız 1 darbe kaçırdı (N'nin de kaçırdığı).
+- Eşik T ∪ C'de (12 dünya, 5.96 sa) konunca: N 19, S 21, F 16, H 23 (H model k 24); sıralama değişmez.
+- Fiziksel boş (yan bant 450–540 ve 600–650, ileri veri 0.50 sa): eşik üstü, maske ve liste dışı ileri aday N 0, S 0, F 0,
+  H 1 (beklenen 0.25–0.38); hepsi Garwood aralığında.
+- **Ağın eşiği dünya kümesine duyarlı:** 40. dalda d9–d16'da 0.712 (24/24), burada d33–d40'ta 0.982 (19/24). Ağın sıfır
+  dünya kuyruğu 1'e yakın birkaç adaydan oluşuyor; saatte 1 eşiği bu birkaç adaya bağlı. 40. daldaki 24/24 bu nedenle
+  eşik dünyalarının şansına bağlıydı. S/N kuralının eşiği iki kümede yakın (8.58 ve 7.69).
+
+## Yorum
+
+Eşit yanlış alarm hızında ve hiçbir yöntemin görmediği dünyalarda kurulan eşikle donmuş ağ, S/N kuralından, FETCH'ten ve
+motorun temizliği sonrası Heimdall + FETCH'ten iyi değildir (G1–G3 tutmadı). En çok darbeyi bulan hat, motorun ön ucu
+(normalleştirme, Gram-SVD temizliği) üzerine kurulan standart araçlardır (23/24). Motorun Lovell'deki katkısı ağda değil,
+temizlik adımındadır; bu, F4'te temizlenmemiş veride Heimdall + FETCH'in 13/24'ünden 23/24'e çıkışla görülür
+(farklı dünyalar ve eşikler; betimleyici). 27 Kasım'daki sonradan eşit yanlış alarm tablosu (yukarıda) yerini bu ön
+kayıtlı karşılaştırmaya bırakır; o tablo "sonradan" etiketiyle kalır.
+
+## Sınırlar
+
+- İleri veri skorları biliniyordu; sınama, taze dünyalarda kurulan eşiklerindir.
+- Tek kaynak, tek teleskop, 24 darbe; C 1.99 sa. Kalibrasyon testlerinin gücü düşük.
+- H'nin F4b'ye göre üstünlüğü kısmen `-boxcar_max 128` sınırından da gelebilir; ayrıştırılmadı.
