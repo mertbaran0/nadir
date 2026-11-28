@@ -129,7 +129,10 @@ IDDIALAR = [
      lambda: tuple(_j("standart72", "sonuc.json")["yontem"][m]["sinama"]["bulunan"] for m in ("N", "S", "F_a", "H_a"))
      + tuple(_j("standart72", "sonuc.json")["kapilar"][g]["karar"] for g in ("K1", "K2", "K3", "K4", "G1", "G2", "G3")),
      (19, 22, 16, 23, "TUTTU", "TUTTU", "TUTTU", "TUTTU", "TUTMADI", "TUTMADI", "TUTMADI")),
-    ("—", "Ön kayıt kaydı: kapı / tutmadı", "docs/makale/on_kayit_kaydi.md", lambda: _on_kayit(), (184, 51)),
+    ("73", "GBT 4–8 GHz kör test: S eşiği / K1 / K2 / A0", "docs/sonuclar/bl_cband.md",
+     lambda: (round(_j("bl73", "esikler.json")["S"]["esik"], 2), _j("bl73", "esikler.json")["K1"], _j("bl73", "esikler.json")["K2"],
+              _j("bl73", "sonuc.json")["A0"]["karar"]), (6.1, "TUTTU", "TUTTU", "TUTMADI")),
+    ("—", "Ön kayıt kaydı: kapı / tutmadı", "docs/makale/on_kayit_kaydi.md", lambda: _on_kayit(), (189, 52)),
 ]
 
 

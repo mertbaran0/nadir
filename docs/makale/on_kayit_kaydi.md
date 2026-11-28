@@ -198,6 +198,9 @@ Betimleyici ve ön kayıt dışı analizler sayılmaz. Sayım satırları en alt
 | 72 | standart-araclar-2 | G3 ağ Heimdall + FETCH a'dan çok bulur | 19 vs 23; b 0, c 4; P = 1.00 | X | standart_araclar.md |
 | 74 | merdiven-74 (c701e4d, 11-28) | P1 negatif DM fiziksel boş, S/N kuralı (7.69): ileri ve eşik dünyası hızlarının Garwood aralıkları örtüşür | 0 / 0.50 sa vs 3 / 3.97 sa | T | merdiven.md |
 | 74 | merdiven-74 | P2 aynısı, ağ (0.982) | 1 / 0.50 sa vs 3 / 3.97 sa | T | merdiven.md |
+| 73 | bl-cband (cdf58fd, 11-28) | K1 S/N kuralı kalibrasyonu: eşik d9–d16'da saatte 1 (maskeli), denetim d21–d24, iki yanlı binom P ≥ 0.01 | eşik 6.10; T 7, C 3; P = 1.00 | T | bl_cband.md |
+| 73 | bl-cband | K2 ağ kalibrasyonu, aynı test | eşik 0.0032; T 7, C 4; P = 1.00 | T | bl_cband.md |
+| 73 | bl-cband | A0 hizalama: tek MJD sütunu ve taramaya düşen listelenmiş darbelerin en az yarısında ±0.2 s içinde ileri aday | sütun Bary_TOA(MJD) bulundu; taramaya düşen darbe 0 (değerler 0.41–0.60, gün kesri; başvuru günü yazılı değil) | X | bl_cband.md |
 
 ## Notlar
 
@@ -208,6 +211,8 @@ Betimleyici ve ön kayıt dışı analizler sayılmaz. Sayım satırları en alt
 - Kimlik–yan bant (19. dal, 053dade) ön kaydı kendi metninde "bu iki günde keşif niteliğinde; doğrulayıcı kullanım yeni
   veride" der: Arecibo'daki p = 4e-5 sonucu **ön kayıtlı kapı sayılmaz** (makalede "designed after the excess was seen").
 - 15. daldaki H7'nin p'si 0.0037 olmasına rağmen X: Ek 1'in karar kuralı (T1 tutmazsa H7/H8 iddia edilmez) önceden yazılıydı.
+- 73. dalda A0 tutmadığı için B1, Y1, Y2 hesaplanmadı (ön kayıtta yazılı) ve sayılmadı. Okuyucu düzeltmesi ce222ac (başlıkta
+  boş `rawdatafile` dizgisi) Colab koşusu sırasında, hiçbir sonuçtan önce yapıldı; motor ayarı değişmedi.
 - 16. dalda (bağımsız liste) hizalama kapısı tutmadığı için sonraki karşılaştırma ön kayıt dışıdır.
 - 28. dalda L1–L2 ilk kuralın, E1–E3 ön kayıtlı ekin (kanal içi yayılma sınırı) kapılarıdır; 15. dalda S1′/S2a′ ve 23. dalda
   E1–E3 de böyledir. Ekler, asıl kapı sonucu görüldükten sonra ama **yeni ölçümün sonucu görülmeden** commit edildi; asıl
@@ -219,6 +224,6 @@ Betimleyici ve ön kayıt dışı analizler sayılmaz. Sayım satırları en alt
 
 ## Sayım
 
-28 Kasım 2026 (72. dal sonrası) (`python araclar/on_kayit_say.py`): **52 ön kayıtta 184 kapı; 130 tuttu, 51 tutmadı, 2 sınırda tuttu, 1 kısmen;
+29 Kasım 2026 (73. dal sonrası) (`python araclar/on_kayit_say.py`): **54 ön kayıtta 189 kapı; 134 tuttu, 52 tutmadı, 2 sınırda tuttu, 1 kısmen;
 ayrıca 4 kapı durduruldu** (Aşama 2; toplama girmez). 32 ön kaydın 7'si sayısal kapısızdır, 1'i (kimlik–yan bant) kendi
 metninde keşif niteliğindedir.

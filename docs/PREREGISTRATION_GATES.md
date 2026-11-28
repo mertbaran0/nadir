@@ -12,7 +12,7 @@ Verdict: **held**; **failed**; **margin** = held at the margin (P between 0.01 a
 development run showed the design was inadequate, the test run was not executed and its held-out data stayed unused.
 Descriptive and non-pre-registered analyses are not counted.
 
-**Count (28 November 2026):** 184 gates in 52 pre-registrations; 130 held, 51 failed, 2 held at the margin, 1 partly; 4 further
+**Count (29 November 2026):** 189 gates in 54 pre-registrations; 134 held, 52 failed, 2 held at the margin, 1 partly; 4 further
 gates stopped (not counted). Of the 32 pre-registration files, 7 contain no quantitative gate, and 1 (identity–sideband)
 declares itself exploratory.
 
@@ -208,6 +208,9 @@ declares itself exploratory.
 | 72 | standard tools at equal false alarms | G3 network finds more than Heimdall + FETCH a | 19 vs 23; b 0, c 4; P = 1.00 | failed | standart_araclar.md |
 | 74 | processing ladder and physical null (c701e4d, 11-28) | P1 negative-DM physical null, S/N rule (7.69): Garwood intervals of forward and threshold-world rates overlap | 0 / 0.50 h vs 3 / 3.97 h | held | merdiven.md |
 | 74 | processing ladder and physical null | P2 same, network (0.982) | 1 / 0.50 h vs 3 / 3.97 h | held | merdiven.md |
+| 73 | GBT 4–8 GHz blind test, two scans (cdf58fd, 11-28) | K1 S/N rule calibration: threshold on masked d9–d16 at 1/h, control d21–d24, two-sided binomial P ≥ 0.01 | threshold 6.10; T 7, C 3; P = 1.00 | held | bl_cband.md |
+| 73 | GBT 4–8 GHz blind test, two scans | K2 network calibration, same test | threshold 0.0032; T 7, C 4; P = 1.00 | held | bl_cband.md |
+| 73 | GBT 4–8 GHz blind test, two scans | A0 alignment: one MJD column, and at least half of the listed bursts in the scans have a forward candidate within ±0.2 s | column Bary_TOA(MJD) found; 0 listed bursts fall in the scans (values 0.41–0.60, a day fraction with no stated reference day) | failed | bl_cband.md |
 
 ## Notes
 
@@ -218,6 +221,9 @@ declares itself exploratory.
 - Stage 15, H7: P = 0.0037 but failed, because amendment 1 stated in advance that H7 would not be claimed if T1 failed.
 - Amendments (stage 15 S1′/S2a′, stage 23 E1–E3, stage 28 E1–E3) were committed after the original gate's result was seen but
   before the new measurement was run; the original rows are kept.
+- Stage 73: A0 failed, so B1, Y1 and Y2 were not evaluated (as the pre-registration states) and are not counted. The reader
+  fix ce222ac (an empty `rawdatafile` header string) was made during the Colab run, before any result; it changes no
+  engine setting.
 - Stage 72: FETCH models g–j could not be loaded on Colab (the pre-registration named a–k); the gates use model a only, so no decision is affected.
 - Stage 70 S1 and S2 (b − c ≥ 0) were written knowing that the engine had found all 24 bursts and would be used unchanged,
   so c = 0 and the gates could not fail; they carry no information. The rows are kept.
