@@ -196,6 +196,8 @@ Betimleyici ve ön kayıt dışı analizler sayılmaz. Sayım satırları en alt
 | 72 | standart-araclar-2 | G1 ağ S/N kuralından çok bulur (tek yanlı McNemar P < 0.05) | 19 vs 22; b 0, c 3; P = 1.00 | X | standart_araclar.md |
 | 72 | standart-araclar-2 | G2 ağ FETCH a'dan çok bulur | 19 vs 16; b 3, c 0; P = 0.125 | X | standart_araclar.md |
 | 72 | standart-araclar-2 | G3 ağ Heimdall + FETCH a'dan çok bulur | 19 vs 23; b 0, c 4; P = 1.00 | X | standart_araclar.md |
+| 74 | merdiven-74 (c701e4d, 11-28) | P1 negatif DM fiziksel boş, S/N kuralı (7.69): ileri ve eşik dünyası hızlarının Garwood aralıkları örtüşür | 0 / 0.50 sa vs 3 / 3.97 sa | T | merdiven.md |
+| 74 | merdiven-74 | P2 aynısı, ağ (0.982) | 1 / 0.50 sa vs 3 / 3.97 sa | T | merdiven.md |
 
 ## Notlar
 

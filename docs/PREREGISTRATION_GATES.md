@@ -206,6 +206,8 @@ declares itself exploratory.
 | 72 | standard tools at equal false alarms | G1 network finds more than the S/N rule (one-sided McNemar P < 0.05) | 19 vs 22; b 0, c 3; P = 1.00 | failed | standart_araclar.md |
 | 72 | standard tools at equal false alarms | G2 network finds more than FETCH a | 19 vs 16; b 3, c 0; P = 0.125 | failed | standart_araclar.md |
 | 72 | standard tools at equal false alarms | G3 network finds more than Heimdall + FETCH a | 19 vs 23; b 0, c 4; P = 1.00 | failed | standart_araclar.md |
+| 74 | processing ladder and physical null (c701e4d, 11-28) | P1 negative-DM physical null, S/N rule (7.69): Garwood intervals of forward and threshold-world rates overlap | 0 / 0.50 h vs 3 / 3.97 h | held | merdiven.md |
+| 74 | processing ladder and physical null | P2 same, network (0.982) | 1 / 0.50 h vs 3 / 3.97 h | held | merdiven.md |
 
 ## Notes
 
