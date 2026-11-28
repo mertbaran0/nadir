@@ -11,10 +11,11 @@ import numpy as np
 
 TIPLER = {
     "telescope_id": "i", "machine_id": "i", "data_type": "i", "nbits": "i", "nchans": "i", "nifs": "i",
-    "nbeams": "i", "ibeam": "i", "barycentric": "i", "pulsarcentric": "i", "nsamples": "i",
+    "nbeams": "i", "ibeam": "i", "barycentric": "i", "pulsarcentric": "i", "nsamples": "i", "nbins": "i",
+    "signed": "b",
     "source_name": "s", "rawdatafile": "s",
     "src_raj": "d", "src_dej": "d", "tstart": "d", "tsamp": "d", "fch1": "d", "foff": "d",
-    "az_start": "d", "za_start": "d", "refdm": "d", "period": "d",
+    "az_start": "d", "za_start": "d", "refdm": "d", "period": "d", "fchannel": "d",
 }
 EN_BUYUK_BASLIK = 1 << 16
 
@@ -25,10 +26,11 @@ def baslik_oku(yol: str) -> tuple[dict, int]:
         raw = f.read(EN_BUYUK_BASLIK)
     pos = 0
 
-    def oku_str() -> str:
+    def oku_str(bos_olabilir: bool = False) -> str:
+        """Alan adı boş olamaz; dizgi DEĞERİ boş olabilir (Breakthrough Listen: rawdatafile = "")."""
         nonlocal pos
         (n,) = struct.unpack_from("<i", raw, pos)
-        if not 0 < n < 256:
+        if not (0 if bos_olabilir else 1) <= n < 256:
             raise ValueError(f"geçersiz SIGPROC dizgi uzunluğu {n} (konum {pos})")
         pos += 4
         s = raw[pos:pos + n].decode("ascii")
@@ -46,7 +48,10 @@ def baslik_oku(yol: str) -> tuple[dict, int]:
         if tip is None:
             raise ValueError(f"bilinmeyen başlık alanı: {ad}")
         if tip == "s":
-            h[ad] = oku_str()
+            h[ad] = oku_str(bos_olabilir=True)
+        elif tip == "b":
+            (h[ad],) = struct.unpack_from("<b", raw, pos)
+            pos += 1
         elif tip == "i":
             (h[ad],) = struct.unpack_from("<i", raw, pos)
             pos += 4

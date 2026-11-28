@@ -44,10 +44,15 @@ def tsamp_degistir(baslik: bytes, tsamp: float) -> bytes:
     return baslik[:i] + struct.pack("<d", tsamp) + baslik[i + 8:]
 
 
-def temiz_dosya(yol: str, dunya: int | None, hedef: str) -> str:
+BASAMAKLAR = ("ham", "maske", "norm", "norm_svd")   # 74. dal merdiveni L0–L3
+
+
+def temiz_dosya(yol: str, dunya: int | None, hedef: str, basamak: str = "norm_svd") -> str:
     """Motorun zinciri (gercek.lovell_ag._is ile aynı): 3 seyreltme, parça başına sağlam normalleştirme, dünya permütasyonu,
     Gram-SVD temizlik (etkin olmayan kanal 0) → 8 bit filterbank, örnekleme 3 × tsamp. Her parçanın kendi 8 s'i yazılır
-    (son parça sonuna kadar). Kanal sırası dosyanınkiyle aynı (Lovell: foff < 0, kanal 0 en yüksek frekans)."""
+    (son parça sonuna kadar). Kanal sırası dosyanınkiyle aynı (Lovell: foff < 0, kanal 0 en yüksek frekans).
+    basamak (74. dal): "ham" seyreltilmiş veri, dünya permütasyonu, 8 bite yuvarlama; "maske" ayrıca etkin olmayan kanallar
+    etkin değerlerin ortancası; "norm" sağlam normalleştirme (etkin olmayan 0), temizlik yok; "norm_svd" yukarıdaki tam zincir."""
     from gercek.dunya import permutasyon
     from gercek.lovell import kanal_indir
     from gercek.lovell_ag import DM_ARALIK, _temizle
@@ -67,12 +72,21 @@ def temiz_dosya(yol: str, dunya: int | None, hedef: str) -> str:
             break
         x = seyrelt(kanal_indir(d.parca(bas * sey, n * sey).astype(np.float64), u["kanal_kat"]), sey)
         z, m = normallestir(x)
+        orta = float(np.median(x[m])) if np.any(m) else 0.0
         if dunya is not None:
             p = permutasyon(z.shape[0], np.flatnonzero(m), int(dunya), True)
-            z, m = z[p], m[p]
-        t = _temizle(z, m, geo)
+            z, m, x = z[p], m[p], x[p]
         son = n_top if bas + kendi >= n_top else bas + kendi
-        cikti[bas:son] = nicemle(t[:, :son - bas]).T
+        if basamak == "norm_svd":
+            q = nicemle(_temizle(z, m, geo)[:, :son - bas])
+        elif basamak == "norm":
+            q = nicemle(np.where(m[:, None], z, 0.0)[:, :son - bas])
+        elif basamak in ("ham", "maske"):
+            xx = np.where(m[:, None], x, orta) if basamak == "maske" else x
+            q = np.clip(np.round(xx[:, :son - bas]), 0, 255).astype(np.uint8)
+        else:
+            raise ValueError(basamak)
+        cikti[bas:son] = q.T
         bas += kendi
     with open(yol, "rb") as f:
         b = f.read(d.baslik_bayt)
@@ -83,10 +97,12 @@ def temiz_dosya(yol: str, dunya: int | None, hedef: str) -> str:
 
 
 def temiz_is(arg: tuple) -> str:
-    """Colab süreç havuzu için (paket içinde olmalı): (kaynak, dünya; -1 = ileri, hedef) → temiz dosya (varsa yeniden yazmaz)."""
-    kaynak, k, hedef = arg
+    """Colab süreç havuzu için (paket içinde olmalı): (kaynak, dünya; -1 = ileri, hedef[, basamak]) → temiz dosya (varsa
+    yeniden yazmaz)."""
+    kaynak, k, hedef = arg[:3]
+    basamak = arg[3] if len(arg) > 3 else "norm_svd"
     if not os.path.isfile(hedef):
-        temiz_dosya(kaynak, None if k == -1 else k, hedef + ".yarim")
+        temiz_dosya(kaynak, None if k == -1 else k, hedef + ".yarim", basamak=basamak)
         os.replace(hedef + ".yarim", hedef)
     return hedef
 

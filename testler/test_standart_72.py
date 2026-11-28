@@ -128,3 +128,45 @@ def test_matlab_girdisi_72(tmp_path):
         x = np.loadtxt(os.path.join(yol, f"{ad}.csv"), delimiter=",")
         assert x.shape[1] == 6 and set(np.unique(x[:, 0])) <= {1, 2, 3}
     assert np.loadtxt(os.path.join(yol, "liste.csv"), delimiter=",").shape == (24, 2)
+
+
+@VERI
+@pytest.mark.parametrize("basamak", ["ham", "maske", "norm"])
+def test_merdiven_basamaklari(tmp_path, basamak):
+    """74. dal merdiveni: L0 ham (seyreltilmiş, dünya permütasyonu, 8 bite yuvarlanmış), L1 maske (etkin olmayan kanallar
+    etkinlerin ortancası), L2 normalleştirme (temizlik yok); L3 (varsayılan) 72. dalın temiz dosyasıyla aynı."""
+    from gercek.dunya import permutasyon
+    from gercek.lovell_deney import dosyalar
+    from gercek.pencere_lovell import hazirla
+    from gercek.tarama import normallestir, seyrelt
+    from moduller.rf.okuyucu import FilDosyasi
+    e = dosyalar()[0]
+    d, geo, u = hazirla(e["tam"])
+    kendi = int(round(8.0 / geo.tsamp_s))
+    from gercek.tarama import ortusme_ornek
+    from gercek.lovell_ag import DM_ARALIK
+    ovl = ortusme_ornek(geo, DM_ARALIK)
+    hedef = str(tmp_path / f"{basamak}.fil")
+    S.temiz_dosya(e["tam"], 9, hedef, basamak=basamak)
+    okunan = FilDosyasi(hedef).parca(kendi, kendi).astype(np.float64)
+    x = seyrelt(d.parca(kendi * 3, (kendi + ovl) * 3).astype(np.float64), 3)
+    z, m = normallestir(x)
+    p = permutasyon(z.shape[0], np.flatnonzero(m), 9, True)
+    if basamak == "norm":
+        bek = S.nicemle(np.where(m[p][:, None], z[p], 0.0))[:, :kendi].astype(np.float64)
+    else:
+        xp = x[p]
+        if basamak == "maske":
+            xp = np.where(m[p][:, None], xp, np.median(x[m]))
+        bek = np.clip(np.round(xp), 0, 255)[:, :kendi]
+    assert np.array_equal(okunan, bek)
+
+
+@VERI
+def test_merdiven_l3_varsayilanla_ayni(tmp_path):
+    from gercek.lovell_deney import dosyalar
+    e = dosyalar()[0]
+    a, b = str(tmp_path / "a.fil"), str(tmp_path / "b.fil")
+    S.temiz_dosya(e["tam"], 33, a)
+    S.temiz_dosya(e["tam"], 33, b, basamak="norm_svd")
+    assert open(a, "rb").read() == open(b, "rb").read()
