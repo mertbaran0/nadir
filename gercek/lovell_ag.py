@@ -88,7 +88,7 @@ def _is(a) -> dict:
     from gercek.dunya import permutasyon
     from gercek.pencere_lovell import _oku, hazirla
     from gercek.tarama import PARCA_S, normallestir, ortusme_ornek, seyrelt
-    from gercek.lovell import kanal_indir
+    from gercek.lovell import parca_indir
     tur, yol, ad, dunya = a
     d, geo, u = hazirla(yol)
     kayit = []
@@ -109,8 +109,7 @@ def _is(a) -> dict:
             n = min(kendi + ovl, n_top - bas)
             if n < 64:
                 break
-            x = seyrelt(kanal_indir(d.parca(bas * u["seyreltme"], n * u["seyreltme"]).astype(np.float64), u["kanal_kat"]),
-                        u["seyreltme"])
+            x = seyrelt(parca_indir(d, bas * u["seyreltme"], n * u["seyreltme"], u["kanal_kat"]), u["seyreltme"])
             z, m = dunyala(*normallestir(x))
             for b, r in parca_adaylari(z, m, geo, 6.0):
                 if 0 <= b.t0_ornek < kendi or (bas + kendi >= n_top and b.t0_ornek >= 0):

@@ -92,6 +92,24 @@ def dagilma_kanal_kati(nchans: int, foff_mhz: float, f_alt_mhz: float, tsamp_sey
     return max(iyi) if iyi else 1
 
 
+def parca_indir(d, bas: int, n: int, kat: int, dilim: int = 4096) -> np.ndarray:
+    """kanal_indir(d.parca(bas, n).astype(float64), kat) ile aynı sonuç (kanal, örnek), ama ham baytları zaman dilimleri
+    hâlinde okuyup birleştirir: çok kanallı dosyalarda (ör. GBT 4–8 GHz, ~11 000 kanal) bellek dilim boyuyla sınırlı kalır.
+    d: moduller.rf.okuyucu.FilDosyasi."""
+    if kat == 1:
+        return d.parca(bas, n)
+    bas = max(int(bas), 0)
+    son = min(bas + int(n), d.n_ornek)
+    out = np.empty((d.n_kanal // kat, son - bas), np.float64)
+    for a in range(bas, son, dilim):
+        b = min(a + dilim, son)
+        x = np.asarray(d._mm[a:b], dtype=np.float64).T              # (kanal, örnek), dosya sırası
+        if d.ters:
+            x = x[::-1]
+        out[:, a - bas:b - bas] = x.reshape(x.shape[0] // kat, kat, -1).mean(axis=1)
+    return out
+
+
 def kanal_indir(x: np.ndarray, kat: int) -> np.ndarray:
     if kat == 1:
         return x

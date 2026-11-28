@@ -825,3 +825,14 @@ bu sonradan yapılan denetim makaleye ek tablo olarak girdi ve F4'ün iki kapıs
 - Betik: `araclar/lovell_esit_yanlis_alarm.py` (hakemin, değiştirilmedi) → Extended Data Table 4.
 - Ders: bir kapıyı yazarken sonucu bilinen tarafın kaybedemeyeceği bir ölçüt kurmak, kapıyı bilgisiz yapar.
 - Şekil 2c artık Tablo 1'in yan bant cetvelini gösteriyor; Şekil 1'de 177 kapı ve 704 test.
+
+## 72. dal — Standart araçlar, taze dünyalarda eşit yanlış alarm — `gercek/standart_72.py`, `colab/standart_72.py`
+
+**Tek cümle:** Dört yöntemin (ağ, S/N kuralı, FETCH, motorun temizliğinden sonra Heimdall + FETCH) eşiğini hiç kullanılmamış
+sıfır dünyalarda (d33–d40) aynı kuralla koyup, öteki taze dünyalarda (d41–d44) denetleyip 24 darbede karşılaştırmak.
+
+- Benzetme: dört koşucuyu, hiçbirinin daha önce koşmadığı yeni bir pistte, aynı ayakkabıyla yarıştırmak.
+- Ön kayıt sonuçtan önce GitHub'da açık (İngilizce): `docs/superpowers/specs/2026-11-28-standart-araclar-2-onkayit.md`.
+- Yerel: `tara` (motor, 372 iş), `topla` (ağ puanı; `gercek/ag_numpy.py` torch'suz ileri geçiş), `hazirla` (Colab girdisi),
+  `degerlendir` (kapılar K1–K4, G1–G3). Colab: temiz 8 bit dosya → Heimdall → FETCH a–k; motor adaylarında FETCH a–k.
+- Durum: Colab koşusu bekliyor.
