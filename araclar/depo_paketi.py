@@ -81,6 +81,7 @@ PAKET_GITIGNORE = """# Release package: data/ holds small result, weight and cro
 *.hdf5
 *.mat
 *.npy
+!data/bl73/*/X_*.npy
 *.memmap
 runs/
 __pycache__/
