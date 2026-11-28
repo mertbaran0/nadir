@@ -38,7 +38,12 @@ def test_yigilma_araligi_genisletir():
     assert yig["genislik_orani_hiz"] > 2
 
 
+ARECIBO_VAR = pytest.mark.skipif(not os.path.exists(os.path.join(KOK, "data", "gercek", "derin_ag", "resimler.npz")),
+                                 reason="Arecibo resimleri yok (182 MB; pakette değil)")
+
+
 @VERI_VAR
+@ARECIBO_VAR
 def test_sayimlar_onceki_kayitlarla_ayni():
     A = B.arecibo_tablo(60.0)
     assert (sum(A["kB"]), sum(A["kC"])) == (37, 17)

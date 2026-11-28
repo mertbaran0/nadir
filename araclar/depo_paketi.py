@@ -23,7 +23,7 @@ DISLA = [
     "docs/SABAH_OZETI*", "SABAH_OZETI*", "docs/literatur/*",
     "docs/makale/motor_taslak_v*.md", "docs/makale/iskelet.md", "docs/makale/kesif_plani.md",
     "docs/makale/*.docx", "docs/makale/kapak_mektubu.md", "docs/makale/hakem_yaniti*.md", "docs/makale/taslak_*",
-    "docs/makale/ozetler_*", "docs/superpowers/plans/*", "docs/makale/makale2_tasarim.md",   # uygulama planları: ön kayıt değil, pakette gerekmez
+    "docs/makale/ozetler_*", "docs/superpowers/plans/*", "docs/makale/makale2_tasarim.md", "docs/superpowers/specs/*TASLAK*",   # uygulama planları: ön kayıt değil, pakette gerekmez
 ]
 BUYUK_MB = 5.0
 GIZLI = re.compile(r"(api[_-]?key|secret|token|password|passwd|hf_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,})\s*[=:]\s*['\"][^'\"]{8,}",
@@ -63,7 +63,7 @@ def denetim_verisi() -> list[str]:
     import glob
     for desen in ("data/lovell/sizinti/*.csv", "data/lovell/sizinti/*.json", "data/tani_dm/*", "data/f5/*.json",
                   "data/matlab_ozkal_f1/**/*", "data/matlab_olay_f5/*", "data/lovell/katalog_tablo/*", "data/f4/adaylar.csv",
-                  "data/f4/dosyalar.json", "data/f4/f4a.csv", "data/f4/f4b.csv", "data/f4/sonuc.json", "data/f4/matlab/*", "data/lovell/ag/resimler_lovell.npz", "data/lovell/ag/puanlar_lovell_s2.npz", "data/standart72/adaylar.csv", "data/standart72/dosyalar.json", "data/standart72/yeni.npz", "data/standart72/s72_F.csv", "data/standart72/s72_H.csv", "data/standart72/surumler.json", "data/standart72/sonuc.json", "data/standart72/matlab/*",
+                  "data/f4/dosyalar.json", "data/f4/f4a.csv", "data/f4/f4b.csv", "data/f4/sonuc.json", "data/f4/matlab/*", "data/lovell/ag/resimler_lovell.npz", "data/lovell/ag/puanlar_lovell_s2.npz", "data/standart72/adaylar.csv", "data/standart72/dosyalar.json", "data/standart72/yeni.npz", "data/f4/sureler.json", "data/lovell/acik/eslesme.json", "data/lovell/indirilen/R1_filelist.txt", "data/standart72/s72_F.csv", "data/standart72/s72_H.csv", "data/standart72/surumler.json", "data/standart72/sonuc.json", "data/standart72/matlab/*",
                   "data/blok_yeniden/*.json", "data/blok_yeniden/*_tablo.csv", "data/blok_yeniden/*_aday.csv",
                   "data/blok_yeniden/*_saat.csv", "data/blok_yeniden/beklenen_py.csv"):
         ys |= {os.path.relpath(y, KOK).replace(os.sep, "/") for y in glob.glob(os.path.join(KOK, desen), recursive=True)}

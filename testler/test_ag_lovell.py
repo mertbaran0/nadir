@@ -9,7 +9,7 @@ import pytest
 from moduller.rf.modul import RFGeometri
 
 LOVELL_VAR = pytest.mark.skipif(
-    not os.path.exists(os.path.join(os.path.dirname(__file__), "..", "data", "lovell", "acik", "eslesme.json")),
+    not os.path.exists(os.path.join(os.path.dirname(__file__), "..", "data", "lovell", "acik", "lovell_000.fil")),
     reason="Lovell eşleşme dosyası yok (data/ git dışında)")
 
 
@@ -109,7 +109,7 @@ def test_liste_on_kayittaki_24_darbe():
 def test_41_dal_s2_ve_R_isleri():
     from gercek import lovell_ag as LA
     assert [d for d, r in LA.ROL.items() if r == "s2"] == list(range(25, 33)) and LA.ROL["R"] == "R"
-    if not os.path.isdir(os.path.join(LA.KOK, "data", "lovell", "acik")):
+    if not os.path.exists(os.path.join(LA.KOK, "data", "lovell", "acik", "lovell_000.fil")):
         pytest.skip("Lovell verisi yok")
     isler = LA.isler()
     assert sum(1 for a in isler if a[0] == "tara" and a[3] == "R") == 31

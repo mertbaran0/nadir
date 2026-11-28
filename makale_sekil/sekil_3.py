@@ -1,5 +1,5 @@
 """Şekil 3 — Arecibo FRB 20121102A: gökyüzü etiketi olmadan eğitilen ağın geri kazanımı ve örnek girdiler.
-Sayılar: data/gercek/derin_ag/sonuc.json (119, 105, 100), docs/sonuclar/frb121102.md (80). Resimler: resimler.npz.
+Sayılar: data/gercek/derin_ag/sonuc.json (119, 105, 100), Resimler: resimler.npz.
 Bağlı: makale_sekil.stil."""
 import os
 import sys
@@ -18,8 +18,7 @@ def ciz():
     s = json.load(open(os.path.join(D, "sonuc.json"), encoding="utf-8"))
     satir = [("CNN, spectrum + DM–time\n(this work)", s["H12"]["cnn"], S.MOTOR),
              ("Feature network (MLP)", s["H12"]["mlp"], S.NOTR),
-             ("CNN, spectrum only", s["ft"]["cnn"], S.NOTR),
-             ("Conventional baseline\n(re-implemented)", 80, S.NOTR)]
+             ("CNN, spectrum only", s["ft"]["cnn"], S.NOTR)]
     n = 133
     fig = S.sekil(180, 72)
     ax = fig.add_axes([0.205, 0.22, 0.30, 0.66])
@@ -34,7 +33,7 @@ def ciz():
     ax.set_xlim(0, n + 7)
     ax.axvline(n, color=S.SOLUK, lw=0.6, ls=(0, (2, 2)))
     ax.text(n, len(satir) - 0.45, "133", fontsize=6, color=S.YAZI2, ha="center")
-    ax.set_xlabel("Catalogued bursts recovered\n" r"at 1 false alarm $\mathrm{h}^{-1}$ (95% Wilson interval)")
+    ax.set_xlabel("Catalogued bursts recovered\n" r"at nominal 1 false alarm $\mathrm{h}^{-1}$ (95% Wilson interval)")
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     S.harf(ax, "a")

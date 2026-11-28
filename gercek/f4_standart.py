@@ -71,12 +71,18 @@ def mcnemar_iki_yonlu(a: np.ndarray, b: np.ndarray) -> tuple[int, int, float]:
     return yalniz_a, yalniz_b, m(yalniz_a, yalniz_b)
 
 
+SURELER = os.path.join(CIKTI, "sureler.json")
+
+
 def _ortak():
     from gercek.lovell_ag_analiz import liste_grubu
     from gercek.lovell_deney import bolustur, dosyalar
     from moduller.rf.okuyucu import FilDosyasi
     es = dosyalar()
-    sureler = {e["ad"]: FilDosyasi(e["tam"]).sure_s for e in es}
+    if all(os.path.exists(e["tam"]) for e in es):
+        sureler = {e["ad"]: FilDosyasi(e["tam"]).sure_s for e in es}
+    else:                                   # paket: ham veri yok, süreler kayıttan (hakem raporu 4, B10)
+        sureler = json.load(open(SURELER, encoding="utf-8"))
     on, sin = bolustur(es)
     return sureler, {"sinama": liste_grubu(sin), "on": liste_grubu(on)}, {e["ad"]: "on" for e in on} | {e["ad"]: "sinama" for e in sin}
 

@@ -43,3 +43,28 @@ def test_matlab_girdisi_tutarli(tmp_path):
         assert x.shape[1] == 7 and set(np.unique(x[:, 0])) <= {1, 2, 3}
     liste = np.loadtxt(os.path.join(yol, "liste.csv"), delimiter=",")
     assert liste.shape == (24, 2)
+
+
+HAM_VAR = pytest.mark.skipif(not os.path.exists(os.path.join(os.path.dirname(__file__), "..", "data", "lovell", "acik",
+                                                             "lovell_000.fil")), reason="ham Lovell verisi yok")
+
+
+@HAM_VAR
+def test_sureler_dosyasi_ham_veriyle_ayni():
+    """Pakette ham veri yok: dosya süreleri data/f4/sureler.json'dan okunur (hakem raporu 4, B10); ham veriyle birebir."""
+    import json
+    from moduller.rf.okuyucu import FilDosyasi
+    from gercek.lovell_deney import dosyalar
+    kayit = json.load(open(F.SURELER, encoding="utf-8"))
+    assert {e["ad"]: FilDosyasi(e["tam"]).sure_s for e in dosyalar()} == kayit
+
+
+def test_ortak_ham_veri_yoksa_sureler_dosyasi(monkeypatch):
+    import json
+    if not os.path.exists(F.SURELER):
+        pytest.skip("sureler.json yok")
+    from gercek import lovell_deney
+    gercek = lovell_deney.dosyalar
+    monkeypatch.setattr(lovell_deney, "dosyalar", lambda: [dict(e, tam=e["tam"] + ".yok") for e in gercek()])
+    sureler, liste, _ = F._ortak()
+    assert sureler == json.load(open(F.SURELER, encoding="utf-8")) and len(liste["sinama"]) == 24

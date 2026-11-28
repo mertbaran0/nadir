@@ -51,21 +51,28 @@ def main():
               f"liste - tablo = {liste - (tablo - kayma):+.2f} s")
 
 
+def dosya_sureleri(tar_yol: str) -> dict:
+    """Arşivdeki düz .fil üyeleri → {ad: (başlık tstart MJD, süre s)}. Bağlantı üyeleri (boyut 0) atlanır: hakem raporu 4
+    Ö1 — 57781_65987_…_000010.fil için kendine işaret eden sabit bağlantı gerçek dosyanın süresini eziyordu."""
+    dosya = {}
+    with tarfile.open(tar_yol) as t:
+        for m in t:
+            if not (m.isfile() and m.name.endswith(".fil")):
+                continue
+            b = t.extractfile(m).read(4096)
+            h = baslik(b)
+            hl = b.index(b"HEADER_END") + len("HEADER_END")
+            n_ornek = (m.size - hl) // (h["nchans"] * h["nbits"] // 8)
+            dosya[os.path.basename(m.name)] = (h["tstart"], n_ornek * h["tsamp"])
+    return dosya
+
+
 def tum_karsilastirma() -> list[dict]:
     """Hakem raporu 2 (§3): Rajwade ve ark. 2020 Tablo 2'nin 32 satırının hepsi. Her darbe, başlık tstart'ı ile süresi
     (dosya boyutundan) içine düşen dosyaya atanır; tablo zamanı = (MJD − tstart) · 86400 s; listede aynı dosyadaki en yakın
     girişle farkı. Tablo zamanları 1712 MHz'e göredir (dipnot); liste de aynı başvuruyu kullanır varsayılır."""
     import csv
-    t = tarfile.open(TAR)
-    dosya = {}
-    for m in t:
-        if not m.name.endswith(".fil"):
-            continue
-        b = t.extractfile(m).read(4096)
-        h = baslik(b)
-        hl = b.index(b"HEADER_END") + len("HEADER_END")
-        n_ornek = (m.size - hl) // (h["nchans"] * h["nbits"] // 8)
-        dosya[os.path.basename(m.name)] = (h["tstart"], n_ornek * h["tsamp"])
+    dosya = dosya_sureleri(TAR)
     liste = {}
     for satir in open(LISTE, encoding="utf-8"):
         if not satir.split():

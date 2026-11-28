@@ -64,7 +64,7 @@ def ciz():
     ax.spines["left"].set_visible(False)
     S.harf(ax, "a")
 
-    for j, (ad, t, bas) in enumerate((("fz52", 52.076, "Engine: 52.08 s"), ("fz57", 57.075, "Public list: 57.08 s"))):
+    for j, (ad, t, bas) in enumerate((("fz52", 52.076, "Engine: 52.08 s (cleaned)"), ("fz57", 57.075, "Public list: 57.08 s (cleaned)"))):
         x, blok, seri, f = _spektrum(ad)
         x0 = 0.53 + j * 0.24
         a1 = fig.add_axes([x0, 0.66, 0.2, 0.2])

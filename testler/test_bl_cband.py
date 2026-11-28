@@ -10,7 +10,7 @@ import pytest
 from gercek import bl_cband as B
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERI = pytest.mark.skipif(not os.path.isdir(os.path.join(KOK, "data", "lovell", "acik")), reason="Lovell verisi yok")
+VERI = pytest.mark.skipif(not os.path.exists(os.path.join(KOK, "data", "lovell", "acik", "lovell_000.fil")), reason="ham Lovell verisi yok")
 
 
 @VERI
@@ -53,3 +53,33 @@ def test_esik_dondur_listesiz(tmp_path):
     assert set(o) >= {"S", "N", "K1", "K2", "sureler_s"} and o["n_aday"]["ileri"] == 8
     assert o["S"]["T_saat"] > 0 and o["S"]["esik"] > 6.0
     assert os.path.isfile(os.path.join(str(tmp_path), "esikler.json"))
+
+
+def test_degerlendir_liste_sonda(tmp_path):
+    """Değerlendirme: eşikler dondurulmuş esikler.json'dan; liste (MJD sütunlu CSV) yalnız burada okunur; taramaya düşen
+    darbeler ±0.2 s (+ yarım genişlik) içinde S eşiği üstü ileri adayla eşleşir; A0 hizalama, B1, Y1, Y2."""
+    import json as j
+    _sahte_cikti(str(tmp_path))
+    t0 = {"0011": 57991.40, "0012": 57991.41}
+    for no, m in t0.items():
+        g = j.load(open(os.path.join(tmp_path, no, "geo.json")))
+        g["baslik"] = {"tstart": m}
+        j.dump(g, open(os.path.join(tmp_path, no, "geo.json"), "w"))
+    B.esik_dondur(str(tmp_path))
+    liste = tmp_path / "liste.csv"
+    liste.write_text("Burst,MJD,DM\nA,%.12f,565\nB,%.12f,565\nC,57991.9,565\n"
+                     % (t0["0011"] + 300.05 / 86400, t0["0012"] + 450.0 / 86400), encoding="utf-8")
+    o = B.degerlendir(str(tmp_path), str(liste))
+    assert o["n_liste_taramada"] == 2 and o["n_liste_toplam"] == 3
+    assert o["A0"]["karar"] == "TUTTU"                       # 2 darbenin 1'inde (≥ yarısı) yakın ileri aday var
+    assert o["B1"]["bulunan"] == 1 and o["B1"]["karar"] == "TUTTU"
+    assert {"Y1", "Y2"} <= set(o)
+
+
+def test_degerlendir_mjd_sutunu_yoksa_durur(tmp_path):
+    _sahte_cikti(str(tmp_path))
+    B.esik_dondur(str(tmp_path))
+    liste = tmp_path / "liste.csv"
+    liste.write_text("Burst,Time\nA,12.0\n", encoding="utf-8")
+    o = B.degerlendir(str(tmp_path), str(liste))
+    assert o["A0"]["karar"] == "TUTMADI" and "B1" not in o

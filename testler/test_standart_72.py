@@ -10,7 +10,7 @@ from gercek import standart_72 as S
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOVELL = os.path.join(KOK, "data", "lovell", "acik")
-VERI = pytest.mark.skipif(not os.path.isdir(LOVELL), reason="Lovell verisi yok")
+VERI = pytest.mark.skipif(not os.path.exists(os.path.join(LOVELL, "lovell_000.fil")), reason="ham Lovell verisi yok")
 
 
 def test_nicemle_ve_geri():

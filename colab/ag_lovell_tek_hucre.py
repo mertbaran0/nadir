@@ -11,7 +11,7 @@ import torch
 import torch.nn as nn
 
 TOHUM = 18
-SADECE_PUAN = True   # 41. dal (S2): eğitim yok; kayıtlı ag_arecibo_*.pt ağırlıklarıyla yalnız Lovell puanlanır (pB üretilmez)
+SADECE_PUAN = True   # Eğitim tarifini koşmak için False yapın. 41. dal (S2): eğitim yok; kayıtlı ag_arecibo_*.pt ağırlıklarıyla yalnız Lovell puanlanır (pB üretilmez)
 torch.manual_seed(TOHUM); np.random.seed(TOHUM)
 cihaz = "cuda" if torch.cuda.is_available() else "cpu"
 print("cihaz:", cihaz, "| torch", torch.__version__)

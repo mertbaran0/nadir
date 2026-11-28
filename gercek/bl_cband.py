@@ -1,4 +1,4 @@
-"""73. dal (ön kayıt taslağı docs/superpowers/specs/2026-11-28-bl-cband-onkayit-TASLAK.md): GBT 4–8 GHz Breakthrough Listen
+"""73. dal (ön kayıt docs/superpowers/specs/2026-11-28-bl-cband-onkayit.md): GBT 4–8 GHz Breakthrough Listen
 FRB 121102 verisinde motorun kör aktarımı. Büyük dosya (≈ 76 GB, ~11 000 kanal) bir kez indirgenir (motorun kendi doğrusal
 adımları: kanal birleştirme ve seyreltme, ortalama) ve bütün dünyalar indirgenmiş float32 dizide taranır; tarama mantığı
 gercek.lovell_ag._is ile aynıdır. Bağlı: gercek (lovell, lovell_ag, pencere_lovell, tarama, dunya), moduller.rf.
@@ -139,3 +139,78 @@ def esik_dondur(klasor: str = CIKTI) -> dict:
     with open(os.path.join(klasor, "esikler.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1, default=float)
     return out
+
+
+KOR_TARAMALAR = TARAMALAR[:2]       # Makale 1 kör testi: ilk iki tarama (zaman sırası; liste görülmeden seçildi)
+TOL_KOR = 0.2                       # s; liste zamanının başvuru frekansı bilinmediği için (4–8 GHz'de DM 565 gecikmesi ≈ 0.11 s)
+KIMLIK = (540.0, 600.0)
+
+
+def degerlendir(klasor: str = CIKTI, liste_yol: str | None = None) -> dict:
+    """Ön kayıt (73. dal, iki tarama): eşikler dondurulmuş esikler.json'dan; darbe listesi YALNIZ burada okunur.
+    A0 hizalama (tek MJD sütunu; taramaya düşen darbelerin en az yarısında ±TOL_KOR içinde herhangi bir ileri aday),
+    B1 (S eşiğinde bulunma ≥ 0.25), Y1 (liste dışı, maske dışı, kimlik penceresinde eşik üstü ileri adaylar; T dünyası
+    beklentisine göre tek yönlü Poisson), Y2 (aynısı yan bantlarda; Garwood aralıkları örtüşür). sonuc.json yazılır."""
+    import csv
+    from math import exp, factorial
+    from cekirdek.kalibrasyon_denetci import poisson_araligi
+    from gercek.dunya_analiz import icinde, maskeli_sure
+    from gercek.f4_standart import maske
+    E = json.load(open(os.path.join(klasor, "esikler.json"), encoding="utf-8"))
+    v = topla(klasor)
+    sat, sureler = v["satir"], v["sureler"]
+    rows = list(csv.DictReader(open(liste_yol, encoding="utf-8-sig")))
+    kol = [k for k in (rows[0] if rows else {}) if "mjd" in k.lower()]
+    out = {"esik_S": E["S"]["esik"], "tarama": sorted(sureler), "n_liste_toplam": len(rows)}
+
+    def yaz():
+        with open(os.path.join(klasor, "sonuc.json"), "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1, default=float)
+        return out
+
+    if len(kol) != 1:
+        out["A0"] = {"karar": "TUTMADI", "neden": f"MJD sütunu bulunamadı ya da birden çok: {kol}"}
+        return yaz()
+    t0 = {no: float(json.load(open(os.path.join(klasor, no, "geo.json"), encoding="utf-8"))["baslik"]["tstart"])
+          for no in sureler}
+    bl = []
+    for r in rows:
+        try:
+            m = float(r[kol[0]])
+        except (TypeError, ValueError):
+            continue
+        for no in sureler:
+            t = (m - t0[no]) * 86400
+            if 0 <= t <= sureler[no]:
+                bl.append({"no": no, "t_s": t})
+                break
+    out["n_liste_taramada"] = len(bl)
+    ileri = [r for r in sat if r["rol"] == "ileri"]
+    yakin = lambda r, b: r["dosya"] == b["no"] and abs(r["t_s"] - b["t_s"]) <= TOL_KOR + r["w_s"] / 2
+    hizali = sum(any(yakin(r, b) for r in ileri) for b in bl)
+    out["A0"] = {"sutun": kol[0], "hizali": hizali, "n": len(bl),
+                 "karar": "TUTTU" if bl and hizali >= len(bl) / 2 else "TUTMADI"}
+    if out["A0"]["karar"] != "TUTTU":
+        return yaz()
+    esik = E["S"]["esik"]
+    bul = [any(yakin(r, b) and r["snr"] >= esik for r in ileri) for b in bl]
+    out["B1"] = {"bulunan": int(sum(bul)), "n": len(bl), "oran": sum(bul) / len(bl), "sinir": 0.25,
+                 "karar": "TUTTU" if sum(bul) / len(bl) >= 0.25 else "TUTMADI",
+                 "darbeler": [dict(b, bulundu=bool(x)) for b, x in zip(bl, bul)]}
+    ar = maske(sat, sureler)
+    acik = lambda r: not icinde(r["t_s"], ar[r["dosya"]])
+    tum = sum(maskeli_sure(s, ar[f]) for f, s in sureler.items()) / 3600
+    disi = [r for r in ileri if r["snr"] >= esik and acik(r) and not any(yakin(r, b) for b in bl)]
+    T = [r for r in sat if r["rol"] == "T" and acik(r) and r["snr"] >= esik]
+    kim = lambda r: KIMLIK[0] <= r["dm"] <= KIMLIK[1]
+    k1, kT1 = sum(map(kim, disi)), sum(map(kim, T))
+    bek1 = kT1 / len(ESIK_DUNYA)
+    p1 = 1.0 - sum(exp(-bek1) * bek1 ** i / factorial(i) for i in range(k1)) if k1 else 1.0
+    out["Y1"] = {"ileri": k1, "beklenen": bek1, "P_tek": p1, "adaylar": [r for r in disi if kim(r)],
+                 "karar": "FAZLALIK (yalnız hipotez)" if p1 < 0.05 else "FAZLALIK YOK"}
+    k2, kT2 = len(disi) - k1, len(T) - kT1
+    a, b = (x / tum for x in poisson_araligi(k2))
+    c, d = (x / (tum * len(ESIK_DUNYA)) for x in poisson_araligi(kT2))
+    out["Y2"] = {"ileri": k2, "T": kT2, "ileri_aralik_sa": [a, b], "T_aralik_sa": [c, d],
+                 "karar": "TUTTU" if a <= d and c <= b else "TUTMADI"}
+    return yaz()
