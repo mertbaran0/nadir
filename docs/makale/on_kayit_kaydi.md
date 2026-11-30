@@ -201,6 +201,11 @@ Betimleyici ve ön kayıt dışı analizler sayılmaz. Sayım satırları en alt
 | 73 | bl-cband (cdf58fd, 11-28) | K1 S/N kuralı kalibrasyonu: eşik d9–d16'da saatte 1 (maskeli), denetim d21–d24, iki yanlı binom P ≥ 0.01 | eşik 6.10; T 7, C 3; P = 1.00 | T | bl_cband.md |
 | 73 | bl-cband | K2 ağ kalibrasyonu, aynı test | eşik 0.0032; T 7, C 4; P = 1.00 | T | bl_cband.md |
 | 73 | bl-cband | A0 hizalama: tek MJD sütunu ve taramaya düşen listelenmiş darbelerin en az yarısında ±0.2 s içinde ileri aday | sütun Bary_TOA(MJD) bulundu; taramaya düşen darbe 0 (değerler 0.41–0.60, gün kesri; başvuru günü yazılı değil) | X | bl_cband.md |
+| 74 | merdiven-74 | R0 yeniden üretim: L3, 72. dal Heimdall + FETCH a ile aynı darbeleri bulur | 23 ve 23, aynı küme | T | merdiven.md |
+| 74 | merdiven-74 | M1 L1 (kanal maskesi) L0'dan (ham) çok bulur, tek yanlı McNemar P < 0.05 | 14 vs 13; b 1, c 0; P = 0.50 | X | merdiven.md |
+| 74 | merdiven-74 | M2 L2 (normalleştirme) L1'den çok bulur | 11 vs 14; b 0, c 3; P = 1.00 | X | merdiven.md |
+| 74 | merdiven-74 | M3 L3 (norm + Gram-SVD) L2'den çok bulur | 23 vs 11; b 12, c 0; P = 2.4e-4 | T | merdiven.md |
+| 74 | merdiven-74 | M4 Ft (temiz görüntü) F'den (temizlenmemiş, 72. dal) çok bulur | 18 vs 16; b 3, c 1; P = 0.31 | X | merdiven.md |
 
 ## Notlar
 
@@ -224,6 +229,6 @@ Betimleyici ve ön kayıt dışı analizler sayılmaz. Sayım satırları en alt
 
 ## Sayım
 
-29 Kasım 2026 (73. dal sonrası) (`python araclar/on_kayit_say.py`): **54 ön kayıtta 189 kapı; 134 tuttu, 52 tutmadı, 2 sınırda tuttu, 1 kısmen;
+30 Kasım 2026 (74. dal sonrası) (`python araclar/on_kayit_say.py`): **54 ön kayıtta 194 kapı; 136 tuttu, 55 tutmadı, 2 sınırda tuttu, 1 kısmen;
 ayrıca 4 kapı durduruldu** (Aşama 2; toplama girmez). 32 ön kaydın 7'si sayısal kapısızdır, 1'i (kimlik–yan bant) kendi
 metninde keşif niteliğindedir.

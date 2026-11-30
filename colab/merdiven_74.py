@@ -148,7 +148,11 @@ for ad, m in DOSYALAR.items():
     assert md5(yol) == m, f"{ad}: MD5 tutmadi"
 from gercek.lovell import guvenli_ac
 ACIK = f"{R}/data/lovell/acik"
-if not os.path.isfile(f"{ACIK}/eslesme.json"):
+# paket eslesme.json'u icerir ama .fil dosyalarini icermez: dosyalarin kendisine bak (yarim cikarma silinip yeniden)
+_es = json.load(open(f"{ACIK}/eslesme.json")) if os.path.isfile(f"{ACIK}/eslesme.json") else []
+if not _es or not all(os.path.isfile(f"{ACIK}/{x['yol']}") and os.path.getsize(f"{ACIK}/{x['yol']}") == x["boyut"] for x in _es):
+    for _y in glob.glob(f"{ACIK}/lovell_*.fil"):
+        os.remove(_y)
     guvenli_ac(f"{IND}/R1_Lovell_files.tar", ACIK)
 
 # ---------------------------------------------------------------- 5) yardimcilar

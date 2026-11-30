@@ -92,7 +92,57 @@ def a_kismi() -> dict:
     return out
 
 
+
+YONTEM_ML = ("L0", "L1", "L2", "L3", "Ft", "F", "H72")
+
+
+def matlab_girdisi(hedef: str | None = None) -> str:
+    """MATLAB çapraz denetimi (matlab/merdiven74_capraz.m) girdisi: her yöntem için <ad>.csv [rol (1 T, 2 C, 3 ileri),
+    açık (maske dışı), dosya no, t_s, puan, yarım kutu s]; liste.csv (sınama: dosya no, t_s); parametre.csv (bir dünyanın
+    maskeli saati); beklenen_py.csv (eşik, bulunan, T_ustu, C_ustu, kalibrasyon P; YONTEM_ML sırası); ciftler.csv
+    (M1–M4: eski no, yeni no [1 tabanlı], yalnız yeni, yalnız eski, tek yönlü McNemar P)."""
+    from gercek.dunya_analiz import icinde, maskeli_sure
+    from gercek.f4_standart import _ortak, maske, satirlar
+    from gercek.standart_72 import rol, satirlar_yontemler, yontem
+    hedef = hedef or os.path.join(CIKTI, "matlab")
+    os.makedirs(hedef, exist_ok=True)
+    sureler, liste, _ = _ortak()
+    ar = maske([r for r in satirlar() if r["kaynak"] == "aday"], sureler)
+    no = {f: i + 1 for i, f in enumerate(sorted(sureler))}
+    TS = 768e-6
+    H = list(csv.DictReader(open(os.path.join(CIKTI, "s74_H.csv"), encoding="utf-8")))
+    sat = {b: [{"dosya": r["dosya"], "rol": rol(int(r["dunya"])), "t_s": float(r["t_s"]), "puan": float(r["a"]),
+                "yg": float(r["genislik"]) * TS / 2} for r in H if r["basamak"] == b] for b in BASAMAK}
+    Ft = {r["idx"]: float(r["a"]) for r in csv.DictReader(open(os.path.join(CIKTI, "s74_Ft.csv"), encoding="utf-8"))}
+    Y = satirlar_yontemler()
+    sat["Ft"] = [dict(r, puan=Ft[r["idx"]]) for r in Y["N"] if r["idx"] in Ft]
+    sat["F"], sat["H72"] = Y["F_a"], Y["H_a"]
+    kod = {"T": 1, "C": 2, "ileri": 3}
+    bek, bul = [], {}
+    for ad in YONTEM_ML:
+        rows = [r for r in sat[ad] if r["rol"] in kod]
+        np.savetxt(os.path.join(hedef, f"{ad}.csv"), [[kod[r["rol"]], 0 if icinde(r["t_s"], ar[r["dosya"]]) else 1,
+                   no[r["dosya"]], r["t_s"], r["puan"], r.get("yg", 0.0)] for r in rows], delimiter=",", fmt="%.17g")
+        d = yontem(rows, liste["sinama"], sureler, ar)
+        bul[ad] = d["_bul"]
+        bek.append([d["esik"], d["bulunan"], d["T_ustu"], d["C_ustu"], d["p_kalibrasyon"]])
+    np.savetxt(os.path.join(hedef, "beklenen_py.csv"), bek, delimiter=",", fmt="%.17g")
+    ci = []
+    for e, y in (("L0", "L1"), ("L1", "L2"), ("L2", "L3"), ("F", "Ft")):
+        k = kapi(bul[e], bul[y])
+        ci.append([YONTEM_ML.index(e) + 1, YONTEM_ML.index(y) + 1, k["yalniz_yeni"], k["yalniz_eski"], k["P_tek"]])
+    np.savetxt(os.path.join(hedef, "ciftler.csv"), ci, delimiter=",", fmt="%.17g")
+    np.savetxt(os.path.join(hedef, "liste.csv"), [[no[b["dosya"]], b["t_s"]] for b in liste["sinama"]], delimiter=",",
+               fmt="%.17g")
+    np.savetxt(os.path.join(hedef, "parametre.csv"), [[sum(maskeli_sure(s, ar[f]) for f, s in sureler.items()) / 3600]],
+               delimiter=",", fmt="%.17g")
+    return hedef
+
+
 if __name__ == "__main__":
     kip = sys.argv[1] if len(sys.argv) > 1 else "b"
+    if kip == "matlab":
+        print(matlab_girdisi())
+        sys.exit()
     o = b_kismi() if kip == "b" else a_kismi()
     print(json.dumps({k: v for k, v in o.items() if k != "yontem"}, ensure_ascii=False, indent=1, default=float))

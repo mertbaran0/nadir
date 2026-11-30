@@ -1,0 +1,14 @@
+{
+ "betik": "M74-1",
+ "heimdall_ayar": "-dm 450 650 -detect_thresh 6 -boxcar_max 128",
+ "modeller": [
+  "a"
+ ],
+ "psrdada": "151198ea3ec4a3a237f51e6217a5a2d7ff39194e",
+ "dedisp": "0f763a3bd1c726d9363c63cae855c844e9549d88",
+ "heimdall": "69a33da237e72d3e5826c1ed619c6ff708db1cac",
+ "pip": "fetch @ git+https://github.com/devanshkv/fetch.git@5b85488f93c199f6a2efc8b2060defc84080f54a\nkeras==3.13.2\ntensorflow==2.21.0\ntorch==2.14.1+cu130\nyour==0.6.7",
+ "fetch_agirlik_sha256": {},
+ "gpu": "Tesla T4, 580.82.07",
+ "esdegerlik": 0.0
+}

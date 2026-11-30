@@ -12,7 +12,7 @@ Verdict: **held**; **failed**; **margin** = held at the margin (P between 0.01 a
 development run showed the design was inadequate, the test run was not executed and its held-out data stayed unused.
 Descriptive and non-pre-registered analyses are not counted.
 
-**Count (29 November 2026):** 189 gates in 54 pre-registrations; 134 held, 52 failed, 2 held at the margin, 1 partly; 4 further
+**Count (30 November 2026):** 194 gates in 54 pre-registrations; 136 held, 55 failed, 2 held at the margin, 1 partly; 4 further
 gates stopped (not counted). Of the 32 pre-registration files, 7 contain no quantitative gate, and 1 (identity–sideband)
 declares itself exploratory.
 
@@ -211,6 +211,11 @@ declares itself exploratory.
 | 73 | GBT 4–8 GHz blind test, two scans (cdf58fd, 11-28) | K1 S/N rule calibration: threshold on masked d9–d16 at 1/h, control d21–d24, two-sided binomial P ≥ 0.01 | threshold 6.10; T 7, C 3; P = 1.00 | held | bl_cband.md |
 | 73 | GBT 4–8 GHz blind test, two scans | K2 network calibration, same test | threshold 0.0032; T 7, C 4; P = 1.00 | held | bl_cband.md |
 | 73 | GBT 4–8 GHz blind test, two scans | A0 alignment: one MJD column, and at least half of the listed bursts in the scans have a forward candidate within ±0.2 s | column Bary_TOA(MJD) found; 0 listed bursts fall in the scans (values 0.41–0.60, a day fraction with no stated reference day) | failed | bl_cband.md |
+| 74 | processing ladder and physical null | R0 reproduction: L3 finds the same held-out bursts as stage 72's Heimdall + FETCH a | 23 and 23, same set | held | merdiven.md |
+| 74 | processing ladder and physical null | M1 L1 (channel mask) finds more than L0 (raw), one-sided exact McNemar P < 0.05 | 14 vs 13; b 1, c 0; P = 0.50 | failed | merdiven.md |
+| 74 | processing ladder and physical null | M2 L2 (normalization) finds more than L1 | 11 vs 14; b 0, c 3; P = 1.00 | failed | merdiven.md |
+| 74 | processing ladder and physical null | M3 L3 (normalization + Gram-SVD) finds more than L2 | 23 vs 11; b 12, c 0; P = 2.4e-4 | held | merdiven.md |
+| 74 | processing ladder and physical null | M4 Ft (cleaned images) finds more than F (uncleaned images, stage 72) | 18 vs 16; b 3, c 1; P = 0.31 | failed | merdiven.md |
 
 ## Notes
 
