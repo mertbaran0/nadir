@@ -53,3 +53,41 @@ MATLAB: `matlab/merdiven74_capraz.m` (girdi `py -I -X utf8 gercek/merdiven_74.py
 
 **MATLAB çapraz doğrulaması (30 Kasım 2026, R2015a):** yedi yöntemin eşik, bulunan, T/C üstü ve kalibrasyon P'si ile R0 ve
 M1–M4 bağımsız yeniden hesaplandı; en büyük fark 2.2e-16 → **GEÇTİ**.
+
+## ERRATUM — B kısmı (30 Kasım 2026; hakem raporu 5, Bulgu 3)
+
+`b_kismi` R ailesi (zaman ters) adaylarının ham zamanını ileri zamandaki parlak darbe maskesiyle karşılaştırıyordu; ön kayıt
+zamanların ileri zamana çevrileceğini söylüyordu (aynı hata 41. dalda bulunup düzeltilmişti, `oz_kalibrasyon.md`). Düzeltme
+`gercek/merdiven_74.py::R_ileriye` (`lovell_ag.R_ileri_zamanlar`; regresyon testi `test_negatif_dm_zamani_ileriye_cevrilir`).
+İlk koşu `data/merdiven74/b_sonuc_ilk.json` olarak saklandı.
+
+| Kapı | İlk koşu (ham zaman) | Düzeltilmiş (ileri zaman) | Karar |
+|---|---|---|---|
+| P1 S/N kuralı | 0 / 0.50 sa | 0 / 0.50 sa | TUTTU (değişmedi) |
+| P2 ağ | 1 / 0.50 sa | **0** / 0.50 sa | TUTTU (değişmedi) |
+
+İlk koşudaki tek ağ adayı (57787_72568 dosya 000007; ham 9.146 s, ileri 15.449 s; puan 0.995, S/N 6.87) ileri zamanda parlak
+bir darbenin 12.79–16.79 s maskesinin içinde. Yani "gerçek darbe negatif DM'de görünemez" cümlesi bu veride nitelenmeli:
+parlak bir darbe negatif DM aramasında da aday bırakabiliyor; maske onu kapsıyor.
+
+Ayrıca ön kayıt kör değil: negatif DM adaylarının S/N ve ağ puanları 62/64. dallarda eski 0.712 eşiğinde kullanılmıştı (ön
+kaydın "What has been seen already" bölümünde yazılı). Makaledeki "sayısı görülmüştü, puanı görülmemişti" cümlesi yanlıştı.
+
+## Sonradan (betimleyici; hakem raporu 5, Bulgu 8b) — `py -I -X utf8 gercek/merdiven_sonradan.py` → `data/merdiven74/sonradan.json`
+
+Sınıflandırıcısız: ileri verideki herhangi bir Heimdall adayı ±(0.05 s + yarım kutu) içinde olan sınama darbesi; şans
+beklentisi listedeki zamanlar dosya içinde rastgele kaydırılarak (2 000 deneme).
+
+| Basamak | Adaylı darbe / 24 | Şans beklentisi | İleri aday | Tüm dünyalarda aday |
+|---|---|---|---|---|
+| L0 | 20 | 4.0 | 2 252 | 29 857 |
+| L1 | 21 | 4.0 | 2 228 | 29 867 |
+| L2 | 22 | 4.2 | 2 280 | 28 859 |
+| L3 | 24 | 0.2 | 121 | 1 202 |
+
+Okuma: ham veride de darbelerin çoğunda aday var; kazancın önemli bölümü temizliğin yanlış aday selini kesip FETCH eşiğini
+0.51'den 0.08'e indirmesinden geliyor gibi görünüyor. Merdivende tek model (FETCH a) var; "sınıflandırıcıdan değil" sınanmadı.
+Sıfır-DM ya da IQRM karşılaştırıcısı yok. Merdiven özeti "11'den 23'e" değil "13'ten (ham) 23'e" yazılmalı.
+
+Eşik duyarlılığı (sonradan; `gercek/esik_altkume.py` → `data/standart72/esik_altkume.json`): 32 dünyadan 20 000 rastgele
+8'lik altküme; ağ ortanca 19 (%2.5–97.5: 19–24), 24/24 %4.7; S/N kuralı 21–22 (%95).

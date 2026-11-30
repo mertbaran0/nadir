@@ -19,18 +19,19 @@
  "P2": {
   "yontem": "N",
   "esik": 0.9817310503622859,
-  "R_ustu": 1,
+  "R_ustu": 0,
   "R_saat": 0.49679011111111115,
   "T_ustu": 3,
   "T_saat": 3.9743208888888892,
   "R_aralik_sa": [
-   0.05096278572788923,
-   11.215286428462647
+   0.0,
+   7.425428509161458
   ],
   "T_aralik_sa": [
    0.1556673807153414,
    2.205980169908578
   ],
   "karar": "TUTTU"
- }
+ },
+ "not": "30 Kasım 2026 erratumu: R zamanları ileri zamana çevrildi; ilk koşu b_sonuc_ilk.json"
 }

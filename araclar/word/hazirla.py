@@ -1,6 +1,6 @@
 """Makale taslağı (motor_taslak_v6.md; v5 yapısı da okunur) → temiz İngilizce yapı (JSON); Word dosyası araclar/word/yap.js ile üretilir.
 Neden: dergiye/hocaya giden Word sürümü; Türkçe iç notlar ve kayıt etiketleri çıkar, atıflar Nature biçiminde numaralanır.
-Kullanım: py -I araclar/word/hazirla.py yapi.json ; cd araclar/word ; npm install ; node yap.js ../../docs/makale/NADIR_makale_v6.docx yapi.json
+Kullanım: py -I araclar/word/hazirla.py yapi.json ; cd araclar/word ; npm install ; node yap.js ../../docs/makale/NADIR_makale_v7.docx yapi.json
 """
 import json
 import os
@@ -9,10 +9,10 @@ import struct
 import sys
 
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TASLAK = os.environ.get("NADIR_TASLAK", "docs/makale/motor_taslak_v6.md")
+TASLAK = os.environ.get("NADIR_TASLAK", "docs/makale/motor_taslak_v7.md")
 md = open(os.path.join(KOK, TASLAK), encoding="utf-8").read()
 # v6 şekil sırası: makaledeki numara -> dosya öneki; Ek Bilgi şekilleri ayrı
-SEKIL = ({"1": "sekil2_", "2": "sekil7_", "3": "sekil4_", "4": "sekil3_", "5": "sekil1_"} if "motor_taslak_v6" in TASLAK
+SEKIL = ({"1": "sekil2_", "2": "sekil7_", "3": "sekil4_", "4": "sekil3_", "5": "sekil1_"} if "motor_taslak_v5" not in TASLAK
          else {str(i): f"sekil{i}_" for i in range(1, 7)})
 EK_SEKIL = {"S1": "sekil5_", "S2": "sekil6_ayni", "S3": "ek_sekil1_"}
 SEK = os.path.join(KOK, "docs/makale/sekiller")
@@ -219,7 +219,7 @@ for b in paragraflar(bolum("## Figure legends", "## Extended Data")):
         doc.append({"resim": os.path.join(SEK, yol), "w": w, "h": h})
     doc.append(b)
 doc.append({"sayfa": True})
-doc.append({"h1": "Appendix" if "motor_taslak_v6" in TASLAK else "Extended Data"})
+doc.append({"h1": "Appendix" if "motor_taslak_v5" not in TASLAK else "Extended Data"})
 for b in paragraflar(bolum("## Extended Data", "## Supplementary Information")):
     t = "".join(r["t"] for r in b.get("p", []))
     if t.startswith("Extended Data Fig. 1"):

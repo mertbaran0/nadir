@@ -34,8 +34,8 @@ experiment; failures are kept. See **`docs/ORIGIN_OF_IDEAS.md`** (Turkish: `docs
 | `matlab/` | Second implementations in MATLAB used for cross-validation (see the AI-use note below) |
 | `arayuz/` | NADİR interactive scanner (local web interface) |
 | `araclar/` | Tools: number audit, pre-registration counter, downloaders, packaging |
-| `makale_sekil/` | Scripts that regenerate the paper figures (Figs 1, 4 and 5 from shipped outputs; Figs 2, 3 and 6 also need the downloaded raw data) |
-| `testler/` | Automated tests (pytest, 725; all pass with the downloaded raw data; those that need it are skipped without it) |
+| `makale_sekil/` | Scripts that regenerate the paper figures. From the package alone: paper Figs 1, 2 and 5 and Supplementary Figs S1 and S3 (`sekil_2.py`, `sekil_7.py`, `sekil_1.py`, `sekil_5.py`, `ek_sekil_1.py`). Fig. 3 (`sekil_4.py`), Fig. 4 (`sekil_3.py`) and Supplementary Fig. S2 (`sekil_6.py`) also need the downloaded raw data |
+| `testler/` | Automated tests (pytest, 750; all pass with the downloaded raw data; those that need it are skipped without it) |
 | `docs/superpowers/specs/` | **Pre-registrations**, committed before the corresponding results were seen |
 | `docs/sonuclar/` | Result records for every experiment, failed gates included |
 | `docs/makale/on_kayit_kaydi.md` | Pre-registration record (Turkish): 194 gates from 54 pre-registrations, 55 failed |
@@ -96,7 +96,7 @@ Downloaders are in `araclar/` (e.g. `araclar/indir_47bc.py`). Downloaded files a
 - `python araclar/sayi_denetimi.py` re-reads headline numbers from the small result files shipped under `data/` and compares them with the values the paper states, which are written into the script (it does not open the documents). It does not recompute them from raw data; for that see `docs/yeniden-uretim.md` and the download scripts.
 - `python araclar/on_kayit_say.py` recounts the pre-registered gates.
 - `docs/yeniden-uretim.md` lists, for each result, the command, output, place (local or Colab) and run time.
-- `python makale_sekil/hepsi.py` regenerates all figures when the raw data have been downloaded; from the package alone Figs 1, 4 and 5 can be made.
+- `python makale_sekil/hepsi.py` regenerates all figures when the raw data have been downloaded; from the package alone paper Figs 1, 2 and 5 and Supplementary Figs S1 and S3 can be made (see the `makale_sekil/` row above for the file names).
 
 ## Authorship, tools and licence
 

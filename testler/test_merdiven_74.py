@@ -42,3 +42,20 @@ def test_matlab_girdisi_tutarli(tmp_path):
     a = m.a_kismi()
     assert [int(x) for x in bek[:, 1]] == [a["yontem"][k]["bulunan"] for k in m.YONTEM_ML]
     assert [int(x) for x in cift[:, 2]] == [a[g]["yalniz_yeni"] for g in ("M1", "M2", "M3", "M4")]
+
+
+def test_negatif_dm_zamani_ileriye_cevrilir(monkeypatch, tmp_path):
+    """Hakem raporu 5, Bulgu 3: R (zaman ters) adaylarının zamanı maskeden önce ileri zamana çevrilmeli."""
+    from gercek import lovell_ag
+    monkeypatch.setattr(lovell_ag, "R_ileri_zamanlar", lambda d, t, w: np.asarray(t) + 100.0)
+    R = [{"dosya": "a.fil", "t_s": 1.0, "w_s": 0.01}, {"dosya": "b.fil", "t_s": 2.0, "w_s": 0.01}]
+    out = M.R_ileriye(R, onbellek=str(tmp_path / "R_ileri.json"))
+    assert [r["t_s"] for r in out] == [101.0, 102.0] and [r["t_ham"] for r in out] == [1.0, 2.0]
+    monkeypatch.setattr(lovell_ag, "R_ileri_zamanlar", lambda d, t, w: (_ for _ in ()).throw(FileNotFoundError()))
+    assert [r["t_s"] for r in M.R_ileriye(R, onbellek=str(tmp_path / "R_ileri.json"))] == [101.0, 102.0]   # önbellekten
+
+
+def test_siniflandiricisiz_adayli_sayim():
+    from gercek.merdiven_sonradan import adayli
+    ad = {"a": [(10.0, 0.06)], "b": [(5.0, 0.06)]}
+    assert adayli([("a", 10.05), ("a", 11.0), ("b", 5.0), ("c", 1.0)], ad) == 2

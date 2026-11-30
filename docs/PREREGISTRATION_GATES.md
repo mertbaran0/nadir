@@ -1,10 +1,10 @@
 # Pre-registration gates (English record)
 
-English translation of `docs/makale/on_kayit_kaydi.md` (Extended Data Table 2 of the paper). Each row is one quantitative
+English translation of `docs/makale/on_kayit_kaydi.md` (Appendix Table 2 of the paper). Each row is one quantitative
 gate from a pre-registration in `docs/superpowers/specs/`, committed before its result was seen. "Commit" is the commit that
 first added the pre-registration in the author's development repository (dates are month-day in 2026). That history also
-holds private notes and is not public, so the order of pre-registration and result cannot be verified from this package
-alone; future pre-registrations will be published openly before their results. Results and verdicts are
+holds private notes and is not public, so for stages up to 71 the order of pre-registration and result cannot be verified
+from this package alone. From stage 72 on, each pre-registration was also pushed to the public repository before its run. Results and verdicts are
 copied from the record file in `docs/sonuclar/`. The pre-registrations and records themselves are in Turkish; this table is
 the English index to them. Counts are reproduced by `python araclar/on_kayit_say.py` (which reads the Turkish file).
 
@@ -226,7 +226,16 @@ declares itself exploratory.
 - Stage 15, H7: P = 0.0037 but failed, because amendment 1 stated in advance that H7 would not be claimed if T1 failed.
 - Amendments (stage 15 S1′/S2a′, stage 23 E1–E3, stage 28 E1–E3) were committed after the original gate's result was seen but
   before the new measurement was run; the original rows are kept.
-- Stage 73: A0 failed, so B1, Y1 and Y2 were not evaluated (as the pre-registration states) and are not counted. The reader
+- Stage 74, P2: ERRATUM (30 November 2026). The negative-DM candidates were compared with the bright mask at their
+  time-reversed times; converted to forward time (as the pre-registration says) the network count is 0, not 1, in 0.50 h; P1 is
+  unchanged (0); both gates still hold. The one candidate lies inside the mask of a bright burst (`merdiven.md`, erratum). The
+  scores of these candidates had been used before (stages 62/64), so the gates are not blind.
+- Stage 73: A0 failed, so B1, Y1 and Y2 were not evaluated (as the pre-registration states) and are not counted.
+  ERRATUM (30 November 2026): the A0 row's explanation is wrong. The evaluation code did not add the day (MJD 57991) to the
+  list's day fractions, and the list does give its reference day. With the day added, 6 listed bursts fall in the scans and none
+  has a candidate, because the list's MJD column differs from the data's barycentric time by a constant 4 h 1.34 s (cause unknown).
+  The decision stands as run. Post hoc (not blind): all 15 ATel #10675 bursts in the two scans match a forward candidate above
+  the frozen S/N threshold (`docs/sonuclar/bl_cband.md`, erratum). The reader
   fix ce222ac (an empty `rawdatafile` header string) was made during the Colab run, before any result; it changes no
   engine setting.
 - Stage 72: FETCH models g–j could not be loaded on Colab (the pre-registration named a–k); the gates use model a only, so no decision is affected.

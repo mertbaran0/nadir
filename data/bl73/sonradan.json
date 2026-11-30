@@ -1,0 +1,85 @@
+{
+ "not": "SONRADAN, KÖR DEĞİL (erratum 30 Kasım 2026); ön kayıtlı A0 kararı değişmez",
+ "esik_S": 6.099413694435872,
+ "esik_N": 0.003212120359818625,
+ "tarama12_kaydirma_s": 1818.0000000167638,
+ "mjd_gun_eklenerek": {
+  "taramada": 6,
+  "her_SN": 0,
+  "S_esik": 0,
+  "zamanlar": [
+   [
+    "0011",
+    911.121
+   ],
+   [
+    "0011",
+    1115.16
+   ],
+   [
+    "0011",
+    1253.418
+   ],
+   [
+    "0011",
+    1539.945
+   ],
+   [
+    "0011",
+    1568.62
+   ],
+   [
+    "0012",
+    312.586
+   ]
+  ],
+  "gun_eklenmeden_taramada": 0
+ },
+ "atel": {
+  "n": 15,
+  "S_esik": 15,
+  "en_buyuk_fark_s": 0.0040999999998803105,
+  "rastlanti_ort": 0.0535,
+  "rastlanti_en_cok": 2,
+  "N_esik_ustu": 15,
+  "pN_en_kucuk": 0.9983196480421521
+ },
+ "zhang_saniye": {
+  "taramada": 63,
+  "ham_her_SN": 25,
+  "ham_S_esik": 24,
+  "kayma_egim": 9.110981780664906e-05,
+  "kayma_sabit_s": -0.025392231259129833,
+  "kayma_artik_s": 0.0014958765048625451,
+  "ortak_darbe": 14,
+  "duz_her_SN": 27,
+  "duz_S_esik": 26,
+  "duz_N_esik": 27
+ },
+ "pN": {
+  "ileri": {
+   "n": 29,
+   "ortanca": 0.9993466457261022,
+   "en_buyuk": 1.0,
+   "yarim_ustu": 26
+  },
+  "T": {
+   "n": 27,
+   "ortanca": 0.0032121203598186247,
+   "en_buyuk": 0.30080427458618986,
+   "yarim_ustu": 0
+  },
+  "C": {
+   "n": 7,
+   "ortanca": 0.0537315719335788,
+   "en_buyuk": 0.8783931619274605,
+   "yarim_ustu": 1
+  }
+ },
+ "mjd_farki": {
+  "n": 14,
+  "ortalama_s": 14401.338131012328,
+  "std_s": 0.0015572100692198422,
+  "eksi_4sa_s": 1.3381310123277217
+ }
+}

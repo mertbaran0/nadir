@@ -101,3 +101,6 @@ dosyaya atandı; liste ile tablo zamanı farkı (`data/lovell/katalog_tablo/kars
 - 30 darbe açık veri setindeki dosyalara düşüyor; **15 ve 16 numaralı darbelerin (MJD 57781.77) dosyası açık sette yok**.
 - 29 darbede liste − tablo = −0.40 ile +0.32 s arası (ortanca +0.06 s).
 - **7 numaralı darbe (57762_…_000022): +5.01 s.** Seçim yok; tablonun bütün satırları karşılaştırıldı.
+
+
+> **Güncel not (30 Kasım 2026).** Yukarıdaki "30 darbe / 15 ve 16 numaralı darbelerin dosyası açık sette yok" cümlesi katalog betiğindeki sembolik bağlantı hatasından geliyordu (hakem raporu 4, Ö1); düzeltilmiş sayım: 32 darbenin 32'si açık dosyalarda (`data/lovell/katalog_tablo/karsilastirma_r4.json`). Kayıt değiştirilmedi.

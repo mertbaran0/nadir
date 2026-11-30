@@ -1,0 +1,31 @@
+{
+ "not": "SONRADAN, betimleyici",
+ "L0": {
+  "adayli": 20,
+  "sans_ort": 4.027,
+  "sans_en_cok": 11,
+  "ileri_aday": 2252,
+  "tum_aday": 29857
+ },
+ "L1": {
+  "adayli": 21,
+  "sans_ort": 4.029,
+  "sans_en_cok": 11,
+  "ileri_aday": 2228,
+  "tum_aday": 29867
+ },
+ "L2": {
+  "adayli": 22,
+  "sans_ort": 4.1655,
+  "sans_en_cok": 12,
+  "ileri_aday": 2280,
+  "tum_aday": 28859
+ },
+ "L3": {
+  "adayli": 24,
+  "sans_ort": 0.2285,
+  "sans_en_cok": 3,
+  "ileri_aday": 121,
+  "tum_aday": 1202
+ }
+}

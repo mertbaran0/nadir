@@ -45,7 +45,8 @@ def ciz():
     n = ag["pA"]["K1"]["n"]
     satir = [("Front end, rule 1\n(channel averaging)", 13, S.NOTR),
              ("Front end, amended rule\n(smearing limit)", e1["L1"]["bulunan"], S.NOTR),
-             ("Arecibo network,\nfrozen weights", ag["pA"]["K1"]["bulunan"], S.MOTOR),
+             ("Frozen network, threshold\non dev. worlds (cal. failed)", ag["pA"]["K1"]["bulunan"], S.NOTR),
+             ("Frozen network, threshold\non fresh worlds", json.load(open(os.path.join(S.KOK, "data", "standart72", "sonuc.json"), encoding="utf-8"))["yontem"]["N"]["sinama"]["bulunan"], S.MOTOR),
              ("Same recipe,\nretrained on Lovell", ag["pB"]["K1"]["bulunan"], S.NOTR)]
     fig = S.sekil(180, 78)
     ax = fig.add_axes([0.19, 0.2, 0.25, 0.68])
@@ -55,6 +56,7 @@ def ciz():
         lo, hi = S.wilson(k, n)
         ax.plot([lo * n, hi * n], [y, y], color=S.YAZI, lw=0.8)
         ax.text(0.6, y, f"{k}/{n}", va="center", fontsize=6.5, color="white" if c == S.MOTOR else S.YAZI)
+        ax.tick_params(axis="y", labelsize=5.8)
     ax.set_yticks(range(len(satir)))
     ax.set_yticklabels([a for a, _, _ in reversed(satir)])
     ax.set_xlim(0, n + 1)
@@ -74,7 +76,7 @@ def ciz():
         a1.set_xticks([])
         a1.set_title(bas, fontsize=7, color=S.YAZI)
         if j == 0:
-            a1.set_ylabel("S/N")
+            a1.set_ylabel("Robust S/N\n(2-sample bins)", fontsize=6)
             S.harf(a1, "b")
         else:
             a1.set_yticklabels([])

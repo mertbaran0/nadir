@@ -137,6 +137,15 @@ IDDIALAR = [
      + (_j("merdiven74", "a_sonuc.json")["R0"]["karar"],)
      + tuple(_j("merdiven74", "a_sonuc.json")[g]["karar"] for g in ("M1", "M2", "M3", "M4")),
      (13, 14, 11, 23, 18, "TUTTU", "TUTMADI", "TUTMADI", "TUTTU", "TUTMADI")),
+    ("73e", "Erratum (sonradan): gün eklenince taramada / eşleşen; ATel eşik üstü; Zhang saniye düzeltilmiş eşik üstü", "docs/sonuclar/bl_cband.md",
+     lambda: (_j("bl73", "sonradan.json")["mjd_gun_eklenerek"]["taramada"], _j("bl73", "sonradan.json")["mjd_gun_eklenerek"]["her_SN"],
+              _j("bl73", "sonradan.json")["atel"]["S_esik"], _j("bl73", "sonradan.json")["zhang_saniye"]["duz_S_esik"]), (6, 0, 15, 26)),
+    ("74e", "Negatif DM (erratum, ileri zaman): P1 / P2 eşik üstü", "docs/sonuclar/merdiven.md",
+     lambda: (_j("merdiven74", "b_sonuc.json")["P1"]["R_ustu"], _j("merdiven74", "b_sonuc.json")["P2"]["R_ustu"]), (0, 0)),
+    ("74s", "Merdiven sınıflandırıcısız (sonradan): L0–L3 adaylı darbe", "docs/sonuclar/merdiven.md",
+     lambda: tuple(_j("merdiven74", "sonradan.json")[b]["adayli"] for b in ("L0", "L1", "L2", "L3")), (20, 21, 22, 24)),
+    ("72s", "Eşik altkümesi (sonradan): ağ ortanca / 24 alan altküme sayısı", "docs/sonuclar/merdiven.md",
+     lambda: (_j("standart72", "esik_altkume.json")["N"]["ortanca"], _j("standart72", "esik_altkume.json")["N"]["dagilim"]["24"]), (19.0, 934)),
     ("—", "Ön kayıt kaydı: kapı / tutmadı", "docs/makale/on_kayit_kaydi.md", lambda: _on_kayit(), (194, 55)),
 ]
 

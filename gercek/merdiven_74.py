@@ -44,6 +44,25 @@ def kapi(eski: np.ndarray, yeni: np.ndarray) -> dict:
             "karar": "TUTTU" if p < 0.05 else "TUTMADI"}
 
 
+def R_ileriye(R: list[dict], onbellek: str | None = None) -> list[dict]:
+    """R ailesi (zaman ters) adaylarının zamanı ters parçanın içinden yazılır; maske ileri zamanda olduğu için
+    gercek.lovell_ag.R_ileri_zamanlar ile ileri zamana çevrilir (hakem raporu 5, Bulgu 3; 30 Kasım erratumu). Ham veri
+    yoksa önbellekten (data/merdiven74/R_ileri.json: dosya|t_ham → ileri t) okunur."""
+    from gercek import lovell_ag
+    onbellek = onbellek or os.path.join(CIKTI, "R_ileri.json")
+    anahtar = [f"{r['dosya']}|{r['t_s']!r}" for r in R]
+    try:
+        t = lovell_ag.R_ileri_zamanlar(np.array([r["dosya"] for r in R]), np.array([r["t_s"] for r in R], float),
+                                       np.array([r["w_s"] for r in R], float))
+        os.makedirs(os.path.dirname(onbellek), exist_ok=True)
+        with open(onbellek, "w", encoding="utf-8") as f:
+            json.dump(dict(zip(anahtar, map(float, t))), f, indent=0)
+    except (FileNotFoundError, OSError, KeyError):
+        o = json.load(open(onbellek, encoding="utf-8"))
+        t = [o[k] for k in anahtar]
+    return [dict(r, t_ham=r["t_s"], t_s=float(x)) for r, x in zip(R, t)]
+
+
 def b_kismi() -> dict:
     """Bölüm B (yerel): 72. dal eşiklerinde (S 7.69, N 0.982) negatif DM ileri adaylar ile d33–d40 karşılaştırması."""
     from gercek.f4_standart import _ortak, maske, satirlar
@@ -52,13 +71,14 @@ def b_kismi() -> dict:
     tum = satirlar()
     ar = maske([r for r in tum if r["kaynak"] == "aday"], sureler)
     s72 = json.load(open(os.path.join(KOK, "data", "standart72", "sonuc.json"), encoding="utf-8"))["yontem"]
-    R = [r for r in tum if r["rol"] == "R" and r["kaynak"] == "aday"]
+    R = R_ileriye([r for r in tum if r["rol"] == "R" and r["kaynak"] == "aday"])   # 30 Kasım: ileri zaman (erratum)
     Y = satirlar_yontemler()
     out = {}
     for kapi_ad, ad, anahtar in (("P1", "S", "snr"), ("P2", "N", "pA")):
         rows = [dict(r, rol="R", puan=r[anahtar]) for r in R] + [r for r in Y[ad] if r["rol"] == "T"]
         out[kapi_ad] = {"yontem": ad, **fiziksel_bos(rows, s72[ad]["sinama"]["esik"], sureler, ar)}
     os.makedirs(CIKTI, exist_ok=True)
+    out["not"] = "30 Kasım 2026 erratumu: R zamanları ileri zamana çevrildi; ilk koşu b_sonuc_ilk.json"
     with open(os.path.join(CIKTI, "b_sonuc.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1, default=float)
     return out

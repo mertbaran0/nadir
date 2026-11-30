@@ -40,3 +40,33 @@ denemesi başlıkta durunca, hiçbir aday görülmeden yapıldı. Motor ayarı d
 
 `matlab/bl73_capraz.m` (R2015a; liste CSV'sini kendisi okur, başlık zamanları ve sayımlar `data/bl73/matlab_girdi.txt`):
 listede 93 darbe, taramaya düşen 0; S T 7, C 3, P = 1.000000; N T 7, C 4, P = 1.000000 → **GEÇTİ** (29 Kasım 2026).
+
+## ERRATUM (30 Kasım 2026; hakem raporu 5, Bulgu 1–2) — yukarıdaki A0 kararı koşulduğu gibi kalır
+
+Yukarıdaki "Neden" ve "Yorum sınırı" paragrafları ile ağ yorumu yanlıştı:
+
+1. **Kod hatası.** `gercek/bl_cband.py::degerlendir` (satır 183) listedeki `Bary_TOA(MJD)` değerine (57991'in gün kesri) günü
+   eklemeden tam MJD'li başlık zamanından çıkarıyordu; bütün zamanlar negatif çıktı. `n_liste_taramada = 0` verinin değil bu
+   satırın sonucudur. Ön kayıtlı kod ve sonucu değiştirilmedi; düzeltilmiş hesap `gercek/bl73_sonradan.py` (testler
+   `testler/test_bl73_sonradan.py`) → `data/bl73/sonradan.json`.
+2. **Yanlış okuma.** Başvuru günü belirtilmemiş değil: değerler MJD 57991'in kesridir. Veri sayfasındaki "49905" dosya adındaki
+   gün içi saniyedir; 49905/86400 = 0.5776042, başlıkla aynı. Sayfa ile başlık arasında uyuşmazlık yok.
+3. **Gün eklenince (sonradan):** 6 darbe iki taramaya düşer (0011'de 5, 0012'de 1); hiçbirinin ±0.2 s içinde ileri adayı yok.
+   Neden: listenin MJD sütunu verinin barisentrik zamanından (astropy; başlık + aday zamanı, GBT konumu, kaynak koordinatı)
+   sabit **4 sa + 1.338 s** farklı (ATel ile eşleşen 14 darbe, std 1.6 ms). Nedeni bilinmiyor. 4 saat ABD Doğu yaz saati
+   farkına (UTC−4) eşit; bu bir **hipotezdir**, yazarlara sorulmalı. Doğru yapılsaydı bile A0 bu sütunla tutmazdı.
+4. **Yayımlanmış öteki zamanlarla (sonradan, kör değil):**
+   - ATel #10675 (Gajjar ve ark.; tarama başından saniye; `data/bl73_liste/atel10675.csv`): iki taramadaki 15 darbenin
+     **15'i** dondurulmuş S/N eşiğinin (6.10) üstünde bir ileri adayla eşleşir; en büyük fark 4.1 ms. Bütün liste rastgele
+     kaydırılınca (2 000 deneme) ortalama 0.05, en çok 2 eşleşme.
+   - Zhang Tablo 2 "saniye" sütunu: 63 darbe iki taramaya düşer; olduğu gibi 25 (her S/N) / 24 (eşik üstü); ATel ile ortak 14
+     darbeden uydurulan doğrusal kayma (9.11 × 10⁻⁵ s/s, artık 1.5 ms; barisentrik düzeltmenin değişimiyle uyumlu) çıkarılınca
+     27 / **26** (0.41). A0'ın "en az yarı" ölçütü bu sütunla da tutmazdı (0.43); B1 sınırı (0.25) sonradan bakışla aşılıyor.
+5. **Ağ yorumu yanlıştı.** Ağ "her adaya sıfıra yakın" puan vermedi: ileri adaylar ortanca 0.999 (29'un 26'sı > 0.5), eşik
+   dünyaları ortanca 0.003 (en yüksek 0.30), denetim 0.05 (en yüksek 0.88). Eşiğin küçük çıkmasının nedeni sıfır dünya
+   adaylarının düşük puanı. ATel'in 15 darbesinin hepsi ağ eşiğinin üstünde (en küçük 0.998). Sonradan bakışla ağ bu bantta
+   darbeleri boş dünyalardan iyi ayırıyor.
+6. **MATLAB** doğrulaması (`bl73_capraz.m`) aynı varsayımı (günü eklememeyi) tekrar ettiği için bu hatayı yakalayamazdı.
+   Sonradan hesabın MATLAB denetimi: `matlab/bl73_sonradan_capraz.m`.
+
+**MATLAB (sonradan hesap, 30 Kasım 2026):** `bl73_sonradan_capraz.m` — gün eklenince 6 / 0, ATel 15/15, Zhang 63 / 24 / 26, kayma 9.111e-05; en büyük fark 1e-17 → **GEÇTİ**.

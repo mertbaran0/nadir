@@ -216,7 +216,14 @@ Betimleyici ve ön kayıt dışı analizler sayılmaz. Sayım satırları en alt
 - Kimlik–yan bant (19. dal, 053dade) ön kaydı kendi metninde "bu iki günde keşif niteliğinde; doğrulayıcı kullanım yeni
   veride" der: Arecibo'daki p = 4e-5 sonucu **ön kayıtlı kapı sayılmaz** (makalede "designed after the excess was seen").
 - 15. daldaki H7'nin p'si 0.0037 olmasına rağmen X: Ek 1'in karar kuralı (T1 tutmazsa H7/H8 iddia edilmez) önceden yazılıydı.
-- 73. dalda A0 tutmadığı için B1, Y1, Y2 hesaplanmadı (ön kayıtta yazılı) ve sayılmadı. Okuyucu düzeltmesi ce222ac (başlıkta
+- 74. dal P2 ERRATUM (30 Kasım 2026): negatif DM adayları maskeyle ters zamanlarında karşılaştırılmıştı; ileri zamana
+  çevrilince ağ sayısı 1 değil 0 (0.50 sa); P1 değişmedi; ikisi de tutuyor. O aday parlak bir darbenin maskesinde
+  (`merdiven.md` erratum). Adayların puanları 62/64. dallarda kullanılmıştı; kapılar kör değil.
+- 73. dalda A0 tutmadığı için B1, Y1, Y2 hesaplanmadı (ön kayıtta yazılı) ve sayılmadı.
+  ERRATUM (30 Kasım 2026): A0 satırındaki açıklama yanlış; değerlendirme kodu listeye günü (57991) eklemiyordu ve liste başvuru
+  gününü veriyor. Gün eklenince 6 darbe taramalara düşer, hiçbiri adayla eşleşmez (listenin MJD sütunu verinin barisentrik
+  zamanından sabit 4 sa 1.34 s farklı; nedeni bilinmiyor). Karar koşulduğu gibi kalır. Sonradan (kör değil): ATel #10675'in
+  15 darbesinin 15'i eşik üstü adayla eşleşir (`bl_cband.md` erratum). Okuyucu düzeltmesi ce222ac (başlıkta
   boş `rawdatafile` dizgisi) Colab koşusu sırasında, hiçbir sonuçtan önce yapıldı; motor ayarı değişmedi.
 - 16. dalda (bağımsız liste) hizalama kapısı tutmadığı için sonraki karşılaştırma ön kayıt dışıdır.
 - 28. dalda L1–L2 ilk kuralın, E1–E3 ön kayıtlı ekin (kanal içi yayılma sınırı) kapılarıdır; 15. dalda S1′/S2a′ ve 23. dalda

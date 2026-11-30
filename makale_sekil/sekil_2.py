@@ -71,7 +71,7 @@ def ciz():
     sat.append(("Arecibo, learned scorer", k4["B_ustu"], k4["B_saat"], k4["C_ustu"], k4["C_saat"], k4["p"]))
     l2 = _j("lovell", "sonuc_ek1", "sonuc.json")["L2"]
     on_saat = 2.0 / l2["on_hiz"]
-    sat.append(("Lovell, front end", 2, on_saat, l2["C_esik_ustu"], l2["C_saat"], l2["p"]))
+    sat.append(("Lovell, front end (unmasked)", 2, on_saat, l2["C_esik_ustu"], l2["C_saat"], l2["p"]))
     k2 = _j("lovell", "ag", "sonuc.json")["sinama"]["pA"]
     sat.append(("Lovell, frozen network", k2["K2"]["B_ustu"], k2["esik_saat"], k2["K2"]["C_ustu"], k2["denetim_saat"], k2["K2"]["p"]))
     s72 = _j("standart72", "sonuc.json")["yontem"]
