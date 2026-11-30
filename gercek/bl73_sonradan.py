@@ -52,6 +52,12 @@ def kayma_uydur(t_ref, t_liste) -> tuple[float, float]:
     return float(a), float(b)
 
 
+def esleme_uydur(g, t) -> tuple[float, float]:
+    """t = a·g + b (en küçük kareler): listenin gün kesrinden saniyesi (g) → iki taramalı mutlak zaman (t)."""
+    a, b = np.polyfit(np.asarray(g, float), np.asarray(t, float), 1)
+    return float(a), float(b)
+
+
 def rastlanti(liste, adaylar: dict, sureler: dict, esik: float | None, n: int = 2000, tohum: int = 1) -> np.ndarray:
     """Bütün liste aynı rastgele kaydırmayla (tarama içinde dolanarak) kaydırılınca eşleşme sayısı dağılımı."""
     rng = np.random.default_rng(tohum)
@@ -121,6 +127,35 @@ def sonradan(klasor: str | None = None) -> dict:
                            "kayma_egim": a, "kayma_sabit_s": b, "kayma_artik_s": float(artik), "ortak_darbe": len(cift),
                            "duz_her_SN": sum(eslesen(lzd, ileri, None)), "duz_S_esik": sum(eslesen(lzd, ileri, eS)),
                            "duz_N_esik": sum(eslesen(lzd, {k: [r for r in v_ if r["pN"] >= eN] for k, v_ in ileri.items()}, None))}
+    # 3b) Gajjar ve ark. 2018 Tablo 1 (21 darbe; MJD 57991+; aynı 4 sa kayıklık): ATel ile ortak darbelerden doğrusal eşleme
+    G = [r for r in csv.DictReader([x for x in open(os.path.join(LISTE, "gajjar2018_tablo1.csv"), encoding="utf-8")
+                                    if not x.startswith("#")])]
+    gs = np.array([(float(r["mjd_frac"]) - float(G[0]["mjd_frac"])) * 86400 for r in G])
+    ta_s = sorted(ta)
+    ortak = []
+    for x in ta_s:
+        j = int(np.argmin(np.abs(gs + ta_s[0] - x)))
+        if abs(gs[j] + ta_s[0] - x) < 0.5:
+            ortak.append((gs[j], x))
+    a2, b2 = esleme_uydur([o[0] for o in ortak], [o[1] for o in ortak])
+    lg = []
+    for r, g_ in zip(G, gs):
+        t = a2 * g_ + b2
+        lg.append((r["pulse"], no11, t) if t < ofs12 else (r["pulse"], no12, t - ofs12))
+    L = [(no, t) for _, no, t in lg]
+    eA, eS_, eN_ = eslesen(L, ileri, None), eslesen(L, ileri, eS), eslesen(L, {k: [r for r in v_ if r["pN"] >= eN] for k, v_ in ileri.items()}, None)
+    fark = [min(abs(c["t_s"] - t) for c in ileri[no] if c["snr"] >= eS) for (no, t), y in zip(L, eS_) if y]
+    hg = rastlanti(L, ileri, sure, eS)
+    out["gajjar2018"] = {"n": len(lg), "ortak_atel": len(ortak), "her_SN": sum(eA), "S_esik": sum(eS_), "N_esik": sum(eN_),
+                         "en_buyuk_fark_s": max(fark), "rastlanti_ort": float(hg.mean()), "rastlanti_en_cok": int(hg.max()),
+                         "eslesmeyen_S": [(ad, no, round(t, 3), bool(x)) for (ad, no, t), x, y in zip(lg, eA, eS_) if not y]}
+    # ATel'in 11E ve 11F girdileri aynı adaya düşer: ayrı aday sayısı
+    ayri = set()
+    for no, t in la:
+        c = [x for x in ileri[no] if x["snr"] >= eS and abs(x["t_s"] - t) <= TOL + x["w_s"] / 2]
+        if c:
+            ayri.add((no, round(min(c, key=lambda x: abs(x["t_s"] - t))["t_s"], 4)))
+    out["atel"]["ayri_aday"] = len(ayri)
     # 4) ağ puanları
     out["pN"] = {}
     for rol in ("ileri", "T", "C"):
@@ -163,7 +198,7 @@ def _mjd_farki(la, ofs12, t0, sec, mjd) -> dict:
 def matlab_girdisi(klasor: str | None = None) -> str:
     """matlab/bl73_sonradan_capraz.m girdisi (data/bl73/matlab_sonradan/): adaylar.csv [tarama 1/2, t_s, w_s, snr],
     tarama.csv [tstart_mjd, süre_s] (2 satır), beklenen_py.csv [S eşiği, gün eklenince taramada, eşleşen her S/N, ATel eşik
-    üstü, Zhang saniye taramada, ham eşik üstü, kayma eğimi, kayma sabiti, düzeltilmiş eşik üstü]. Listeler MATLAB'da CSV'den
+    üstü, Zhang saniye taramada, ham eşik üstü, kayma eğimi, kayma sabiti, düzeltilmiş eşik üstü, Gajjar n, her S/N, eşik üstü]. Listeler MATLAB'da CSV'den
     ayrıca okunur."""
     from gercek.bl_cband import CIKTI
     klasor = klasor or CIKTI
@@ -177,7 +212,8 @@ def matlab_girdisi(klasor: str | None = None) -> str:
     np.savetxt(os.path.join(h, "tarama.csv"), [list(tar[no]) for no in nolar], delimiter=",", fmt="%.17g")
     m, a, z = o["mjd_gun_eklenerek"], o["atel"], o["zhang_saniye"]
     np.savetxt(os.path.join(h, "beklenen_py.csv"), [[o["esik_S"], m["taramada"], m["her_SN"], a["S_esik"], z["taramada"],
-               z["ham_S_esik"], z["kayma_egim"], z["kayma_sabit_s"], z["duz_S_esik"]]], delimiter=",", fmt="%.17g")
+               z["ham_S_esik"], z["kayma_egim"], z["kayma_sabit_s"], z["duz_S_esik"], o["gajjar2018"]["n"],
+               o["gajjar2018"]["her_SN"], o["gajjar2018"]["S_esik"]]], delimiter=",", fmt="%.17g")
     return h
 
 

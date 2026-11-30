@@ -1,6 +1,6 @@
 """Makale taslağı (motor_taslak_v6.md; v5 yapısı da okunur) → temiz İngilizce yapı (JSON); Word dosyası araclar/word/yap.js ile üretilir.
 Neden: dergiye/hocaya giden Word sürümü; Türkçe iç notlar ve kayıt etiketleri çıkar, atıflar Nature biçiminde numaralanır.
-Kullanım: py -I araclar/word/hazirla.py yapi.json ; cd araclar/word ; npm install ; node yap.js ../../docs/makale/NADIR_makale_v7.docx yapi.json
+Kullanım: py -I araclar/word/hazirla.py yapi.json ; cd araclar/word ; npm install ; node yap.js ../../docs/makale/NADIR_makale_v8.docx yapi.json
 """
 import json
 import os
@@ -9,7 +9,7 @@ import struct
 import sys
 
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TASLAK = os.environ.get("NADIR_TASLAK", "docs/makale/motor_taslak_v7.md")
+TASLAK = os.environ.get("NADIR_TASLAK", "docs/makale/motor_taslak_v8.md")
 md = open(os.path.join(KOK, TASLAK), encoding="utf-8").read()
 # v6 şekil sırası: makaledeki numara -> dosya öneki; Ek Bilgi şekilleri ayrı
 SEKIL = ({"1": "sekil2_", "2": "sekil7_", "3": "sekil4_", "4": "sekil3_", "5": "sekil1_"} if "motor_taslak_v5" not in TASLAK

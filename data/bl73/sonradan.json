@@ -42,7 +42,8 @@
   "rastlanti_ort": 0.0535,
   "rastlanti_en_cok": 2,
   "N_esik_ustu": 15,
-  "pN_en_kucuk": 0.9983196480421521
+  "pN_en_kucuk": 0.9983196480421521,
+  "ayri_aday": 14
  },
  "zhang_saniye": {
   "taramada": 63,
@@ -55,6 +56,36 @@
   "duz_her_SN": 27,
   "duz_S_esik": 26,
   "duz_N_esik": 27
+ },
+ "gajjar2018": {
+  "n": 21,
+  "ortak_atel": 14,
+  "her_SN": 19,
+  "S_esik": 18,
+  "N_esik": 19,
+  "en_buyuk_fark_s": 0.007868374701956782,
+  "rastlanti_ort": 0.0825,
+  "rastlanti_en_cok": 3,
+  "eslesmeyen_S": [
+   [
+    "11G",
+    "0011",
+    580.63,
+    false
+   ],
+   [
+    "11I",
+    "0011",
+    691.033,
+    false
+   ],
+   [
+    "11P",
+    "0011",
+    1257.414,
+    true
+   ]
+  ]
  },
  "pN": {
   "ileri": {

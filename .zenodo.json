@@ -1,7 +1,7 @@
 {
   "title": "NADİR: an auditable signal-decomposition engine with null worlds, conservation and an explicit 'unknown'",
   "upload_type": "software",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "license": "MIT",
   "creators": [{"name": "Aslan, Mert Baran", "affiliation": "Fırat University, Department of Electrical and Electronics Engineering"}],
   "description": "Code, pre-registrations and result records for the paper 'Null worlds: measuring the false-alarm rate of a fast radio burst search from the data itself, and where it fails'. The engine decomposes an observation into components plus a residual with exact conservation checks, lets every interpretation compete with an explicit UNKNOWN, and measures every false-alarm rate on null worlds - copies of the data in which the sought signal cannot exist but the instrument survives. Modules: radio (FRB 20121102A, Arecibo, Lovell and Green Bank 4-8 GHz), particle (CMS open dimuons), Breakthrough Listen on-off cadence (Voyager 1) and Kepler photometry. Includes 54 pre-registrations with 194 quantitative gates (55 failed), failed ones included, MATLAB cross-checks and a Google Colab runner.",

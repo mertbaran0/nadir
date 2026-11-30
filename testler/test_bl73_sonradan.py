@@ -36,3 +36,11 @@ def test_rastlanti_payi_bos_adayda_sifir():
     ad = {"a": []}
     h = Z.rastlanti([("a", 5.0)], ad, {"a": 100.0}, esik=None, n=50, tohum=1)
     assert h.shape == (50,) and h.max() == 0
+
+
+def test_dogrusal_esleme_ortak_darbelerden():
+    """Listenin (gün kesri) taramaya çevrilmesi: ortak darbelerden t_tarama = a·g + b uydurulur."""
+    g = np.array([0.0, 100.0, 300.0, 900.0])
+    t = 16.0 + g * (1 - 9e-5)
+    a, b = Z.esleme_uydur(g, t)
+    assert abs(a - (1 - 9e-5)) < 1e-12 and abs(b - 16.0) < 1e-9

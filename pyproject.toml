@@ -1,6 +1,6 @@
 [project]
 name = "nadir"
-version = "1.0.3"
+version = "1.0.4"
 description = "NADİR: auditable signal-decomposition engine with null worlds, conservation and an explicit unknown"
 requires-python = ">=3.12"
 

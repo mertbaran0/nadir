@@ -70,3 +70,13 @@ Yukarıdaki "Neden" ve "Yorum sınırı" paragrafları ile ağ yorumu yanlışt�
    Sonradan hesabın MATLAB denetimi: `matlab/bl73_sonradan_capraz.m`.
 
 **MATLAB (sonradan hesap, 30 Kasım 2026):** `bl73_sonradan_capraz.m` — gün eklenince 6 / 0, ATel 15/15, Zhang 63 / 24 / 26, kayma 9.111e-05; en büyük fark 1e-17 → **GEÇTİ**.
+
+## Not (30 Kasım 2026; hakem raporu 6, Bulgu 1) — keşif makalesinin 21 darbesi (sonradan, kör değil)
+
+Yukarıda "ATel 15/15" ATel #10675 için doğrudur, ama keşif makalesi (Gajjar ve ark. 2018, ApJ 863, 2, Tablo 1) iki taramada
+**21** darbe listeler (11A–11R, 12A–12C; barisentrik, MJD 57991+; değerler Zhang CSV'si ile aynı, aynı 4 sa kayıklık).
+`data/bl73_liste/gajjar2018_tablo1.csv`; `gercek/bl73_sonradan.py` (ATel ile ortak 14 darbeden doğrusal eşleme):
+herhangi S/N'de 19, dondurulmuş S/N eşiği üstünde **18**, ağ eşiği üstünde 19; en büyük fark 7.9 ms; rastgele kaydırmada
+ortalama 0.08, en çok 3 (2 000 deneme). Eşleşmeyen: 11G (580.63 s, pencerede aday yok), 11I (691.03 s, aday yok; 0.80 s
+sonraki aday ATel'in 691.83 s girdisi), 11P (1257.41 s, aday S/N 6.06, eşiğin hemen altında). ATel'in 11E ve 11F girdileri
+bir örnek arayla aynı adaya düşer: 15 girdi 14 ayrı aday.

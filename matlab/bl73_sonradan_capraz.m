@@ -68,12 +68,29 @@ c = polyfit(x, y, 1);
 zm = zt + (zn == 2) * ofs;
 e4 = eslesme(zn, zt - polyval(c, zm), A, E, TOL);
 
-ml = [E n1 e1 e2 numel(zt) e3 c(1) c(2) e4];
+% 4) Gajjar ve ark. 2018 Tablo 1 (gun kesri; ATel ile ortak darbelerden dogrusal esleme)
+f = fopen(fullfile(L, 'gajjar2018_tablo1.csv'), 'r'); gf = [];
+while true
+    s = fgetl(f);
+    if ~ischar(s), break; end
+    if isempty(s) || s(1) == '#' || strncmp(s, 'pulse', 5), continue; end
+    p = strsplit(s, ','); gf(end + 1) = str2double(p{2}); %#ok<AGROW>
+end
+fclose(f);
+gs = (gf - gf(1)) * 86400; tas = sort(ta); gx = []; gy = [];
+for i = 1:numel(tas)
+    [d, j] = min(abs(gs + tas(1) - tas(i)));
+    if d < 0.5, gx(end + 1) = gs(j); gy(end + 1) = tas(i); end %#ok<AGROW>
+end
+cg = polyfit(gx, gy, 1); tg = polyval(cg, gs); gn = 1 + (tg >= ofs); tg = tg - (gn == 2) * ofs;
+g1 = eslesme(gn, tg, A, -Inf, TOL); g2 = eslesme(gn, tg, A, E, TOL);
+fprintf('Gajjar 2018: %d darbe, her S/N %d, esik ustu %d   (Python %d, %d, %d)\n', numel(gf), g1, g2, py(10), py(11), py(12));
+ml = [E n1 e1 e2 numel(zt) e3 c(1) c(2) e4 numel(gf) g1 g2];
 fprintf('gun eklenince taramada %d, eslesen (her S/N) %d   (Python %d, %d)\n', n1, e1, py(2), py(3));
 fprintf('ATel: esik ustu eslesen %d / %d   (Python %d)\n', e2, numel(at), py(4));
 fprintf('Zhang saniye: taramada %d, ham esik ustu %d, kayma %.4e s/s %+.4f s, duzeltilmis esik ustu %d   (Python %d, %d, %d)\n', ...
     numel(zt), e3, c(1), c(2), e4, py(5), py(6), py(9));
-fark = max([abs(ml([2:6 9]) - py([2:6 9])), abs(ml(7) - py(7)) / abs(py(7)), abs(ml(8) - py(8))]);
+fark = max([abs(ml([2:6 9:12]) - py([2:6 9:12])), abs(ml(7) - py(7)) / abs(py(7)), abs(ml(8) - py(8))]);
 fprintf('en buyuk fark %.2g\n', fark);
 if fark <= 1e-6, fprintf('73. DAL SONRADAN CAPRAZ DOGRULAMASI: GECTI\n'); else, fprintf('73. DAL SONRADAN CAPRAZ DOGRULAMASI: KALDI\n'); end
 end
