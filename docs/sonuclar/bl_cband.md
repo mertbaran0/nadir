@@ -80,3 +80,5 @@ herhangi S/N'de 19, dondurulmuş S/N eşiği üstünde **18**, ağ eşiği üst�
 ortalama 0.08, en çok 3 (2 000 deneme). Eşleşmeyen: 11G (580.63 s, pencerede aday yok), 11I (691.03 s, aday yok; 0.80 s
 sonraki aday ATel'in 691.83 s girdisi), 11P (1257.41 s, aday S/N 6.06, eşiğin hemen altında). ATel'in 11E ve 11F girdileri
 bir örnek arayla aynı adaya düşer: 15 girdi 14 ayrı aday.
+
+**MATLAB (Gajjar 21 darbe eklendi, 30 Kasım 2026):** `bl73_sonradan_capraz.m` — Gajjar 21 / 19 / 18; öteki sayılar aynı; en büyük fark 1e-17 → **GEÇTİ**.
