@@ -10,8 +10,8 @@ Turkish version: `docs/fikirlerin-kokeni.md`. Detailed results are in `docs/sonu
 **Authorship and tools.** The project, its ideas and analogies, its design and its research decisions are Mert Baran
 Aslan's. Claude (Anthropic) was used for literature search, to write and debug the code under the author's direction and
 to help prepare documents. Important algorithms were cross-checked against separate MATLAB implementations run by the
-author, and every result was judged against a gate written before the
-result was seen.
+author. Pre-registered results were judged against gates written before the result was seen; post hoc analyses are
+labelled as such.
 
 ---
 

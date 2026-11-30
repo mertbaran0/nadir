@@ -8,7 +8,7 @@ authors:
     email: "m.baranaslan0@gmail.com"
     affiliation: "Department of Electrical and Electronics Engineering, Fırat University, Elazığ, Türkiye"
 repository-code: "https://github.com/mertbaran0/nadir"
-version: "1.0.4"
+version: "1.0.5"
 doi: "10.5281/zenodo.24607191"
 identifiers:
   - type: doi

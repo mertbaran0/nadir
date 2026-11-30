@@ -65,7 +65,7 @@ def ciz():
                                 fc="#f4f3f0", ec="none"))
     ax.text(0.03, 0.14, "Audit trail", fontsize=7, fontweight="bold", va="top")
     ax.text(0.03, 0.105, "Pre-registered gates (194, 55 failed, all listed) · headline numbers re-read "
-            "from saved outputs\nMajor algorithms implemented a second time in MATLAB · 750 automated tests",
+            "from saved outputs\nMajor algorithms implemented a second time in MATLAB · 751 automated tests",
             fontsize=6.2, va="top", color=S.YAZI2)
     _ok(ax, (0.4775, 0.22), (0.4775, 0.165))
     ax.text(0.03, 0.47, "A module is accepted only\nif every part is present", fontsize=5.8, color=S.SOLUK, va="top")

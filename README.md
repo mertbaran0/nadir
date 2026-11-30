@@ -35,7 +35,7 @@ experiment; failures are kept. See **`docs/ORIGIN_OF_IDEAS.md`** (Turkish: `docs
 | `arayuz/` | NADİR interactive scanner (local web interface) |
 | `araclar/` | Tools: number audit, pre-registration counter, downloaders, packaging |
 | `makale_sekil/` | Scripts that regenerate the paper figures. From the package alone: paper Figs 1, 2 and 5 and Supplementary Figs S1 and S3 (`sekil_2.py`, `sekil_7.py`, `sekil_1.py`, `sekil_5.py`, `ek_sekil_1.py`). Fig. 3 (`sekil_4.py`), Fig. 4 (`sekil_3.py`) and Supplementary Fig. S2 (`sekil_6.py`) also need the downloaded raw data |
-| `testler/` | Automated tests (pytest, 750; all pass with the downloaded raw data; those that need it are skipped without it) |
+| `testler/` | Automated tests (pytest, 751; all pass with the downloaded raw data; those that need it are skipped without it) |
 | `docs/superpowers/specs/` | **Pre-registrations**, committed before the corresponding results were seen |
 | `docs/sonuclar/` | Result records for every experiment, failed gates included |
 | `docs/makale/on_kayit_kaydi.md` | Pre-registration record (Turkish): 194 gates from 54 pre-registrations, 55 failed |
@@ -109,4 +109,4 @@ The development history, which also holds private notes, is not public; pre-regi
 `docs/PREREGISTRATION_GATES.md`. In this public copy, short quoted approval messages from the author are replaced by
 "[onay]" (approval); criteria, numbers and results are unchanged.
 
-Released under the MIT licence (`LICENSE`). Archived at Zenodo: [doi:10.5281/zenodo.24607191](https://doi.org/10.5281/zenodo.24607191) (all versions; version 1.0.3 is doi:10.5281/zenodo.24674499; the paper uses release v1.0.4). To cite, see `CITATION.cff`.
+Released under the MIT licence (`LICENSE`). Archived at Zenodo: [doi:10.5281/zenodo.24607191](https://doi.org/10.5281/zenodo.24607191) (all versions; version 1.0.3 is doi:10.5281/zenodo.24674499; the paper uses release v1.0.5). To cite, see `CITATION.cff`.
