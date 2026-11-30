@@ -1,7 +1,7 @@
 # NADİR — an auditable signal-decomposition engine
 
 Code, pre-registrations and result records for the paper
-**"Null worlds, conservation and an explicit 'unknown': a signal-search engine that measures its own false alarms"**
+**"Null worlds: measuring the false-alarm rate of a fast radio burst search from the data itself, and where it fails"**
 (in preparation).
 
 The engine splits an observation into components plus a residual and checks, at every step, that nothing was lost or
@@ -38,7 +38,7 @@ experiment; failures are kept. See **`docs/ORIGIN_OF_IDEAS.md`** (Turkish: `docs
 | `testler/` | Automated tests (pytest, 725; all pass with the downloaded raw data; those that need it are skipped without it) |
 | `docs/superpowers/specs/` | **Pre-registrations**, committed before the corresponding results were seen |
 | `docs/sonuclar/` | Result records for every experiment, failed gates included |
-| `docs/makale/on_kayit_kaydi.md` | Pre-registration record (Turkish): 184 gates from 52 pre-registrations, 51 failed |
+| `docs/makale/on_kayit_kaydi.md` | Pre-registration record (Turkish): 194 gates from 54 pre-registrations, 55 failed |
 | `docs/REPRODUCE.md` | How to recompute every result in the paper, stage by stage |
 | `docs/PREREGISTRATION_GATES.md` | The same record in English: every gate with criterion, result, verdict and record file |
 

@@ -27,7 +27,10 @@ def temizle(t: str) -> str:
 def denetle(yol: str) -> dict:
     m = open(yol, encoding="utf-8").read()
     ozet = temizle(bolum(m, "## Abstract", "## (Giriş"))
-    ana = temizle(bolum(m, "## (Giriş", "## Methods"))
+    if m.index("## Results") > m.index("## Methods"):          # v6: Giriş, Yöntem, Sonuçlar, Tartışma
+        ana = temizle(bolum(m, "## (Giriş", "## Methods") + bolum(m, "## Results", "## Declarations"))
+    else:
+        ana = temizle(bolum(m, "## (Giriş", "## Methods"))
     cumle = [c.strip() for c in re.split(r"(?<=[.!?])\s+(?=[A-Z])", " ".join(ana.split())) if c.strip()]
     uz = [len(c.split()) for c in cumle]
     bas = [c.split()[0].lower() for c in cumle if c.split()]

@@ -7,6 +7,6 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 if __name__ == "__main__":
-    for i in range(1, 7):
+    for i in range(1, 8):
         print(importlib.import_module(f"makale_sekil.sekil_{i}").ciz())
     print(importlib.import_module("makale_sekil.ek_sekil_1").ciz())

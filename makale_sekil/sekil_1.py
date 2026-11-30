@@ -64,7 +64,7 @@ def ciz():
     ax.add_patch(FancyBboxPatch((0.015, 0.02), 0.97, 0.15, boxstyle="round,pad=0.004,rounding_size=0.012",
                                 fc="#f4f3f0", ec="none"))
     ax.text(0.03, 0.14, "Audit trail", fontsize=7, fontweight="bold", va="top")
-    ax.text(0.03, 0.105, "Pre-registered gates (184, 51 failed, all listed) · headline numbers re-read "
+    ax.text(0.03, 0.105, "Pre-registered gates (194, 55 failed, all listed) · headline numbers re-read "
             "from saved outputs\nMajor algorithms implemented a second time in MATLAB · 725 automated tests",
             fontsize=6.2, va="top", color=S.YAZI2)
     _ok(ax, (0.4775, 0.22), (0.4775, 0.165))

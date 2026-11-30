@@ -1,8 +1,9 @@
 """Şekil 2 — Sıfır dünyalar ve sınırları: (a) kanal bloğu karıştırma (örnek, sentetik): geniş bant parazit korunur,
 dağılma süpürmesi bozulur; (b) eşik dünyalarında seçilen eşiğin hiç kullanılmamış denetim dünyalarındaki yanlış alarm hızı,
-beş ön kayıtlı deney (Lovell ağında kapı tutmadı); (c) fiziksel boş: DM yan bant cetveli, Tablo 1'in üç değişkesi, sıfır dünya hızı bandıyla.
+on bir ön kayıtlı test (beş eski deney, 72. dalın taze dünyaları, 73. dalın GBT taraması; Lovell ağında kapı tutmadı); (c) fiziksel boş: DM yan bant cetveli, Tablo 1'in üç değişkesi, sıfır dünya hızı bandıyla.
 Sayılar: data/gercek/dunya/sonuc.json (S3), data/gercek/derin_ag/sonuc.json (S5), data/gercek/ogrenen/sonuc.json (K4),
-data/lovell/sonuc_ek1/sonuc.json (L2 = ek kural E3), data/lovell/ag/sonuc.json (K2), data/gercek/oz_kalibrasyon/F1_cnn.json (Tablo 1).
+data/lovell/sonuc_ek1/sonuc.json (L2 = ek kural E3), data/lovell/ag/sonuc.json (K2), data/standart72/sonuc.json (K1–K4),
+data/bl73/esikler.json (73. dal K1, K2), data/gercek/oz_kalibrasyon/F1_cnn.json (Tablo 1).
 Bağlı: makale_sekil.stil, gercek.dunya, sentetik.fizik."""
 import json
 import os
@@ -46,10 +47,10 @@ def _ornek():
 
 
 def ciz():
-    fig = S.sekil(180, 66)
+    fig = S.sekil(180, 92)
     z, zp, T, f = _ornek()
     for j, (x, bas) in enumerate(((z, "Observed"), (zp, "Null world"))):
-        a = fig.add_axes([0.075 + j * 0.13, 0.2, 0.115, 0.66])
+        a = fig.add_axes([0.075 + j * 0.13, 0.15, 0.115, 0.72])
         a.imshow(x, aspect="auto", cmap="Greys", vmin=-0.6, vmax=1.6, extent=[0, T, f[-1], f[0]], interpolation="nearest")
         a.set_title(bas, fontsize=6.5)
         a.set_xlabel("Time (ms)")
@@ -73,8 +74,16 @@ def ciz():
     sat.append(("Lovell, front end", 2, on_saat, l2["C_esik_ustu"], l2["C_saat"], l2["p"]))
     k2 = _j("lovell", "ag", "sonuc.json")["sinama"]["pA"]
     sat.append(("Lovell, frozen network", k2["K2"]["B_ustu"], k2["esik_saat"], k2["K2"]["C_ustu"], k2["denetim_saat"], k2["K2"]["p"]))
+    s72 = _j("standart72", "sonuc.json")["yontem"]
+    for m, ad in (("N", "network"), ("S", "S/N rule"), ("F_a", "FETCH"), ("H_a", "Heimdall+FETCH")):
+        v = s72[m]["sinama"]
+        sat.append((f"Lovell, fresh: {ad}", v["T_ustu"], v["T_saat"], v["C_ustu"], v["C_saat"], v["p_kalibrasyon"]))
+    e73 = _j("bl73", "esikler.json")
+    for m, ad in (("S", "S/N rule"), ("N", "network")):
+        v = e73[m]
+        sat.append((f"GBT 4–8 GHz: {ad}", v["T_ustu"], v["T_saat"], v["C_ustu"], v["C_saat"], v["p_kalibrasyon"]))
 
-    ax = fig.add_axes([0.545, 0.2, 0.2, 0.62])
+    ax = fig.add_axes([0.56, 0.13, 0.19, 0.76])
     for i, (ad, kb, hb, kc, hc, p) in enumerate(sat):
         y = len(sat) - 1 - i
         for k, h, c, dy, mk in ((kb, hb, S.SOLUK, 0.13, "o"), (kc, hc, S.MOTOR, -0.13, "s")):
@@ -95,10 +104,10 @@ def ciz():
     from matplotlib.lines import Line2D
     ax.legend(handles=[Line2D([], [], color=S.SOLUK, marker="o", ms=3.4, label="Threshold worlds"),
                        Line2D([], [], color=S.MOTOR, marker="s", ms=3.4, label="Unused control worlds")],
-              loc="lower left", bbox_to_anchor=(-0.8, 1.07), ncol=2, fontsize=6)
+              loc="lower left", bbox_to_anchor=(-0.8, 1.03), ncol=2, fontsize=6)
     ax.text(-1.05, 1.02, "b", transform=ax.transAxes, fontsize=9, fontweight="bold", va="bottom")
 
-    a3 = fig.add_axes([0.865, 0.2, 0.115, 0.62])
+    a3 = fig.add_axes([0.865, 0.15, 0.115, 0.72])
     f1 = _j("gercek", "oz_kalibrasyon", "F1_cnn.json")           # Tablo 1 ile aynı kaynak (62. dal, F1)
     b = f1["birlesik"]
     a3.axhspan(b["alt"], b["ust"], color=S.NOTR, alpha=0.35, lw=0)
