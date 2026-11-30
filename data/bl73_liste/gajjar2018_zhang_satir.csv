@@ -1,0 +1,25 @@
+# Gajjar et al. 2018 (ApJ 863, 2) Table 1 bursts identified by their Burst_index in Zhang et al. 2018 table 2 (CC BY 4.0;
+# zhang2018_tablo2.csv). The MJD values of the two tables agree within 0.07 ms for all 21 (checked 30 Nov 2026). Only the
+# labels and this correspondence are stored; arrival times are taken from the Zhang list.
+pulse,zhang_burst_index
+11A,1
+11B,8
+11C,11
+11D,13
+11E,14
+11F,15
+11G,19
+11H,20
+11I,23
+11J,24
+11K,25
+11L,27
+11M,33
+11N,34
+11O,37
+11P,39
+11Q,43
+11R,46
+12A,49
+12B,56
+12C,61

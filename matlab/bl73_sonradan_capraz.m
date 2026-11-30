@@ -68,13 +68,14 @@ c = polyfit(x, y, 1);
 zm = zt + (zn == 2) * ofs;
 e4 = eslesme(zn, zt - polyval(c, zm), A, E, TOL);
 
-% 4) Gajjar ve ark. 2018 Tablo 1 (gun kesri; ATel ile ortak darbelerden dogrusal esleme)
-f = fopen(fullfile(L, 'gajjar2018_tablo1.csv'), 'r'); gf = [];
+% 4) Gajjar ve ark. 2018 Tablo 1'in 21 darbesi: Zhang listesindeki satir numaralari (Burst_index = satir sirasi);
+%    zaman Zhang MJD sutunundan (tablonun kendisi depoda tutulmaz). ATel ile ortak darbelerden dogrusal esleme.
+f = fopen(fullfile(L, 'gajjar2018_zhang_satir.csv'), 'r'); gf = [];
 while true
     s = fgetl(f);
     if ~ischar(s), break; end
     if isempty(s) || s(1) == '#' || strncmp(s, 'pulse', 5), continue; end
-    p = strsplit(s, ','); gf(end + 1) = str2double(p{2}); %#ok<AGROW>
+    p = strsplit(s, ','); gf(end + 1) = mjd(str2double(p{2})); %#ok<AGROW>
 end
 fclose(f);
 gs = (gf - gf(1)) * 86400; tas = sort(ta); gx = []; gy = [];

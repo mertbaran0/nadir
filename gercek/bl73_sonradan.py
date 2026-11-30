@@ -127,9 +127,12 @@ def sonradan(klasor: str | None = None) -> dict:
                            "kayma_egim": a, "kayma_sabit_s": b, "kayma_artik_s": float(artik), "ortak_darbe": len(cift),
                            "duz_her_SN": sum(eslesen(lzd, ileri, None)), "duz_S_esik": sum(eslesen(lzd, ileri, eS)),
                            "duz_N_esik": sum(eslesen(lzd, {k: [r for r in v_ if r["pN"] >= eN] for k, v_ in ileri.items()}, None))}
-    # 3b) Gajjar ve ark. 2018 Tablo 1 (21 darbe; MJD 57991+; aynı 4 sa kayıklık): ATel ile ortak darbelerden doğrusal eşleme
-    G = [r for r in csv.DictReader([x for x in open(os.path.join(LISTE, "gajjar2018_tablo1.csv"), encoding="utf-8")
-                                    if not x.startswith("#")])]
+    # 3b) Gajjar ve ark. 2018 Tablo 1'in 21 darbesi (Zhang satırlarıyla; MJD 57991+; aynı 4 sa kayıklık): ATel ile ortak darbelerden doğrusal eşleme
+    # tablonun kendisi depoda tutulmaz (yeniden dağıtım koşulu belirsiz): 21 darbe Zhang listesindeki satırlarıyla eşlenir
+    zsatir = {r["Burst_index"]: r for r in Z}
+    G = [{"pulse": r["pulse"], "mjd_frac": zsatir[r["zhang_burst_index"]]["Bary_TOA(MJD)"]}
+         for r in csv.DictReader([x for x in open(os.path.join(LISTE, "gajjar2018_zhang_satir.csv"), encoding="utf-8")
+                                  if not x.startswith("#")])]
     gs = np.array([(float(r["mjd_frac"]) - float(G[0]["mjd_frac"])) * 86400 for r in G])
     ta_s = sorted(ta)
     ortak = []

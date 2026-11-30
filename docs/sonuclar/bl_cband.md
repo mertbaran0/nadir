@@ -82,3 +82,7 @@ sonraki aday ATel'in 691.83 s girdisi), 11P (1257.41 s, aday S/N 6.06, eşiğin 
 bir örnek arayla aynı adaya düşer: 15 girdi 14 ayrı aday.
 
 **MATLAB (Gajjar 21 darbe eklendi, 30 Kasım 2026):** `bl73_sonradan_capraz.m` — Gajjar 21 / 19 / 18; öteki sayılar aynı; en büyük fark 1e-17 → **GEÇTİ**.
+
+**Not (30 Kasım 2026, yeniden dağıtım):** Gajjar 2018 Tablo 1 depodan çıkarıldı (`gajjar2018_tablo1.csv` silindi; v1.0.4 ve
+v1.0.5 arşivlerinde var). Yerine `data/bl73_liste/gajjar2018_zhang_satir.csv`: 21 darbenin Zhang listesindeki satır numarası
+(iki tablonun MJD değerleri 21'inde 0.07 ms içinde aynı). Sonuçlar değişmedi (19 / 18 / 19; en büyük fark 7.88 ms).
