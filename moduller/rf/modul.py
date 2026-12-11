@@ -122,7 +122,9 @@ class RFModule(Module):
         return {"tsamp": MetaField(float(h["tsamp"]), FieldStatus.DOCUMENTED, k),
                 "fch1": MetaField(fch1, FieldStatus.DOCUMENTED, k), "foff": MetaField(foff, FieldStatus.DOCUMENTED, k),
                 "nchans": MetaField(n_c, FieldStatus.DOCUMENTED, k),
-                "birim": MetaField(None, FieldStatus.UNKNOWN, "akı birimi kaydedilmemiş")}
+                "birim": MetaField(None, FieldStatus.UNKNOWN, "akı birimi kaydedilmemiş"),
+                **({"source_name": MetaField(str(h["source_name"]), FieldStatus.DOCUMENTED, k)}
+                   if h.get("source_name") else {})}   # 76. dal: A8'in kaynağı kataloğa bağlaması için
 
     def denetle(self, source: str) -> dict:
         """A0 tür profili (45. dal): başlık alanlarını ham veriyle denetler (moduller.rf.denetim). .fil'de okuyucu veriyi

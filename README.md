@@ -52,6 +52,24 @@ python -m venv .venv
 
 Python ≥ 3.12. Long runners use six processes by default. Set `NADIR_SUREC=auto` to use every core, or give a number.
 
+## Run the whole engine with one command
+
+```bash
+python -I -X utf8 gercek/calistir.py <file or folder> --cikti <output folder> [--isci 6] [--fikirsiz]
+```
+
+Every `.fil` file in the input passes through the whole chain in order: type recognition and SHA-256 lock, source link and
+DM window, the core decomposition loop with differential diagnosis (forward data and eight risk null worlds), bright-burst
+mask, chunk noise classes with the frozen false-alarm thresholds, final label, and for unexplained candidates the promotion
+rule and the idea engine (`--fikirsiz` skips the idea engine). Rejected files are listed with their reason, never dropped.
+The output folder gets `rapor.json` (every candidate with its label, class and mask flag) and `rapor.md` (a summary table).
+Finished jobs are written to disk, so an interrupted run resumes where it stopped.
+
+The thresholds and the diagnosis table were calibrated on Lovell data of FRB 20121102A; on any other source or telescope the
+report says so, and the thresholds must not be taken as calibrated there. Heimdall and FETCH are not part of the chain; they
+were run separately on Colab only for the method comparison. On the 31 Lovell files the command takes about 1.5 h with six
+processes and reproduces the chain exam exactly (`docs/sonuclar/calistir.md`; its report is shipped in `data/calistir_lovell/`).
+
 ## Interactive interface (local)
 
 ```bash
@@ -109,4 +127,4 @@ The development history, which also holds private notes, is not public; pre-regi
 `docs/PREREGISTRATION_GATES.md`. In this public copy, short quoted approval messages from the author are replaced by
 "[onay]" (approval); criteria, numbers and results are unchanged.
 
-Released under the MIT licence (`LICENSE`). Archived at Zenodo: [doi:10.5281/zenodo.24607191](https://doi.org/10.5281/zenodo.24607191) (all versions; the paper uses release v1.0.5, doi:10.5281/zenodo.24683168). To cite, see `CITATION.cff`.
+Released under the MIT licence (`LICENSE`). Archived at Zenodo: [doi:10.5281/zenodo.24607191](https://doi.org/10.5281/zenodo.24607191) (all versions; the first submission of the paper used release v1.0.5, doi:10.5281/zenodo.24683168; v1.1.0 adds the whole-engine chain and the one-command entry point). To cite, see `CITATION.cff`.

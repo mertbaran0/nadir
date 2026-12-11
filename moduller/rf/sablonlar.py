@@ -32,13 +32,17 @@ def _sigma(x: np.ndarray) -> np.ndarray:
 
 
 def _hizala_topla(xa: np.ndarray, d: np.ndarray) -> np.ndarray:
-    """out[g, t] = Σ_c xa[c, (t + d[g, c]) mod T]  (d: (nG, nC) tamsayı)."""
+    """out[g, t] = Σ_c xa[c, (t + d[g, c]) mod T]  (d: (nG, nC) tamsayı).
+    80. dal: satırlar 16'lık bloklarla toplanır; blok önbellekte kalır (tam çözünürlükte bellek trafiği ~15 kat azalır).
+    Her öğede kanal toplama sırası eskisiyle aynıdır; sonuç bit bit aynı (testler/test_fikir_motoru.py)."""
     T = xa.shape[1]
     d = np.mod(d, T)
     out = np.zeros((d.shape[0], T))
-    for c in range(xa.shape[0]):
-        pen = np.lib.stride_tricks.sliding_window_view(np.concatenate([xa[c], xa[c]]), T)
-        out += pen[d[:, c]]
+    xx = np.concatenate([xa, xa], 1)
+    for a in range(0, d.shape[0], 16):
+        o = out[a:a + 16]
+        for c in range(xa.shape[0]):
+            o += np.lib.stride_tricks.sliding_window_view(xx[c], T)[d[a:a + 16, c]]
     return out
 
 

@@ -1,0 +1,1271 @@
+{
+ "dosyalar": {
+  "lovell_000": {
+   "yol": "data/lovell/acik\\lovell_000.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "d18f461353fe8d93a20a752ee0d78e15a4565e3e4157dd6582567a78e35f5d16",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 49.8117,
+     "dm": 564.3615489563325,
+     "snr": 16.47284461019695,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [
+    [
+     47.8117,
+     51.8117
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "d18f461353fe8d93a20a752ee0d78e15a4565e3e4157dd6582567a78e35f5d16",
+   "degismedi": true
+  },
+  "lovell_001": {
+   "yol": "data/lovell/acik\\lovell_001.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "d05c3f620ff413e03f090aa508fffbaf842cae9ed417f2a0f5ca61d1fd8daac9",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 56.1462,
+     "dm": 559.529370831417,
+     "snr": 26.48491170022051,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 1,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [
+    [
+     54.1462,
+     58.1462
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "d05c3f620ff413e03f090aa508fffbaf842cae9ed417f2a0f5ca61d1fd8daac9",
+   "degismedi": true
+  },
+  "lovell_002": {
+   "yol": "data/lovell/acik\\lovell_002.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "6a2aff91d65ab8d575962c7ad9d42b2214a3016bc04314c588945bf274e2de4b",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 26.4837,
+     "dm": 564.3615489563325,
+     "snr": 17.683129049786704,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 1,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [
+    [
+     24.4837,
+     28.4837
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "6a2aff91d65ab8d575962c7ad9d42b2214a3016bc04314c588945bf274e2de4b",
+   "degismedi": true
+  },
+  "lovell_003": {
+   "yol": "data/lovell/acik\\lovell_003.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "af00622193c7126e3f546df8d2e6cd4b0333d968737609e126ed44295c92ad14",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 4.2324,
+     "dm": 562.750822914694,
+     "snr": 8.542638208210764,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "af00622193c7126e3f546df8d2e6cd4b0333d968737609e126ed44295c92ad14",
+   "degismedi": true
+  },
+  "lovell_004": {
+   "yol": "data/lovell/acik\\lovell_004.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "8ff777af9c05e75b68fe951280110230fec958331ab4df367393f2d0c344fb50",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 4.757,
+     "dm": 570.8044531228865,
+     "snr": 18.634487481942912,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 2,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    },
+    {
+     "t_s": 2.2548,
+     "dm": 644.8978510382568,
+     "snr": 7.658835646791691,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 2,
+     "h1": false,
+     "gecti": false,
+     "kuresel_gecti": false,
+     "maskeli": false,
+     "etiket": "K3"
+    },
+    {
+     "t_s": 37.9653,
+     "dm": 469.32871249966183,
+     "snr": 7.274850173531056,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 2,
+     "h1": false,
+     "gecti": false,
+     "kuresel_gecti": false,
+     "maskeli": false,
+     "etiket": "K3"
+    }
+   ],
+   "maske": [
+    [
+     2.7569999999999997,
+     6.757
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "8ff777af9c05e75b68fe951280110230fec958331ab4df367393f2d0c344fb50",
+   "degismedi": true
+  },
+  "lovell_005": {
+   "yol": "data/lovell/acik\\lovell_005.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "f8b7269c3cb749bb99cc37969c3178cd46831b59e41744d307397d11aba3c308",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 7.9884,
+     "dm": 527.3834553697313,
+     "snr": 6.072593893744368,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": false,
+     "gecti": false,
+     "kuresel_gecti": false,
+     "maskeli": false,
+     "etiket": "K3"
+    },
+    {
+     "t_s": 22.6979,
+     "dm": 559.3686169225535,
+     "snr": 41.60472002922726,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    },
+    {
+     "t_s": 52.8108,
+     "dm": 516.033881915504,
+     "snr": 6.127987243071576,
+     "kova": "K4_aciklanamayan",
+     "sinif": 1,
+     "h1": false,
+     "gecti": false,
+     "kuresel_gecti": false,
+     "maskeli": false,
+     "etiket": "K4"
+    }
+   ],
+   "maske": [
+    [
+     20.6979,
+     24.6979
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "f8b7269c3cb749bb99cc37969c3178cd46831b59e41744d307397d11aba3c308",
+   "degismedi": true
+  },
+  "lovell_006": {
+   "yol": "data/lovell/acik\\lovell_006.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "72adaa14958cddd76a2dd547759ae7ee977a4d4e64ecf7ef1ac434d01294d87c",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 52.0758,
+     "dm": 559.3686169225535,
+     "snr": 26.621893514472315,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [
+    [
+     50.0758,
+     54.0758
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "72adaa14958cddd76a2dd547759ae7ee977a4d4e64ecf7ef1ac434d01294d87c",
+   "degismedi": true
+  },
+  "lovell_007": {
+   "yol": "data/lovell/acik\\lovell_007.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "3e48f30af73db38974b6853dc74ee12e45b3f577ead14818d64e8dd72f12a375",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 7.8336,
+     "dm": 560.4003963274833,
+     "snr": 11.235957777695829,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "3e48f30af73db38974b6853dc74ee12e45b3f577ead14818d64e8dd72f12a375",
+   "degismedi": true
+  },
+  "lovell_008": {
+   "yol": "data/lovell/acik\\lovell_008.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "72bc26f2bb88188f7c8937a1e1e70b34de176a9866cc9261f20d3a049c11aea4",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 7.8762,
+     "dm": 561.432175732413,
+     "snr": 16.81441807811497,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    },
+    {
+     "t_s": 27.5443,
+     "dm": 583.0995432359377,
+     "snr": 6.1535031130803315,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": false,
+     "gecti": false,
+     "kuresel_gecti": false,
+     "maskeli": false,
+     "etiket": "K3"
+    }
+   ],
+   "maske": [
+    [
+     5.8762,
+     9.8762
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "72bc26f2bb88188f7c8937a1e1e70b34de176a9866cc9261f20d3a049c11aea4",
+   "degismedi": true
+  },
+  "lovell_009": {
+   "yol": "data/lovell/acik\\lovell_009.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "ae5187c9627f8b2bbd44127f505ecd286abc6eda16b7e9799d64555786412501",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 14.3217,
+     "dm": 469.60380869366526,
+     "snr": 6.225011304764305,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 2,
+     "h1": false,
+     "gecti": false,
+     "kuresel_gecti": false,
+     "maskeli": false,
+     "etiket": "K3"
+    },
+    {
+     "t_s": 31.0376,
+     "dm": 560.4003963274833,
+     "snr": 11.692094718305652,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "ae5187c9627f8b2bbd44127f505ecd286abc6eda16b7e9799d64555786412501",
+   "degismedi": true
+  },
+  "lovell_010": {
+   "yol": "data/lovell/acik\\lovell_010.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "e9e6e9ec96260b231b6615994e3988bc5ac58ea42e38f8dabc881d073a625402",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 20.0844,
+     "dm": 560.4003963274833,
+     "snr": 11.938213678129046,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    },
+    {
+     "t_s": 43.0072,
+     "dm": 622.3071606232684,
+     "snr": 6.124592197268498,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": false,
+     "gecti": false,
+     "kuresel_gecti": false,
+     "maskeli": false,
+     "etiket": "K3"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "e9e6e9ec96260b231b6615994e3988bc5ac58ea42e38f8dabc881d073a625402",
+   "degismedi": true
+  },
+  "lovell_011": {
+   "yol": "data/lovell/acik\\lovell_011.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "4ad9dea1844b0829c7fc3ab6da6e0660d7266f176a8d794b73f7caa10ebef638",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 3.2686,
+     "dm": 559.3686169225535,
+     "snr": 8.702669916076857,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "4ad9dea1844b0829c7fc3ab6da6e0660d7266f176a8d794b73f7caa10ebef638",
+   "degismedi": true
+  },
+  "lovell_012": {
+   "yol": "data/lovell/acik\\lovell_012.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "da07aedea3e4ef0e48bf4a673c576e4066f0099fc3ce27bf6b0c255354f5f928",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 13.6604,
+     "dm": 563.4957345422725,
+     "snr": 55.327582044963144,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [
+    [
+     11.6604,
+     15.6604
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "da07aedea3e4ef0e48bf4a673c576e4066f0099fc3ce27bf6b0c255354f5f928",
+   "degismedi": true
+  },
+  "lovell_013": {
+   "yol": "data/lovell/acik\\lovell_013.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "56d3805a6fdbacdfb7d6a3bb0302c419edc8ada849e2bfcd068fdd2ade73506c",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 56.2065,
+     "dm": 563.4957345422725,
+     "snr": 17.877041423905187,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [
+    [
+     54.2065,
+     58.2065
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "56d3805a6fdbacdfb7d6a3bb0302c419edc8ada849e2bfcd068fdd2ade73506c",
+   "degismedi": true
+  },
+  "lovell_014": {
+   "yol": "data/lovell/acik\\lovell_014.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "baa5b37f239a56042f46bae23f75f1439ff43173b82a19cfc5bf72bed1230e33",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 2.4557,
+     "dm": 563.4957345422725,
+     "snr": 56.334134483116344,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 2,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    },
+    {
+     "t_s": 0.0499,
+     "dm": 556.2732787077643,
+     "snr": 6.7094145858138745,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 2,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    },
+    {
+     "t_s": 54.293,
+     "dm": 560.4003963274833,
+     "snr": 40.32407234736571,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [
+    [
+     0.4557000000000002,
+     4.4557
+    ],
+    [
+     52.293,
+     56.293
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "baa5b37f239a56042f46bae23f75f1439ff43173b82a19cfc5bf72bed1230e33",
+   "degismedi": true
+  },
+  "lovell_015": {
+   "yol": "data/lovell/acik\\lovell_015.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "1d5619c057052dd889cfbb9fa79ce1b30e12271e685c9b984ff89cfde024d13e",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 37.7407,
+     "dm": 561.432175732413,
+     "snr": 13.996507179288521,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "1d5619c057052dd889cfbb9fa79ce1b30e12271e685c9b984ff89cfde024d13e",
+   "degismedi": true
+  },
+  "lovell_016": {
+   "yol": "data/lovell/acik\\lovell_016.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "84b781acada73bf4ab16145cead5bba714b8d7ca71ddb99ced2fd1c06d8d6641",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 14.7871,
+     "dm": 559.3686169225535,
+     "snr": 100.2013226064241,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [
+    [
+     12.7871,
+     16.787100000000002
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "84b781acada73bf4ab16145cead5bba714b8d7ca71ddb99ced2fd1c06d8d6641",
+   "degismedi": true
+  },
+  "lovell_017": {
+   "yol": "data/lovell/acik\\lovell_017.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "8b7518486fa1b19730ae40ae52fa6c8c70f2ff44bbdc6bd03e8d425a7627623e",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 35.8107,
+     "dm": 562.4639551373427,
+     "snr": 11.27714458891244,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "8b7518486fa1b19730ae40ae52fa6c8c70f2ff44bbdc6bd03e8d425a7627623e",
+   "degismedi": true
+  },
+  "lovell_018": {
+   "yol": "data/lovell/acik\\lovell_018.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "e691c45ba6b1f031b8246cefcec4a5151dfdc563bf6db2e038bfe526afb83e0c",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 28.6126,
+     "dm": 646.0380869366526,
+     "snr": 6.114479986042826,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": false,
+     "gecti": false,
+     "kuresel_gecti": false,
+     "maskeli": false,
+     "etiket": "K3"
+    },
+    {
+     "t_s": 58.4444,
+     "dm": 560.4003963274833,
+     "snr": 15.821981565731047,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [
+    [
+     56.4444,
+     60.0
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "e691c45ba6b1f031b8246cefcec4a5151dfdc563bf6db2e038bfe526afb83e0c",
+   "degismedi": true
+  },
+  "lovell_019": {
+   "yol": "data/lovell/acik\\lovell_019.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "aeff68a03fd9464e00d611fff7951bbf903156da15dd3bf0a0818ee0bb91cc37",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 17.548,
+     "dm": 562.4639551373427,
+     "snr": 8.277331403380849,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    },
+    {
+     "t_s": 53.3583,
+     "dm": 557.305058112694,
+     "snr": 7.270167495114465,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 2,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "aeff68a03fd9464e00d611fff7951bbf903156da15dd3bf0a0818ee0bb91cc37",
+   "degismedi": true
+  },
+  "lovell_020": {
+   "yol": "data/lovell/acik\\lovell_020.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "0cb780e809be8fba3b6bed20d6e181faf2f9757c27d35529b16022cb2d89345d",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 11.3226,
+     "dm": 469.60380869366526,
+     "snr": 6.518855533851271,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": false,
+     "gecti": false,
+     "kuresel_gecti": false,
+     "maskeli": false,
+     "etiket": "K3"
+    },
+    {
+     "t_s": 17.0442,
+     "dm": 558.3368375176237,
+     "snr": 7.508696468700292,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "0cb780e809be8fba3b6bed20d6e181faf2f9757c27d35529b16022cb2d89345d",
+   "degismedi": true
+  },
+  "lovell_021": {
+   "yol": "data/lovell/acik\\lovell_021.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "2f79c6c6039a6ceee6c22b20f301f0d39f721721999884ee315867f880484e5f",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 5.257,
+     "dm": 561.432175732413,
+     "snr": 7.4777053230821915,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "2f79c6c6039a6ceee6c22b20f301f0d39f721721999884ee315867f880484e5f",
+   "degismedi": true
+  },
+  "lovell_022": {
+   "yol": "data/lovell/acik\\lovell_022.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "91f43c30e950595542564dbeeedda517214c354a07af1ffe9fbc95a1856d053b",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 13.5444,
+     "dm": 566.5910727570617,
+     "snr": 108.85466950574701,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [
+    [
+     11.5444,
+     15.5444
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "91f43c30e950595542564dbeeedda517214c354a07af1ffe9fbc95a1856d053b",
+   "degismedi": true
+  },
+  "lovell_023": {
+   "yol": "data/lovell/acik\\lovell_023.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "55bbe08612bdb4d4b0addbee83b6b768d13502008c7b36e559a84720abae0402",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 39.5942,
+     "dm": 560.4003963274833,
+     "snr": 46.132578507685196,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [
+    [
+     37.5942,
+     41.5942
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "55bbe08612bdb4d4b0addbee83b6b768d13502008c7b36e559a84720abae0402",
+   "degismedi": true
+  },
+  "lovell_024": {
+   "yol": "data/lovell/acik\\lovell_024.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "c4fdfd8a9512ef447ac6b2a39156ea96efdc89701f9273bc61b969ee1cc857d3",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 9.4088,
+     "dm": 564.5275139472024,
+     "snr": 24.178456804060076,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    },
+    {
+     "t_s": 23.2896,
+     "dm": 626.4342782429874,
+     "snr": 6.0707587475625076,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 1,
+     "h1": false,
+     "gecti": false,
+     "kuresel_gecti": false,
+     "maskeli": false,
+     "etiket": "K3"
+    }
+   ],
+   "maske": [
+    [
+     7.408799999999999,
+     11.4088
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "c4fdfd8a9512ef447ac6b2a39156ea96efdc89701f9273bc61b969ee1cc857d3",
+   "degismedi": true
+  },
+  "lovell_025": {
+   "yol": "data/lovell/acik\\lovell_025.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "3c96abb6f4dfed4c318a870f66ef9051a6a8c20550ff15b3d76d630e7d04e3ff",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 8.8362,
+     "dm": 567.6228521619915,
+     "snr": 25.319509976623504,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    },
+    {
+     "t_s": 55.0295,
+     "dm": 623.3389400281981,
+     "snr": 6.167243521842266,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 2,
+     "h1": false,
+     "gecti": false,
+     "kuresel_gecti": false,
+     "maskeli": false,
+     "etiket": "K3"
+    }
+   ],
+   "maske": [
+    [
+     6.8362,
+     10.8362
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "3c96abb6f4dfed4c318a870f66ef9051a6a8c20550ff15b3d76d630e7d04e3ff",
+   "degismedi": true
+  },
+  "lovell_026": {
+   "yol": "data/lovell/acik\\lovell_026.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "badd5022145c3ec4ea72c467b611e9b76bc91c5186ca66518b526b86dadc7d54",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 28.0105,
+     "dm": 561.432175732413,
+     "snr": 28.462711845567412,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": true,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [
+    [
+     26.0105,
+     30.0105
+    ]
+   ],
+   "sure_s": 60.0,
+   "sha256_sonra": "badd5022145c3ec4ea72c467b611e9b76bc91c5186ca66518b526b86dadc7d54",
+   "degismedi": true
+  },
+  "lovell_027": {
+   "yol": "data/lovell/acik\\lovell_027.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "8bbd2a1ed9df8a927f7583f9f2a8c3febb9e8db84bdf1d8c8a4317407db5abe1",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 26.5582,
+     "dm": 456.1906764295785,
+     "snr": 6.655084796064424,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 2,
+     "h1": false,
+     "gecti": false,
+     "kuresel_gecti": false,
+     "maskeli": false,
+     "etiket": "K3"
+    },
+    {
+     "t_s": 52.6779,
+     "dm": 562.4639551373427,
+     "snr": 11.63156657673901,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "8bbd2a1ed9df8a927f7583f9f2a8c3febb9e8db84bdf1d8c8a4317407db5abe1",
+   "degismedi": true
+  },
+  "lovell_028": {
+   "yol": "data/lovell/acik\\lovell_028.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "6f3de16730eceb76fb940b260d62635a28c65893118cadc84a75e1f5147ea552",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 21.8922,
+     "dm": 562.4639551373427,
+     "snr": 14.986361295035097,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 1,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "6f3de16730eceb76fb940b260d62635a28c65893118cadc84a75e1f5147ea552",
+   "degismedi": true
+  },
+  "lovell_029": {
+   "yol": "data/lovell/acik\\lovell_029.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "26a13d1f75cc1e4320821c8f2ea75041f79abedb3d4be7beadec3cba61d6204e",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 5.5584,
+     "dm": 560.4003963274833,
+     "snr": 8.546845402294942,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "26a13d1f75cc1e4320821c8f2ea75041f79abedb3d4be7beadec3cba61d6204e",
+   "degismedi": true
+  },
+  "lovell_030": {
+   "yol": "data/lovell/acik\\lovell_030.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "sha256_once": "5f1b1eec32d561f48521eda5e53b31b521eaa2c4f581237d2eacd34ba5f48e82",
+   "kaynak": "FRB 121102",
+   "bag_durum": "eslesme",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "kol": "Y_E",
+   "adaylar": [
+    {
+     "t_s": 49.2215,
+     "dm": 563.4957345422725,
+     "snr": 7.778551424834718,
+     "kova": "K3_yorumlandi_sinanmadi",
+     "sinif": 0,
+     "h1": true,
+     "gecti": true,
+     "kuresel_gecti": true,
+     "maskeli": false,
+     "etiket": "tespit"
+    }
+   ],
+   "maske": [],
+   "sure_s": 60.0,
+   "sha256_sonra": "5f1b1eec32d561f48521eda5e53b31b521eaa2c4f581237d2eacd34ba5f48e82",
+   "degismedi": true
+  }
+ },
+ "uyari": [],
+ "k4": 1,
+ "terfi_onerileri": [],
+ "fikir": [
+  {
+   "dosya": "lovell_005",
+   "t_s": 52.8108,
+   "karar": null,
+   "kapilar": [
+    {
+     "sablon": "T1+",
+     "kabul": false,
+     "p": 0.5432098765432098,
+     "kazanc": 230.5087078793099
+    },
+    {
+     "sablon": "T1-",
+     "kabul": false,
+     "p": 0.2222222222222222,
+     "kazanc": 370.3727702323369
+    },
+    {
+     "sablon": "T2",
+     "kabul": false,
+     "p": 0.9876543209876543,
+     "kazanc": 72.74621606340926
+    },
+    {
+     "sablon": "T3",
+     "kabul": false,
+     "p": 0.037037037037037035,
+     "kazanc": 148.09076363407388
+    }
+   ]
+  }
+ ],
+ "korunum_en_buyuk": 1.4210854715202004e-14
+}

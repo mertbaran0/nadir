@@ -159,3 +159,16 @@ def test_44b_dil_istegi_kor():
     assert "ters" not in metin_ and "dizi" not in metin_ and '"p"' not in metin_
     assert sorted(anahtar.values()) == [1, 2, 3] and len(istek["bolgeler"]) == 3
     assert set(istek["bolgeler"][0]["uydurmalar"]) == {"T1+", "T1-", "T2", "T3"}
+
+
+def test_hizala_topla_bloklu_tanimla_ayni():
+    """80. dal hızlandırması: bloklu toplama, tanım out[g, t] = Σ_c xa[c, (t + d[g, c]) mod T] ile bit bit aynı."""
+    from moduller.rf.sablonlar import _hizala_topla
+    rng = np.random.default_rng(3)
+    xa = rng.normal(size=(7, 50))
+    d = rng.integers(-60, 120, size=(37, 7))           # blok boyunun katı olmayan satır sayısı, negatif ve taşan gecikme
+    ref = np.zeros((37, 50))
+    for c in range(7):                                  # tanımın kanal sırası (toplama sırası aynı)
+        for g in range(37):
+            ref[g] += xa[c, (np.arange(50) + d[g, c]) % 50]
+    assert np.array_equal(_hizala_topla(xa, d), ref)

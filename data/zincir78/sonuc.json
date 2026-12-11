@@ -1,0 +1,217 @@
+{
+ "bloklar": {
+  "0": 198,
+  "1": 37,
+  "2": 13
+ },
+ "kol": {
+  "Y_E": {
+   "kullan": "yonetici",
+   "esik": [
+    6.178263654112851,
+    7.2779534174612674,
+    6.027093945589774
+   ],
+   "izin_sinif": [
+    2,
+    0,
+    1
+   ],
+   "izin": 3,
+   "kuresel_esik": 6.4167125813101835,
+   "hedef_bulunan": 117,
+   "hedef_kuresel": 114,
+   "T_ustu": 3,
+   "C_ustu": 2,
+   "p_kalibrasyon": 1.0,
+   "bulunan": 24,
+   "_bul": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "T_ustu_kuresel": 3,
+   "C_ustu_kuresel": 2,
+   "p_kuresel": 1.0,
+   "bulunan_kuresel": 24,
+   "_bul_kuresel": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "n": 24,
+   "sinif_arka": [
+    13,
+    2,
+    2
+   ],
+   "ayri_n": 705,
+   "ayri_yonetici": 104,
+   "ayri_kuresel": 103,
+   "ayri_yalniz_yonetici": 2,
+   "ayri_yalniz_kuresel": 1,
+   "ayri_P": 0.5,
+   "hedef_n": [
+    95,
+    20,
+    6
+   ]
+  },
+  "Y_S": {
+   "kullan": "yonetici",
+   "esik": [
+    6.844648520879077,
+    6.884923894399079,
+    8.68827329820923
+   ],
+   "izin_sinif": [
+    2,
+    1,
+    0
+   ],
+   "izin": 3,
+   "kuresel_esik": 7.6884938029322365,
+   "hedef_bulunan": 654,
+   "hedef_kuresel": 618,
+   "T_ustu": 3,
+   "C_ustu": 3,
+   "p_kalibrasyon": 0.40740740740740744,
+   "bulunan": 24,
+   "_bul": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "T_ustu_kuresel": 3,
+   "C_ustu_kuresel": 3,
+   "p_kuresel": 0.40740740740740744,
+   "bulunan_kuresel": 22,
+   "_bul_kuresel": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "n": 24,
+   "sinif_arka": [
+    57,
+    33,
+    64
+   ],
+   "ayri_n": 705,
+   "ayri_yonetici": 658,
+   "ayri_kuresel": 596,
+   "ayri_yalniz_yonetici": 63,
+   "ayri_yalniz_kuresel": 1,
+   "ayri_P": 3.5236570605778894e-18,
+   "hedef_n": [
+    568,
+    107,
+    33
+   ]
+  }
+ },
+ "kapilar": {
+  "Y1": {
+   "P_E": 1.0,
+   "P_S": 0.40740740740740744,
+   "karar": "TUTTU"
+  },
+  "Y2": {
+   "kaybedilen": {
+    "Y_E": 0,
+    "Y_S": 0
+   },
+   "karar": "TUTTU"
+  },
+  "Y3": {
+   "yalniz_yonetici": 63,
+   "yalniz_kuresel": 1,
+   "P": 3.5236570605778894e-18,
+   "karar": "TUTTU"
+  }
+ }
+}

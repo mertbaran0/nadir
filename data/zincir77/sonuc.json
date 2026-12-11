@@ -1,0 +1,773 @@
+{
+ "baglama": {
+  "57473_72564_J0532+3305_000009.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57611_38898_J0532+3305_000003.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57625_19751_J0532+3305_000026.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57625_19751_J0532+3305_000027.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57636_41276_J0532+3305_000017.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57758_12646_J0532+3305_000023.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57762_12049_J0532+3305_000022.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57763_82789_J0532+3305_000025.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57768_12810_J0532+3305_000016.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57769_11933_J0532+3305_000007.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57771_81394_J0532+3305_000018.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57771_81394_J0532+3305_000024.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57779_81277_J0532+3305_000024.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57779_83157_J0532+3305_000022.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57781_65987_J0532+3305_000010.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57785_83521_J0532+3305_000009.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57787_70688_J0532+3305_000005.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57787_72568_J0532+3305_000007.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57791_81089_J0532+3305_000005.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57791_81089_J0532+3305_000011.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57797_79331_J0532+3305_000012.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57797_79331_J0532+3305_000017.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57798_73718_J0532+3305_000027.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57805_81359_J0532+3305_000025.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57821_66823_J0532+3305_000017.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57821_66823_J0532+3305_000023.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57826_71672_J0532+3305_000017.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57826_71672_J0532+3305_000023.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57826_73552_J0532+3305_000000.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57826_73552_J0532+3305_000015.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  },
+  "57826_73552_J0532+3305_000021.fil": {
+   "durum": "eslesme",
+   "kaynak": "FRB 121102",
+   "en_yakin": "FRB 121102",
+   "ayrim_yay_dk": 0.8215074065848752,
+   "yaricap_yay_dk": 6.0,
+   "koken": {
+    "ad": "NADIR RF kaynak tablosu",
+    "surum": "77",
+    "adres": "moduller/rf/kaynaklar.py",
+    "guven": "belgelenmis",
+    "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+   },
+   "ra": 82.99166666666666,
+   "dec": 33.13444444444444,
+   "baslik_adi": "J0532+3305",
+   "pencere": [
+    550.1476287175328,
+    582.0922712824671
+   ],
+   "delta": 2.289371282467216
+  }
+ },
+ "tuzak": {
+  "durum": "yeni",
+  "kaynak": null,
+  "en_yakin": "FRB 121102",
+  "ayrim_yay_dk": 59.19184595526324,
+  "yaricap_yay_dk": 6.0,
+  "koken": {
+   "ad": "NADIR RF kaynak tablosu",
+   "surum": "77",
+   "adres": "moduller/rf/kaynaklar.py",
+   "guven": "belgelenmis",
+   "sha256": "65e3f822782fd12957e98f47491a3962ddaf2dc9289454b1eb498b30c8eeefe4"
+  },
+  "ra": 82.99166666666666,
+  "dec": 34.13444444444444,
+  "baslik_adi": "J0532+3305",
+  "pencere": null,
+  "delta": null
+ },
+ "pencere": [
+  550.1476287175328,
+  582.0922712824671
+ ],
+ "delta": 2.289371282467216,
+ "n_katalog": 133,
+ "n_hata": 1413,
+ "E_oto": {
+  "esik": 6.4167125813101835,
+  "T_ustu": 3,
+  "C_ustu": 2,
+  "T_saat": 3.9743208888888892,
+  "C_saat": 1.9871604444444446,
+  "p_kalibrasyon": 1.0,
+  "bulunan": 24,
+  "n": 24,
+  "_bul": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "uygun": 58
+ },
+ "kimlik_degisen": 26,
+ "n_satir": 321,
+ "kapilar": {
+  "B1": {
+   "bagli": 31,
+   "n": 31,
+   "ayrim_en_buyuk": 0.8215074065848752,
+   "karar": "TUTTU"
+  },
+  "B2": {
+   "tuzak_durum": "yeni",
+   "pencere": null,
+   "karar": "TUTTU"
+  },
+  "B3": {
+   "P": 1.0,
+   "karar": "TUTTU"
+  },
+  "B4": {
+   "bulunan": 24,
+   "n": 24,
+   "karar": "TUTTU"
+  }
+ }
+}

@@ -19,17 +19,17 @@ Sözleşme: `cekirdek/modul_arayuzu.py`.
 
 | Aşama | Ne yapar (sade dille) | Dosya | Durum |
 |---|---|---|---|
-| **A0** Tanıma | Tüm modüllere "bu veri senin mi?" diye sorar. Skor düşükse ya da iki modül berabereyse tahmin etmez, "bilinmiyor" der. Eksik parçalı modülü hiç kabul etmez. | `cekirdek/kayit_defteri.py`; RF tanıyıcısı `moduller/rf/modul.py` | yazıldı (kural tabanlı; yapay zekâ 6. dalda) |
+| **A0** Tanıma | Tüm modüllere "bu veri senin mi?" diye sorar. Skor düşükse ya da iki modül berabereyse tahmin etmez, "bilinmiyor" der. Eksik parçalı modülü hiç kabul etmez. | `cekirdek/kayit_defteri.py`, `moduller/kayit.py` (54. dal), `cekirdek/tur_profili.py` (45. dal) | yazıldı ve sınandı; motor yoluna bağlanması 76. dal |
 | **A1** Güvenli kopya | Veriyi bir "zarfa" koyar: kopyasını alıp kilitler, SHA-256 özetini çıkarır. Her meta alanı doğrulanmış / belgelenmiş / bilinmiyor / çelişkili diye etiketlenir; bilinmeyen tahmin edilmez. Sensörün önceden kaybettikleri ayrı kaydedilir. | `cekirdek/zarf.py` | yazıldı |
-| **A2** Karar yöneticisi | Hangi ayrıştırma yolunun çalışacağına yapay zekâ karar verir. Şimdilik modülün verdiği sırayla tüm ayrıştırıcılar denenir. | — | yazılmadı (6b dalı) |
+| **A2** Karar yöneticisi | Veri parçalarını risk sınıfına (yeşil/sarı/kırmızı) ayırır, yanlış alarm bütçesini sınıflara dağıtır; gerekmiyorsa küresel eşikte kalır. | `cekirdek/yonetici.py`, `gercek/yonetici_frb.py` | yazıldı (56. dal, 3/3 kapı); motor yoluna henüz bağlı değil |
 | **A3** Adım adım ayrıştırma | Önce bloklarda yerel olaylar, sonra tüm veride küresel olaylar çıkarılır. Her adımdan sonra 6 korunum denetimi; geçmeyen adım geri alınır. Bütçe ve durma kuralı gürültüden desen uydurmayı sınırlar. | `cekirdek/dongu.py`, `cekirdek/korunum.py`, `cekirdek/bloklama.py`; RF ayrıştırıcıları `moduller/rf/ayristiricilar/` | yazıldı |
 | **A4** İmza taraması | Her bileşen için imzalar üzerinde olasılık dağılımı; "BİLİNMİYOR" her zaman yarışır. Adaylar iki eksenli kovalara (güven × sınanma) yerleşir, hiçbiri silinmez. | `cekirdek/puanlayici.py` (`OgrenenPuanlayici`, `BirlesikPuanlayici`), `cekirdek/ogrenme.py`, `moduller/rf/ozellikler.py`, `cekirdek/kovalar.py`, `gercek/ogrenen_puanlayici.py` | öğrenen puanlayıcı yazıldı (7. dal, sentetikte); 23. dalda FRB adaylarının gerçek özellikleriyle eğitildi (katalog = gerçek, sıfır dünya = yanlış) ve kural tabanlıyla birleştirildi: kural türü söyler, öğrenen "FRB / yanlış alarm / BİLİNMİYOR" olasılığını verir; kova kararı aday / bilinen / BİLİNMİYOR. Ön kayıtlı 4 sınama tuttu, kazanç tek günden geliyor (`docs/sonuclar/ogrenen_puanlayici.md`) |
-| **A5** Hipotez üreteci | Açıklanamayanlar için aday açıklamalar üretir. | — (şimdilik hipotez listesi elle verilir: `gercek/hipotez_frb.py`) | yazılmadı |
+| **A5** Hipotez üreteci | Açıklanamayanlar için aday açıklamalar üretir. | `cekirdek/fikir.py`, `moduller/rf/sablonlar.py` (fikir = çalıştırılabilir şablon) | yazıldı (44. dal; 44c'de 4/4 kapı); zincire bağlandı (80. dal) |
 | **A6** Hipotez testleri | Hipotezlerin öngörülerini veriyle sınar: en bilgili testi seçer, olasılıkları günceller, tutmayanı eler. | `cekirdek/hipotez.py`, `gercek/hipotez_frb.py` | yazıldı (21. dal; FRB'de keşif) |
-| **A7** Örüntü analizi | Açıklanamayanları kümeler, diğer gözlemlerle karşılaştırır. | — | yazılmadı |
-| **A8** Bilgi bağlama | Eksik imza/katalog bilgisini kaynak ve güven düzeyiyle dışarıdan getirir. | — | yazılmadı |
+| **A7** Örüntü analizi | Açıklanamayanları (K4) bağımsız gözlemler arasında kümeler; bilinmeyen dedektörü alışılmadığı ölçer. | `cekirdek/terfi.py`, `cekirdek/bilinmeyen.py`, `cekirdek/kalinti_muayene.py` | yazıldı (42., 46b., bilinmeyen dalları); motor yoluna henüz bağlı değil |
+| **A8** Bilgi bağlama | Adayları kataloğa köken kaydıyla bağlar (eşleşme / uyuşmazlık / yeni / kaçırılan / çelişkili). | `cekirdek/katalog_bag.py` | yazıldı (45. dal, 6/7 kapı); motor yoluna henüz bağlı değil |
 | **A9** Arayüz ve rapor | Ayrıştırma haritası, kovalar, kararların gerekçesi; canlı tarama. | `cekirdek/gunluk.py`, `arayuz/` | yazıldı (20.–22. dallar; yerel) |
-| **A10** Geri besleme | Doğrulanan yeni imzalar insan onayıyla kitaplığa girer. Kitaplık sürümü değişince adaylar yeniden puanlanır. | `cekirdek/kovalar.py` (`rescore`) | yalnız yeniden puanlama yazıldı |
+| **A10** Geri besleme | Doğrulanan yeni imzalar insan onayıyla kitaplığa girer. Kitaplık sürümü değişince adaylar yeniden puanlanır. | `cekirdek/kovalar.py` (`rescore`), `cekirdek/terfi.py` (terfi önerisi, insan onayı) | yazıldı (46b. dal, 4/5 kapı); motor yoluna henüz bağlı değil |
 
 ## Korunum: "veri kaybetmeden" nasıl sağlanıyor?
 
@@ -839,3 +839,139 @@ sıfır dünyalarda (d33–d40) aynı kuralla koyup, öteki taze dünyalarda (d4
   kapıları K1–K4 tuttu; "ağ daha çok bulur" kapıları G1–G3 tutmadı. Ağın eşiği taze dünyalarda 0.71'den 0.98'e çıktı.
 - Ders: Lovell'de motorun asıl katkısı ağ değil, ön uç (temizlik); standart araçlar o temizliğin üstüne konunca en iyisi.
 - MATLAB: `py -I -X utf8 gercek/standart_72.py matlab` → `matlab/standart72_capraz.m` — GEÇTİ (fark 1.7e-16). Belge: `docs/sonuclar/standart_araclar.md`.
+
+## 75a. dal — Bütün motor sınavı — `gercek/tam_motor_75.py`
+
+**Tek cümle:** Motorun bütün parçalarını (çekirdek döngüsü, korunum, BİLİNMİYOR yarışı, kovalar, ayırıcı tanı) birlikte,
+72. daldaki taze dünyalarda ve aynı eşit yanlış alarm kuralıyla 24 Lovell darbesinde sınamak.
+
+- Benzetme: parçaları tek tek denenmiş bir arabayı ilk kez bütün olarak aynı pistte koşturmak.
+- Ön kayıt: `docs/superpowers/specs/2026-12-09-tam-motor-75-onkayit.md`. Tanı tablosu yalnız "on" grubundan (sınama darbeleri girmez).
+- Komutlar: `tara` (403 iş, iş başına diske), `topla` (ağ puanı), `degerlendir` (K, C_E, C_EN, G1, G2), `matlab`.
+- Sonuç (10 Aralık): korunum 3224 parçada tuttu (2.8e-14); kalibrasyon tuttu; bütün motor 24/24 (G1 tuttu); tanıdan geçen
+  ağ 24/24, ağın kaçırdığı 5 darbeyi kurtardı (G2 tuttu, P = 0.031).
+- Ders: kazanç tanının kimlik testinden, yani kaynağın bilinen DM'inden geliyor (tanı kararı DM penceresiyle 321/321 aynı).
+  Bilinen kaynak izlemede işe yarar; kör aramada bu kazanç yoktur. Belge: `docs/sonuclar/tam_motor.md`.
+- MATLAB: `py -I -X utf8 gercek/tam_motor_75.py matlab` → `matlab/tam_motor75_capraz.m` — GEÇTİ (fark 2.2e-16).
+
+## 75b. dal — Kör bütün motor ve ağın ince ayarı — `gercek/kor_motor_75b.py`, `colab/ince_ayar_75b.py`
+
+**Tek cümle:** 75a'daki bütün motoru kaynağın DM'ini bilmeden (tanıdan kimlik testi çıkarılmış) aynı kuralla sınamak ve
+ağı motorun kendi temizlediği resimlerle (d25–d32 dünyaları + motor yolundan eklenmiş darbeler) ince ayarlamak.
+
+- Benzetme: aranan kişinin fotoğrafı olmadan kalabalıkta onu bulmaya çalışmak.
+- Ön kayıt: `docs/superpowers/specs/2026-12-10-kor-motor-75b-onkayit.md`. Komutlar: `tara` (899 iş), `egitim`, `degerlendir`, `matlab`.
+  İnce ayar `colab/ince_ayar_75b.py` (Colab'da ya da bilgisayarda; burada CPU'da 25 saniye).
+- Sonuç (10 Aralık): 75a tutarlılığı tuttu (24/24); korunum ve kalibrasyon tuttu. Kör tanı 18/24 (G1 tutmadı); ince ayarlı ağ
+  da 18/24 (G2, G3 tutmadı). Tanısız S/N 22/24.
+- Ders: kayıp tanıda; kimlik testi olmadan kalan testler darbeyi girişimden ayıramıyor, ağ yalnız tanının bıraktığını sıralıyor.
+  Kör aramada tanı süzgeç değil etiket olmalı. Belge: `docs/sonuclar/kor_motor.md`.
+- MATLAB: `py -I -X utf8 gercek/kor_motor_75b.py matlab` → `matlab/kor_motor75b_capraz.m` — GEÇTİ (fark 2.2e-16).
+
+## 76. dal — Zincir adım 1: A0 + A1 motor yolunun başında — `gercek/zincir_bas.py`
+
+**Tek cümle:** Dosya motora girmeden önce tanınır, başlığı veriyle denetlenir, okuyucunun geometrisi başlıkla
+karşılaştırılır ve orijinalin SHA-256 kilidi işten önce ve sonra alınır. Tanınmayan ya da çelişkili dosya işlenmez.
+
+- Benzetme: hastaneye giren hastanın önce kimliğine bakılır, dosyasındaki bilgiler kendisiyle karşılaştırılır. Tutmazsa
+  ameliyathaneye alınmaz.
+- Ön kayıt: `docs/superpowers/specs/2026-12-10-zincir-a0-onkayit.md`. Aşama tablosundaki eski "yazılmadı" satırları bu
+  dalda düzeltildi: A2, A5, A7, A8 ve A10 ayrı dallarda yazılmıştı. Eksik olan, hepsinin tek bir yolda bağlanmasıydı.
+- Sonuç (10 Aralık): 5/5 kapı tuttu.
+  - 31/31 dosya tanındı, çelişkisiz çıktı ve orijinallerine dokunulmadı.
+  - Adaylar 75a ile birebir aynı.
+  - 3/3 tuzak reddedildi. Bozuk kanal sayısında denetim doğru değeri (800) veriden buldu.
+- Belge: `docs/sonuclar/zincir_bas.md`.
+- MATLAB: `matlab/zincir76_capraz.m` — GEÇTİ (bağıl fark 2.3e-11).
+
+## 77. dal — Zincir adım 2: A8 kaynak bağlama — `moduller/rf/kaynaklar.py`, `gercek/zincir_a8.py`
+
+**Tek cümle:** Başlıktaki gökyüzü konumu bilinen kaynaklar tablosuna bağlanır. Bağlanan kaynağın DM penceresi başka
+teleskobun darbe kataloğundan ve motorun kendi DM ölçüm hatasından hesaplanır. Böylece 75a'da elle verilen bilgi
+zincirden gelir.
+
+- Benzetme: hastanın adresine bakıp aile hekiminin dosyasını çekmek. Dosya yoksa tahmin yürütülmez, muayene sıfırdan yapılır.
+- Sonuç (11 Aralık gecesi): 4/4 kapı tuttu.
+  - 31/31 dosya bağlandı; tuzak bağlanmadı.
+  - Pencere 550.1–582.1 (elle verilen 540–600'den dar); darbeler yine 24/24.
+- Belge: `docs/sonuclar/zincir_a8.md`. MATLAB: `matlab/zincir77_capraz.m` — GEÇTİ.
+
+## 78. dal — Zincir adım 3: A2 yönetici motor yolunda — `gercek/zincir_a2.py`
+
+**Tek cümle:** 56. dalın triyaj yöneticisi değiştirilmeden Lovell zincirine bağlandı. 8 saniyelik bloklar sıfır dünyalardaki
+aday yoğunluğuna göre yeşil, sarı ya da kırmızı oluyor. Saatte 1 yanlış alarm bütçesi sınıflara, eklenen darbeleri en çok
+yakalayacak biçimde dağıtılıyor.
+
+- Benzetme: acil serviste sakin saatte daha dikkatli bakmak, kalabalık saatte temkinli olmak.
+- Sonuç (11 Aralık gecesi): 3/3 kapı tuttu.
+  - Kör modda 24/24 buldu; küresel eşik 22/24'te kalıyordu.
+  - Ayrı tutulan eklemelerde 63'e karşı 1 kazanç; zarar yok; kalibrasyon tuttu.
+- Ders: motor kaynağın DM'ini bilmeden de bütün darbeleri buldu. Kazanç sakin dakikalarda duyarlı olmaktan geliyor.
+- Belge: `docs/sonuclar/zincir_a2.md`. MATLAB: `matlab/zincir78_capraz.m` — GEÇTİ.
+
+## 79. dal — Zincir adım 4: A7 + A10, açıklanamayanlar — `gercek/zincir_a7a10.py`
+
+**Tek cümle:** Zincirin açıklayamadığı (K4) adayların biçimleri dosyalar arasında kümelenir. Aynı biçim en az 5 ayrı
+gözlemde tekrarlarsa "yeni şablon önerisi" çıkar; bu öneri insan onayı ister.
+
+- Benzetme: tanınmayan bir kuş sesi beş ayrı ormanda aynı melodiyle duyulursa rehbere yeni tür eklemeyi önermek.
+- Sonuç (11 Aralık gecesi): 3/3 kapı tuttu.
+  - Sıfır dünyalarda öneri yok.
+  - İleri veride yalnız 1 açıklanamayan aday var; sıfır dünyalardan beklenen 3.5'ten az.
+  - Uyarı: kapılar zayıf (s0 yüksek, d0 ızgara tavanında); pozitif denetim yalnız sentetikte (46b).
+- Belge: `docs/sonuclar/zincir_a7a10.md`. MATLAB: `matlab/zincir79_capraz.m` — GEÇTİ.
+
+## 80. dal — Zincir adım 5: A5 fikir motoru, açıklanamayan bölgelerde — `gercek/zincir_a5.py`
+
+**Tek cümle:** Zincirin açıklayamadığı her bölgeye dört şablon (pozitif DM, negatif DM, ton, periyot) uydurulur. Bir şablon
+ancak 80 sıfır dünyanın hepsinden daha iyi uyuyorsa kabul edilir. Kabul edilen şablon bir hipotezdir, bulgu değildir.
+
+- Benzetme: tanınmayan bir sese dört olası açıklamanın her birini denemek; bir açıklama ancak sessiz kayıtların hepsinde
+  daha kötü uyuyorsa "aday" sayılır.
+- Ana analiz 64 kanal grubunda yapıldı (44c'nin doğrulama ayarı). Tam çözünürlük sağlamlık denetimi de yapıldı (4 bölge).
+- Sonuç (11 Aralık): F1–F3 tuttu.
+  - Sıfır bölgelerde 1/48 yanlış kabul.
+  - Pozitif denetimde 17/20 doğru.
+  - İleri bölgede hiçbir şablon kabul edilmedi.
+  - F4: tam çözünürlükte 16/16 aynı karar (hepsi "kabul yok"; zayıf kapı).
+- Belge: `docs/sonuclar/zincir_a5.md`. MATLAB: `matlab/zincir80_capraz.m` — GEÇTİ.
+
+## 81. dal — Bütün zincir sınavı — `gercek/zincir_sinav.py`
+
+**Tek cümle:** Bütün zincir tek komutla ve donmuş parametrelerle, hiçbir parametresinin görmediği 8 taze dünyada çalıştırıldı.
+Yanlış alarm oranı ve yöneticinin kazancı yeniden sınandı.
+
+- Benzetme: Ayarları kilitlenmiş bir cihazı hiç görmediği bir odada denemek.
+- Sonuç (11 Aralık): 7/7 kapı tuttu.
+  - Yöneticinin kazancı taze verilerde tekrarlandı (62'ye 4).
+  - Taze dünyalarda Y_E aşımı T'deki 3'e karşı 9; kapı tuttu ama bu bir sınırlama olarak yazıldı.
+  - A5 taze K4 bölgelerinde 3/24 kabul verdi; bu, beklenen orana uyuyor.
+- Belge: `docs/sonuclar/zincir_sinav.md`. MATLAB: `matlab/zincir81_capraz.m` — GEÇTİ.
+
+
+## Tek komutla çalıştırma — `gercek/calistir.py`
+
+**Tek cümle:** Bir dosya ya da klasör verilir; motor bütün zinciri sırayla çalıştırır ve bir rapor yazar.
+
+- Zincirin sırası:
+  1. Tanıma ve kilit
+  2. Kaynak ve DM penceresi
+  3. Çekirdek döngüsü ve tanı (ileri veri ile 8 risk dünyası)
+  4. Parlak maske
+  5. Parça sınıfları ve donmuş eşikler
+  6. Son etiket
+  7. Açıklanamayan adaylar için terfi ve fikir motoru
+- Benzetme: Fabrikadaki bant. Dosya bir uçtan girer, her istasyon kendi işini yapar, öbür uçtan rapor çıkar.
+- Komut:
+
+  ```
+  py -I -X utf8 gercek/calistir.py <dosya veya klasör> --cikti <klasör> [--isci 6] [--fikirsiz]
+  ```
+
+- Çıktı:
+  - `rapor.json`: her aday için etiket, sınıf ve maske bilgisi.
+  - `rapor.md`: kısa özet tablo.
+  - Reddedilen dosyalar da nedeniyle birlikte rapora girer.
+- Sınır: Eşikler ve tanı tablosu Lovell verisinde kalibre edildi. Başka bir teleskopta rapor bunu uyarı olarak yazar.
+- Heimdall ve FETCH zincirin parçası değildir; yalnızca karşılaştırma için Colab'da ayrı çalışırlar.
+- Kabul denetimi: `gercek/calistir_denetim.py`. Ön kayıt: `docs/superpowers/specs/2026-12-11-calistir-onkayit.md`.

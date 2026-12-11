@@ -21,7 +21,7 @@ DISLA = [
     "CLAUDE.md", ".claude/*", "awesome-claude-skills/*",
     "docs/beyin-firtinalari.md", "docs/fikirler/*", "docs/proje-tanimi.md", "docs/motor-envanteri.md",
     "docs/SABAH_OZETI*", "SABAH_OZETI*", "docs/literatur/*",
-    "docs/makale/motor_taslak_v*.md", "docs/makale/iskelet.md", "docs/makale/kesif_plani.md",
+    "docs/makale/motor_taslak_*", "docs/makale/kapak_mektubu*", "docs/makale/highlights*", "docs/makale/gonderim*", "docs/makale/agy_*", "docs/makale/NADIR_*", "docs/makale/iskelet.md", "docs/makale/kesif_plani.md",
     "docs/makale/*.docx", "docs/makale/kapak_mektubu.md", "docs/makale/hakem_yaniti*.md", "docs/makale/taslak_*",
     "docs/makale/ozetler_*", "docs/superpowers/plans/*", "docs/makale/makale2_tasarim.md", "docs/superpowers/specs/*TASLAK*",   # uygulama planları: ön kayıt değil, pakette gerekmez
 ]
@@ -65,7 +65,10 @@ def denetim_verisi() -> list[str]:
                   "data/matlab_ozkal_f1/**/*", "data/matlab_olay_f5/*", "data/lovell/katalog_tablo/*", "data/f4/adaylar.csv",
                   "data/f4/dosyalar.json", "data/f4/f4a.csv", "data/f4/f4b.csv", "data/f4/sonuc.json", "data/f4/matlab/*", "data/lovell/ag/resimler_lovell.npz", "data/lovell/ag/puanlar_lovell_s2.npz", "data/standart72/adaylar.csv", "data/standart72/dosyalar.json", "data/standart72/yeni.npz", "data/f4/sureler.json", "data/lovell/acik/eslesme.json", "data/lovell/indirilen/R1_filelist.txt", "data/standart72/s72_F.csv", "data/standart72/s72_H.csv", "data/standart72/surumler.json", "data/standart72/sonuc.json", "data/standart72/matlab/*", "data/merdiven74/s74_H.csv", "data/merdiven74/s74_Ft.csv", "data/merdiven74/surumler.json", "data/merdiven74/a_sonuc.json", "data/merdiven74/b_sonuc.json", "data/merdiven74/matlab/*", "data/gercek/dunya/sonuc.json", "data/gercek/ogrenen/sonuc.json", "data/bl73/esikler.json", "data/bl73/sonradan.json", "data/bl73/matlab_sonradan/*", "data/bl73_liste/*", "data/merdiven74/R_ileri.json", "data/merdiven74/b_sonuc_ilk.json", "data/merdiven74/sonradan.json", "data/standart72/esik_altkume.json", "data/bl73/sonuc.json", "data/bl73/matlab_girdi.txt", "data/bl73/0011/*", "data/bl73/0012/*",
                   "data/blok_yeniden/*.json", "data/blok_yeniden/*_tablo.csv", "data/blok_yeniden/*_aday.csv",
-                  "data/blok_yeniden/*_saat.csv", "data/blok_yeniden/beklenen_py.csv"):
+                  "data/blok_yeniden/*_saat.csv", "data/blok_yeniden/beklenen_py.csv",
+                  # 75–81. dallar ve tek komutluk giriş noktası (gercek/calistir.py) için donmuş parametreler ve sonuçlar
+                  "data/tam_motor75/on_tablo.json", "data/tam_motor75/sonuc.json", "data/kor75b/sonuc.json",
+                  "data/zincir7[6-9]/sonuc.json", "data/zincir8[01]/sonuc.json", "data/calistir_lovell/rapor.*"):
         ys |= {os.path.relpath(y, KOK).replace(os.sep, "/") for y in glob.glob(os.path.join(KOK, desen), recursive=True)}
     # hakem raporu 2 §2: yeni MATLAB denetimlerinin girdileri (yeniden örnekleme indisleri 7 MB, tohumla yeniden üretilir)
     ys |= {"data/model/agirlik_arecibo_57644.npz", "data/model/agirlik_arecibo_57645.npz", "data/model/agirlik_lovell_B.npz",

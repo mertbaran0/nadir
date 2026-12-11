@@ -1,0 +1,1381 @@
+{
+ "satirlar": [
+  {
+   "ad": "57473_72564_J0532+3305_000009.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     800,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 800 ile katlanınca yapı/komşu oranı 98"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "d18f461353fe8d93a20a752ee0d78e15a4565e3e4157dd6582567a78e35f5d16",
+   "sha_sonra": "d18f461353fe8d93a20a752ee0d78e15a4565e3e4157dd6582567a78e35f5d16",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57611_38898_J0532+3305_000003.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     800,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 800 ile katlanınca yapı/komşu oranı 145"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "d05c3f620ff413e03f090aa508fffbaf842cae9ed417f2a0f5ca61d1fd8daac9",
+   "sha_sonra": "d05c3f620ff413e03f090aa508fffbaf842cae9ed417f2a0f5ca61d1fd8daac9",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57625_19751_J0532+3305_000026.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     800,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 800 ile katlanınca yapı/komşu oranı 110"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "af00622193c7126e3f546df8d2e6cd4b0333d968737609e126ed44295c92ad14",
+   "sha_sonra": "af00622193c7126e3f546df8d2e6cd4b0333d968737609e126ed44295c92ad14",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57625_19751_J0532+3305_000027.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     800,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 800 ile katlanınca yapı/komşu oranı 114"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "6a2aff91d65ab8d575962c7ad9d42b2214a3016bc04314c588945bf274e2de4b",
+   "sha_sonra": "6a2aff91d65ab8d575962c7ad9d42b2214a3016bc04314c588945bf274e2de4b",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57636_41276_J0532+3305_000017.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     800,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 800 ile katlanınca yapı/komşu oranı 120"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "8ff777af9c05e75b68fe951280110230fec958331ab4df367393f2d0c344fb50",
+   "sha_sonra": "8ff777af9c05e75b68fe951280110230fec958331ab4df367393f2d0c344fb50",
+   "n_aday": 3,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57758_12646_J0532+3305_000023.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 191"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "f8b7269c3cb749bb99cc37969c3178cd46831b59e41744d307397d11aba3c308",
+   "sha_sonra": "f8b7269c3cb749bb99cc37969c3178cd46831b59e41744d307397d11aba3c308",
+   "n_aday": 3,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57762_12049_J0532+3305_000022.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 1.86e+03"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "72adaa14958cddd76a2dd547759ae7ee977a4d4e64ecf7ef1ac434d01294d87c",
+   "sha_sonra": "72adaa14958cddd76a2dd547759ae7ee977a4d4e64ecf7ef1ac434d01294d87c",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57763_82789_J0532+3305_000025.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 179"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "3e48f30af73db38974b6853dc74ee12e45b3f577ead14818d64e8dd72f12a375",
+   "sha_sonra": "3e48f30af73db38974b6853dc74ee12e45b3f577ead14818d64e8dd72f12a375",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57768_12810_J0532+3305_000016.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 96.3"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "72bc26f2bb88188f7c8937a1e1e70b34de176a9866cc9261f20d3a049c11aea4",
+   "sha_sonra": "72bc26f2bb88188f7c8937a1e1e70b34de176a9866cc9261f20d3a049c11aea4",
+   "n_aday": 2,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57769_11933_J0532+3305_000007.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 950"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "ae5187c9627f8b2bbd44127f505ecd286abc6eda16b7e9799d64555786412501",
+   "sha_sonra": "ae5187c9627f8b2bbd44127f505ecd286abc6eda16b7e9799d64555786412501",
+   "n_aday": 2,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57771_81394_J0532+3305_000018.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 274"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "e9e6e9ec96260b231b6615994e3988bc5ac58ea42e38f8dabc881d073a625402",
+   "sha_sonra": "e9e6e9ec96260b231b6615994e3988bc5ac58ea42e38f8dabc881d073a625402",
+   "n_aday": 2,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57771_81394_J0532+3305_000024.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 173"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "4ad9dea1844b0829c7fc3ab6da6e0660d7266f176a8d794b73f7caa10ebef638",
+   "sha_sonra": "4ad9dea1844b0829c7fc3ab6da6e0660d7266f176a8d794b73f7caa10ebef638",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57779_81277_J0532+3305_000024.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 145"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "da07aedea3e4ef0e48bf4a673c576e4066f0099fc3ce27bf6b0c255354f5f928",
+   "sha_sonra": "da07aedea3e4ef0e48bf4a673c576e4066f0099fc3ce27bf6b0c255354f5f928",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57779_83157_J0532+3305_000022.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 128"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "56d3805a6fdbacdfb7d6a3bb0302c419edc8ada849e2bfcd068fdd2ade73506c",
+   "sha_sonra": "56d3805a6fdbacdfb7d6a3bb0302c419edc8ada849e2bfcd068fdd2ade73506c",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57781_65987_J0532+3305_000010.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 453"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "baa5b37f239a56042f46bae23f75f1439ff43173b82a19cfc5bf72bed1230e33",
+   "sha_sonra": "baa5b37f239a56042f46bae23f75f1439ff43173b82a19cfc5bf72bed1230e33",
+   "n_aday": 3,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57785_83521_J0532+3305_000009.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 179"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "1d5619c057052dd889cfbb9fa79ce1b30e12271e685c9b984ff89cfde024d13e",
+   "sha_sonra": "1d5619c057052dd889cfbb9fa79ce1b30e12271e685c9b984ff89cfde024d13e",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 8.881784197001252e-16
+  },
+  {
+   "ad": "57787_70688_J0532+3305_000005.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 158"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "8b7518486fa1b19730ae40ae52fa6c8c70f2ff44bbdc6bd03e8d425a7627623e",
+   "sha_sonra": "8b7518486fa1b19730ae40ae52fa6c8c70f2ff44bbdc6bd03e8d425a7627623e",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57787_72568_J0532+3305_000007.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 390"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "84b781acada73bf4ab16145cead5bba714b8d7ca71ddb99ced2fd1c06d8d6641",
+   "sha_sonra": "84b781acada73bf4ab16145cead5bba714b8d7ca71ddb99ced2fd1c06d8d6641",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57791_81089_J0532+3305_000005.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 124"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "aeff68a03fd9464e00d611fff7951bbf903156da15dd3bf0a0818ee0bb91cc37",
+   "sha_sonra": "aeff68a03fd9464e00d611fff7951bbf903156da15dd3bf0a0818ee0bb91cc37",
+   "n_aday": 2,
+   "ayni_75a": true,
+   "korunum": 3.552713678800501e-15
+  },
+  {
+   "ad": "57791_81089_J0532+3305_000011.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 981"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "e691c45ba6b1f031b8246cefcec4a5151dfdc563bf6db2e038bfe526afb83e0c",
+   "sha_sonra": "e691c45ba6b1f031b8246cefcec4a5151dfdc563bf6db2e038bfe526afb83e0c",
+   "n_aday": 2,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57797_79331_J0532+3305_000012.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 414"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "0cb780e809be8fba3b6bed20d6e181faf2f9757c27d35529b16022cb2d89345d",
+   "sha_sonra": "0cb780e809be8fba3b6bed20d6e181faf2f9757c27d35529b16022cb2d89345d",
+   "n_aday": 2,
+   "ayni_75a": true,
+   "korunum": 3.552713678800501e-15
+  },
+  {
+   "ad": "57797_79331_J0532+3305_000017.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 623"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "2f79c6c6039a6ceee6c22b20f301f0d39f721721999884ee315867f880484e5f",
+   "sha_sonra": "2f79c6c6039a6ceee6c22b20f301f0d39f721721999884ee315867f880484e5f",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57798_73718_J0532+3305_000027.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 656"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "91f43c30e950595542564dbeeedda517214c354a07af1ffe9fbc95a1856d053b",
+   "sha_sonra": "91f43c30e950595542564dbeeedda517214c354a07af1ffe9fbc95a1856d053b",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57805_81359_J0532+3305_000025.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 141"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "55bbe08612bdb4d4b0addbee83b6b768d13502008c7b36e559a84720abae0402",
+   "sha_sonra": "55bbe08612bdb4d4b0addbee83b6b768d13502008c7b36e559a84720abae0402",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57821_66823_J0532+3305_000017.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 214"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "c4fdfd8a9512ef447ac6b2a39156ea96efdc89701f9273bc61b969ee1cc857d3",
+   "sha_sonra": "c4fdfd8a9512ef447ac6b2a39156ea96efdc89701f9273bc61b969ee1cc857d3",
+   "n_aday": 2,
+   "ayni_75a": true,
+   "korunum": 3.552713678800501e-15
+  },
+  {
+   "ad": "57821_66823_J0532+3305_000023.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 219"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "3c96abb6f4dfed4c318a870f66ef9051a6a8c20550ff15b3d76d630e7d04e3ff",
+   "sha_sonra": "3c96abb6f4dfed4c318a870f66ef9051a6a8c20550ff15b3d76d630e7d04e3ff",
+   "n_aday": 2,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57826_71672_J0532+3305_000017.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 196"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "6f3de16730eceb76fb940b260d62635a28c65893118cadc84a75e1f5147ea552",
+   "sha_sonra": "6f3de16730eceb76fb940b260d62635a28c65893118cadc84a75e1f5147ea552",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57826_71672_J0532+3305_000023.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 899"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "badd5022145c3ec4ea72c467b611e9b76bc91c5186ca66518b526b86dadc7d54",
+   "sha_sonra": "badd5022145c3ec4ea72c467b611e9b76bc91c5186ca66518b526b86dadc7d54",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 8.881784197001252e-16
+  },
+  {
+   "ad": "57826_73552_J0532+3305_000000.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 265"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "8bbd2a1ed9df8a927f7583f9f2a8c3febb9e8db84bdf1d8c8a4317407db5abe1",
+   "sha_sonra": "8bbd2a1ed9df8a927f7583f9f2a8c3febb9e8db84bdf1d8c8a4317407db5abe1",
+   "n_aday": 2,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57826_73552_J0532+3305_000015.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 180"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "5f1b1eec32d561f48521eda5e53b31b521eaa2c4f581237d2eacd34ba5f48e82",
+   "sha_sonra": "5f1b1eec32d561f48521eda5e53b31b521eaa2c4f581237d2eacd34ba5f48e82",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 1.7763568394002505e-15
+  },
+  {
+   "ad": "57826_73552_J0532+3305_000021.fil",
+   "kabul": true,
+   "neden": "rf; çelişki yok",
+   "modul": "rf",
+   "alanlar": {
+    "tsamp": [
+     0.000256,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "fch1": [
+     1732.0,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "foff": [
+     -0.5,
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ],
+    "nchans": [
+     672,
+     "dogrulanmis",
+     "SIGPROC başlığı; denetim: bayt akışı 672 ile katlanınca yapı/komşu oranı 151"
+    ],
+    "birim": [
+     null,
+     "bilinmiyor",
+     "akı birimi kaydedilmemiş"
+    ],
+    "source_name": [
+     "J0532+3305",
+     "belgelenmis",
+     "SIGPROC başlığı"
+    ]
+   },
+   "sha_once": "26a13d1f75cc1e4320821c8f2ea75041f79abedb3d4be7beadec3cba61d6204e",
+   "sha_sonra": "26a13d1f75cc1e4320821c8f2ea75041f79abedb3d4be7beadec3cba61d6204e",
+   "n_aday": 1,
+   "ayni_75a": true,
+   "korunum": 8.881784197001252e-16
+  }
+ ],
+ "tuzaklar": [
+  {
+   "tuzak": "rastgele .fil",
+   "kabul": false,
+   "neden": "bilinmiyor (unknown_low)"
+  },
+  {
+   "tuzak": "nchans 801",
+   "kabul": false,
+   "neden": "celiskili alan: nchans (SIGPROC başlığı; denetim: en güçlü katlama periyodu 800 (başlık 801); oran 0.0102)"
+  },
+  {
+   "tuzak": "json",
+   "kabul": false,
+   "neden": "bilinmiyor (unknown_low)"
+  }
+ ],
+ "kapilar": {
+  "Z1": {
+   "rf": 31,
+   "n": 31,
+   "karar": "TUTTU"
+  },
+  "Z2": {
+   "celiskisiz": 31,
+   "n": 31,
+   "karar": "TUTTU"
+  },
+  "Z3": {
+   "ayni_sha": 31,
+   "n": 31,
+   "karar": "TUTTU"
+  },
+  "Z4": {
+   "ayni_75a": 31,
+   "n": 31,
+   "karar": "TUTTU"
+  },
+  "Z5": {
+   "islenmeyen": 3,
+   "n": 3,
+   "karar": "TUTTU"
+  }
+ }
+}
